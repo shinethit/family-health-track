@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { Users, UserPlus, Heart, Activity, Check, Trash2, X, Plus, Pencil } from 'lucide-react';
 import { useHealthData } from '../../context/HealthDataContext';
 import { useAuth } from '../../context/AuthContext';
@@ -201,14 +202,11 @@ export const FamilyMembersBar: React.FC = () => {
           </div>
           <div>
             <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-              မိသားစုဝင်များ (Family Members)
+              မိသားစုဝင်များ
               <span className="text-[11px] font-semibold px-2 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-900/70 text-emerald-800 dark:text-emerald-300">
                 {familyMembers.length} ဦး
               </span>
-            </h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              စောင့်ရှောက်လိုသော မိသားစုဝင်ကို ရွေးချယ်၍ သွေးတိုး၊ ဆီးချိုနှင့် ဆေးမှတ်တမ်းများ ကြည့်ရှုမှတ်သားပါ
-            </p>
+             <InfoTip text="စောင့်ရှောက်လိုသော မိသားစုဝင်ကို ရွေးချယ်၍ သွေးတိုး၊ ဆီးချိုနှင့် ဆေးမှတ်တမ်းများ ကြည့်ရှုမှတ်သားပါ" /></h3>
           </div>
         </div>
 
@@ -228,7 +226,7 @@ export const FamilyMembersBar: React.FC = () => {
             <Users className="w-6 h-6" />
           </div>
           <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">
-            မိသားစုဝင် မှတ်တမ်း မရှိသေးပါ (No Family Members Added)
+            မိသားစုဝင် မှတ်တမ်း မရှိသေးပါ
           </h4>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
             မိမိ၏ မိခင်၊ ဖခင်၊ ဇနီး၊ ခင်ပွန်း သို့မဟုတ် သားသမီးများ၏ သွေးတိုး၊ ဆီးချိုနှင့် ကျန်းမာရေးမှတ်တမ်းများကို စနစ်တကျ စောင့်ရှောက်နိုင်ရန် မိသားစုဝင်ကို စတင်ထည့်သွင်းပါ
@@ -429,7 +427,7 @@ export const FamilyMembersBar: React.FC = () => {
             <form onSubmit={handleAddSubmit} className="mt-4 space-y-3.5">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  အမည် (Name) *
+                  အမည် *
                 </label>
                 <input
                   type="text"
@@ -444,7 +442,7 @@ export const FamilyMembersBar: React.FC = () => {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    တော်စပ်ပုံ (Relationship) *
+                    တော်စပ်ပုံ *
                   </label>
                   <input
                     type="text"
@@ -458,7 +456,7 @@ export const FamilyMembersBar: React.FC = () => {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    သွေးအုပ်စု (Blood Group)
+                    သွေးအုပ်စု
                   </label>
                   <select
                     value={bloodType}
@@ -481,7 +479,7 @@ export const FamilyMembersBar: React.FC = () => {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    အသက် (Age) *
+                    အသက် *
                   </label>
                   <input
                     type="number"
@@ -497,7 +495,7 @@ export const FamilyMembersBar: React.FC = () => {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    ကျား / မ (Gender) *
+                    ကျား / မ *
                   </label>
                   <select
                     required
@@ -506,8 +504,8 @@ export const FamilyMembersBar: React.FC = () => {
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs"
                   >
                     <option value="">ရွေးပါ</option>
-                    <option value="female">အမျိုးသမီး (Female)</option>
-                    <option value="male">အမျိုးသား (Male)</option>
+                    <option value="female">အမျိုးသမီး</option>
+                    <option value="male">အမျိုးသား</option>
                     <option value="other">အခြား</option>
                   </select>
                 </div>
@@ -515,7 +513,7 @@ export const FamilyMembersBar: React.FC = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  ရောဂါအခံများ (Chronic Conditions)
+                  ရောဂါအခံများ
                 </label>
                 <div className="grid grid-cols-2 gap-1.5 text-xs">
                   {[
@@ -546,7 +544,7 @@ export const FamilyMembersBar: React.FC = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  သတိပြုရန် မှတ်ချက် (Notes)
+                  သတိပြုရန် မှတ်ချက်
                 </label>
                 <input
                   type="text"

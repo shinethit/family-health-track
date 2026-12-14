@@ -31,6 +31,9 @@ interface AdminPatientListProps {
   getResolvedName: (p: Partial<UserProfile> | null | undefined) => string;
   getMissingFields: (p: UserProfile) => string[];
   selectable?: boolean;
+  // v2.4.26 big screens: search + add-user live in the left directory
+  // column, so this centre list must not mount a second copy.
+  controlsInDirectory?: boolean;
   selectedIds?: string[];
   onToggleSelect?: (id: string) => void;
 }
@@ -50,6 +53,7 @@ export const AdminPatientList: React.FC<AdminPatientListProps> = ({
   getResolvedName,
   getMissingFields,
   selectable = false,
+  controlsInDirectory = false,
   selectedIds = [],
   onToggleSelect,
 }) => {
@@ -73,6 +77,7 @@ export const AdminPatientList: React.FC<AdminPatientListProps> = ({
           </div>
         </div>
 
+        {!controlsInDirectory && (
         <button
           type="button"
           onClick={onOpenAddModal}
@@ -81,10 +86,12 @@ export const AdminPatientList: React.FC<AdminPatientListProps> = ({
           <UserPlus className="w-4 h-4" />
           <span>+ အသုံးပြုသူအသစ် ထည့်သွင်းမည်</span>
         </button>
+        )}
       </div>
 
       {/* Search & Filter Bar */}
       <div className="flex flex-col sm:flex-row gap-3">
+        {!controlsInDirectory && (
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
           <label htmlFor="admin-patient-search" className="sr-only">အသုံးပြုသူအမည်၊ အီးမေးလ် သို့မဟုတ် ဖုန်းနံပါတ်ဖြင့် ရှာဖွေပါ</label>
@@ -97,6 +104,7 @@ export const AdminPatientList: React.FC<AdminPatientListProps> = ({
             className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
           />
         </div>
+        )}
 
         <div className="flex items-center gap-2 shrink-0">
           <Filter className="w-4 h-4 text-slate-400" />

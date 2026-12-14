@@ -16,6 +16,10 @@ interface NavbarProps {
   onOpenPassportModal?: () => void;
   onOpenVersionHistory?: () => void;
   onManualCheckVersion?: () => void;
+  // v2.4.26: on big screens the left rail carries navigation, so the
+  // drawer button hides — except in the doctor portal, where the left
+  // column is the user directory and the drawer is the way out.
+  hideMenuButton?: boolean;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ 
@@ -23,7 +27,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenNotifications,
   onOpenPassportModal,
   onOpenVersionHistory,
-  onManualCheckVersion
+  onManualCheckVersion,
+  hideMenuButton = false
 }) => {
   const { profile, isAdmin } = useAuth();
   const { unreadCount } = useNotifications();
@@ -33,10 +38,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <>
       <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6">
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center gap-2.5">
-              <button onClick={onOpenSidebar} className="p-2 text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">
+              <button onClick={onOpenSidebar} aria-label="မီနူး ဖွင့်မည်" className={`${hideMenuButton ? 'hidden' : ''} p-2 text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer`}>
                 <Menu className="w-6 h-6" />
               </button>
               <div className="relative w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 p-0.5 shadow-sm flex items-center justify-center shrink-0">
@@ -58,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <button
                       onClick={onManualCheckVersion}
                       className="p-2 rounded-full bg-slate-100 hover:bg-emerald-100 text-slate-500 hover:text-emerald-700 transition-colors cursor-pointer active:scale-90"
-                      title="စနစ်ဗားရှင်း စစ်ဆေးမည် (Check for Updates)"
+                      title="စနစ်ဗားရှင်း စစ်ဆေးမည်"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                     </button>

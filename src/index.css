@@ -24,6 +24,22 @@
     max-width: 100vw;
   }
 
+  /* v2.4.26 big screens only (>=768px): overflow-x hidden on html/body
+     makes them a scroll container and silently breaks position:sticky
+     for the column rails and the tab strip, so big screens use clip
+     (still no horizontal scrolling). Below 768px nothing changes: the
+     phone keeps overflow-x hidden and its tab strip behaves exactly as
+     before. This MUST live in @layer base after the rule above: for
+     !important declarations cascade-layer order reverses, so an
+     unlayered !important clip loses to the layered !important hidden
+     (proven by render measurement 2026-12-14: bodyOverflowX stayed
+     "hidden" and rails scrolled away). Same layer, later wins. */
+  @media (min-width: 768px) {
+    html, body {
+      overflow-x: clip !important;
+    }
+  }
+
   /* Ensure Myanmar diacritics and text have maximum clarity and contrast */
   h1, h2, h3, h4, h5, h6 {
     line-height: 1.5;
@@ -154,4 +170,31 @@ button:active:not(:disabled) {
    becomes unreadably small. */
 input, select, textarea {
   font-size: 16px;
+}
+
+/* v2.4.26 big-screen rails: thin scrollbar for the rails' own
+   overflow (the page itself keeps one scroll). */
+.rail-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(203 213 225) transparent;
+}
+.rail-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.rail-scroll::-webkit-scrollbar-thumb {
+  background: rgb(203 213 225);
+  border-radius: 999px;
+}
+
+/* v2.4.26 print: browser print of a column page prints the centre
+   column only — rails (navigation / context / user directory) are
+   screen furniture. The PDF export code is separate and untouched. */
+@media print {
+  .shell-rail {
+    display: none !important;
+  }
+  .shell-main {
+    display: block !important;
+    max-width: none !important;
+  }
 }

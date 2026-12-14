@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { useAuth } from '../../context/AuthContext';
 import { usePersistentState } from '../../lib/usePersistentState';
 import { 
@@ -231,7 +232,7 @@ const MILESTONES_DATA: AgeMilestoneData[] = [
   },
   {
     ageId: '3_to_5_years',
-    ageTitleMm: 'အသက် ၃ နှစ် မှ ၅ နှစ် (Preschool Age)',
+    ageTitleMm: 'အသက် ၃ နှစ် မှ ၅ နှစ်',
     ageSubtitleMm: 'ဝါကျရှည်ပြောဆိုခြင်း၊ စိတ်ကူးယဉ်ကစားခြင်း၊ စက်ဘီးစီးခြင်းနှင့် စာရေးခြစ်ခြင်း',
     badge: '၃-၅ နှစ်',
     milestones: [
@@ -300,16 +301,10 @@ export const ChildMilestonesModule: React.FC = () => {
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="p-2 bg-white/20 backdrop-blur-md rounded-xl text-xl">🏆</span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 tracking-wide uppercase">
-                CDC & WHO Pediatric Milestones
-              </span>
             </div>
             <h1 className="text-base font-bold tracking-tight">
-              ကလေးဖွံ့ဖြိုးမှု မှတ်တိုင်များ စစ်ဆေးမှတ်တမ်း (Child Milestones)
-            </h1>
-            <p className="text-xs sm:text-sm text-amber-100 max-w-2xl leading-relaxed">
-              အသက် ၂ လမှ ၅ နှစ်အထိ ကာယလှုပ်ရှားမှု၊ ဘာသာစကား၊ တွေးခေါ်ကြံဆမှုနှင့် လူမှုဆက်ဆံရေး ဖွံ့ဖြိုးမှုအဆင့်များကို မိဘများ ကိုယ်တိုင် စစ်ဆေးမှတ်တမ်းတင်နိုင်သော စနစ်။
-            </p>
+              ကလေးဖွံ့ဖြိုးမှု မှတ်တိုင်များ စစ်ဆေးမှတ်တမ်း
+             <InfoTip text="အသက် ၂ လမှ ၅ နှစ်အထိ ကာယလှုပ်ရှားမှု၊ ဘာသာစကား၊ တွေးခေါ်ကြံဆမှုနှင့် လူမှုဆက်ဆံရေး ဖွံ့ဖြိုးမှုအဆင့်များကို မိဘများ ကိုယ်တိုင် စစ်ဆေးမှတ်တမ်းတင်နိုင်သော စနစ်။" /></h1>
           </div>
           <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-2 rounded-xl text-xs border border-white/20 shrink-0">
             <Sparkles className="w-4 h-4 text-amber-200" />
@@ -414,7 +409,7 @@ export const ChildMilestonesModule: React.FC = () => {
         <div className="bg-red-50 border border-red-200 rounded-xl p-3 space-y-2.5">
           <div className="flex items-center gap-2 text-red-900 font-bold text-xs">
             <ShieldAlert className="w-4 h-4 text-red-600" />
-            <span>⚠️ ဤအသက်အရွယ်တွင် သတိပြုရမည့် ဖွံ့ဖြိုးမှု နှောင့်နှေးခြင်း သတိပေးလက္ခဏာများ (Red Flags)</span>
+            <span>⚠️ ဤအသက်အရွယ်တွင် သတိပြုရမည့် ဖွံ့ဖြိုးမှု နှောင့်နှေးခြင်း သတိပေးလက္ခဏာများ</span>
           </div>
           <p className="text-[11px] text-red-800">
             ကလေးတွင် အောက်ပါအချက်များအနက် တစ်ခုခု ဖြစ်ပေါ်နေပါက ကလေးအထူးကုဆရာဝန်နှင့် ပြသ၍ ဖွံ့ဖြိုးမှု အကဲဖြတ်စစ်ဆေးမှု ခံယူသင့်ပါသည် -

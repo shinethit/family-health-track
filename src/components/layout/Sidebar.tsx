@@ -21,7 +21,8 @@ import {
   Scale,
   HelpCircle,
   Lock,
-  User
+  User,
+  Check
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useHealthData } from '../../context/HealthDataContext';
@@ -33,9 +34,24 @@ import { GLUCOSE_SERIES_META, normalizeGlucoseType, BP_CONDITION_META, normalize
 import { PWAInstallButton } from '../pwa/PWAInstallButton';
 import { Modal } from '../common/Modal';
 
+// One navigation group for the big-screen rail (the 6 category groups
+// from App.tsx). Only the rail variant renders these; the phone drawer
+// keeps its existing section shortcuts unchanged.
+export interface SidebarNavGroup {
+  id: string;
+  nameMm: string;
+  tabs: { id: string; label: string; icon: React.ComponentType<{ className?: string }>; badge?: number }[];
+}
+
 interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
+  // v2.4.26: 'drawer' = phone slide-over (unchanged); 'rail' = the same
+  // content as a persistent left column on big screens. App renders
+  // exactly ONE variant at a time (single mount — never both).
+  variant?: 'drawer' | 'rail';
+  navGroups?: SidebarNavGroup[];
+  activeTab?: string;
   onOpenNotifications: () => void;
   onOpenUserGuide: () => void;
   onOpenPrivacyPolicy: () => void;
@@ -50,9 +66,12 @@ interface SidebarProps {
   setCategoryGroup: (group: string) => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ 
-  isOpen, 
+export const Sidebar: React.FC<SidebarProps> = ({
+  isOpen,
   onClose,
+  variant = 'drawer',
+  navGroups,
+  activeTab,
   onOpenNotifications,
   onOpenUserGuide,
   onOpenPrivacyPolicy,
@@ -75,8 +94,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
   // created with Google before v2.4.12 have no password until one is set
   // via "forgot password".
   const isPasswordUser = currentUser?.providerData?.some((p) => p.providerId === 'password') ?? false;
+  const isRail = variant === 'rail';
   const {
-    selectedPatient, selectedFamilyMember, selectedFamilyMemberId,
+    selectedPatient, selectedFamilyMember, selectedFamilyMemberId, setSelectedFamilyMemberId,
     familyMembers,
     ownBPRecords, ownGlucoseRecords, ownBMIRecords,
     allBPRecords, allGlucoseRecords, allBMIRecords,
@@ -252,18 +272,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <>
-      {isOpen && (
+      {!isRail && isOpen && (
         <div className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs" onClick={onClose} />
       )}
 
-      <div className={`fixed top-0 left-0 z-50 h-full w-68 bg-white shadow-2xl transform transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-        <div className="flex flex-col h-full">
+      <div className={isRail
+        ? 'h-full min-h-0 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden'
+        : `fixed top-0 left-0 z-50 h-full w-68 bg-white shadow-2xl transform transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <div className="flex flex-col h-full min-h-0">
           {/* Header */}
           <div className="p-3 border-b border-slate-100 flex items-center justify-between">
             <h3 className="font-extrabold text-slate-900">မီနူး</h3>
-            <button onClick={onClose} className="p-2 rounded-xl text-slate-500 hover:bg-slate-100 cursor-pointer">
-              <X className="w-5 h-5" />
-            </button>
+            {!isRail && (
+              <button onClick={onClose} className="p-2 rounded-xl text-slate-500 hover:bg-slate-100 cursor-pointer" aria-label="ပိတ်မည်">
+                <X className="w-5 h-5" />
+              </button>
+            )}
           </div>
 
           {/* Profile & Dynamic Summary — the header AND the card always
@@ -289,6 +313,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             {/* Real computed health summary card — one clear line per
                 metric: plain-language status + measurement date, and each
                 row is tappable to open that person's module view. */}
+            {/* Rail: latest values live in the right context rail, so
+                the summary card hides here and the family switcher +
+                module navigation get the room. Drawer keeps it. */}
+            {!isRail && (
             <div className="bg-white p-2.5 rounded-2xl border border-slate-200/90 shadow-2xs space-y-1">
                <div className="flex items-center justify-between gap-2">
                  <p className="text-[11px] font-bold text-slate-500">ကျန်းမာရေးအခြေနေ အကျဉ်း</p>
@@ -373,12 +401,98 @@ export const Sidebar: React.FC<SidebarProps> = ({
                  </div>
                )}
             </div>
+            )}
           </div>
 
           {/* Menu Items — grouped under small section headers (v2.4.15)
               so the list reads as 3 groups, not ~13 loose items. No item
               was removed and no onClick behaviour changed. */}
-          <div className="flex-1 overflow-y-auto p-2 space-y-1">
+          <div className="flex-1 min-h-0 overflow-y-auto p-2 space-y-1">
+            {/* v2.4.26 rail only: family switcher — whose records the
+                centre column shows must be switchable and unmissable
+                without opening a drawer. Same selection state as the
+                family tab and the phone switcher modal
+                (selectedFamilyMemberId: 'self' / 'all' / member id).
+                Doctors never see family UI here. */}
+            {isRail && !isAdmin && (
+              <div className="pb-2">
+                <p className="px-3 pt-2 pb-1 text-[10px] font-extrabold tracking-wide text-slate-400">ကြည့်ရှုမည့် သူ</p>
+                {[
+                  { id: 'self', name: profile?.displayName || 'ကိုယ်တိုင်', sub: 'ကိုယ်တိုင် (မိမိ)' },
+                  ...(familyMembers.length > 0
+                    ? [{ id: 'all', name: 'အားလုံး', sub: `ကိုယ်တိုင် + မိသားစုဝင် ${familyMembers.length} ဦး` }]
+                    : []),
+                  ...familyMembers.map(m => ({
+                    id: m.id,
+                    name: m.name,
+                    sub: `${m.relationship || 'မိသားစုဝင်'}${m.age ? ` • ${m.age} နှစ်` : ''}`,
+                  })),
+                ].map(person => {
+                  const isCurrent = (selectedFamilyMemberId ?? 'self') === person.id;
+                  return (
+                    <button
+                      key={person.id}
+                      onClick={() => setSelectedFamilyMemberId(person.id)}
+                      aria-pressed={isCurrent}
+                      className={`w-full flex items-center gap-2.5 p-2.5 rounded-xl text-left cursor-pointer transition-colors ${
+                        isCurrent ? 'bg-emerald-50 border border-emerald-300' : 'border border-transparent hover:bg-slate-100'
+                      }`}
+                    >
+                      <span className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs shrink-0 ${isCurrent ? 'bg-emerald-600' : 'bg-slate-400'}`}>
+                        {person.name?.charAt(0) || 'U'}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-bold text-slate-900 truncate">{person.name}</span>
+                        <span className="block text-[11px] text-slate-500 truncate">{person.sub}</span>
+                      </span>
+                      {isCurrent && <Check className="w-4 h-4 text-emerald-600 shrink-0" />}
+                    </button>
+                  );
+                })}
+                <button
+                  onClick={() => { setActiveTab('family'); setCategoryGroup('family'); }}
+                  className="w-full mt-1 px-3 py-1.5 text-left text-[11px] font-bold text-emerald-700 hover:underline cursor-pointer"
+                >
+                  မိသားစုဝင်များ စီမံမည် →
+                </button>
+              </div>
+            )}
+
+            {/* v2.4.26 rail only: grouped module navigation (all 6
+                category groups). The tab strip above the centre stays
+                the in-group one-tap switcher; this rail is the
+                cross-group path that replaces the drawer. */}
+            {isRail && navGroups && navGroups.length > 0 && (
+              <div className="border-t border-slate-100 pb-2">
+                <p className="px-3 pt-2 pb-1 text-[10px] font-extrabold tracking-wide text-slate-400">မော်ဂျူးများ</p>
+                {navGroups.map(group => (
+                  <div key={group.id} className="mb-1">
+                    <p className="px-3 pt-1.5 pb-0.5 text-[11px] font-extrabold text-slate-500">{group.nameMm}</p>
+                    {group.tabs.map(tab => {
+                      const TabIcon = tab.icon;
+                      const isActive = tab.id === activeTab;
+                      return (
+                        <button
+                          key={tab.id}
+                          onClick={() => { setActiveTab(tab.id); setCategoryGroup(group.id); }}
+                          aria-current={isActive ? 'page' : undefined}
+                          className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left cursor-pointer transition-colors ${
+                            isActive ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-700 hover:bg-slate-100'
+                          }`}
+                        >
+                          <TabIcon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-emerald-600'}`} />
+                          <span className="min-w-0 flex-1 text-[13px] font-bold truncate">{tab.label}</span>
+                          {tab.badge !== undefined && tab.badge > 0 && (
+                            <span className="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold shrink-0">{tab.badge}</span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            )}
+
             <p className="px-3 pt-2 pb-1 text-[10px] font-extrabold tracking-wide text-slate-400">လုပ်ဆောင်ချက်များ</p>
             <MenuItem icon={FileText} label="ဆေးခန်းပြရန် PDF ထုတ်မည်" onClick={() => { onOpenPassportModal(); onClose(); }} />
             <MenuItem icon={Bell} label="သတိပေးချက်များ" badge={unreadCount} onClick={() => { onOpenNotifications(); onClose(); }} />
@@ -391,6 +505,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
               />
             )}
 
+            {/* Rail: the grouped module navigation above replaces these
+                section shortcuts; the drawer keeps them unchanged. */}
+            {!isRail && (
             <div className="border-t border-slate-100 my-2 pt-2">
                 <p className="px-3 pb-1 text-[10px] font-extrabold tracking-wide text-slate-400">ကျန်းမာရေး အပိုင်းများ</p>
                 {/* v2.4.18: family members are their OWN section now
@@ -405,6 +522,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <MenuItem icon={Stethoscope} label="အထူးကုနှင့် ကုထုံးများ" onClick={() => { setActiveTab('physio'); setCategoryGroup('specialty'); onClose(); }} />
                 <MenuItem icon={ShieldAlert} label="အရေးပေါ်နှင့် ကာကွယ်ရေး" onClick={() => { setActiveTab('firstaid'); setCategoryGroup('emergency'); onClose(); }} />
             </div>
+            )}
             
             <div className="border-t border-slate-100 my-2 pt-2">
                 <p className="px-3 pb-1 text-[10px] font-extrabold tracking-wide text-slate-400">အကောင့်နှင့် စနစ်</p>

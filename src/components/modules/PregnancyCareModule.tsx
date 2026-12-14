@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { 
   Heart, 
   Baby, 
@@ -62,7 +63,7 @@ interface TrimesterInfo {
 const TRIMESTER_DATA: TrimesterInfo[] = [
   {
     trimester: 1,
-    titleMm: 'ပထမ ၃ လပတ် (First Trimester)',
+    titleMm: 'ပထမ ၃ လပတ်',
     weeks: 'အပတ်စဉ် ၁ မှ ၁၂ အပတ်',
     babyGrowthMm: 'နှလုံးခုန်သံ စတင်ပေါ်ပေါက်လာပြီး ဦးနှောက်၊ ကျောရိုး၊ မျက်လုံး၊ လက်ချောင်း၊ ခြေချောင်းနှင့် အဓိက ကိုယ်တွင်းအင်္ဂါများ စတင်ဖွဲ့စည်းပါသည်။ သန္ဓေသားသည် သံပရာသီးအရွယ်ခန့် ရှိလာပါသည်။',
     motherChangesMm: 'မနက်ခင်း မအီမသာဖြစ်ခြင်း၊ အန်ခြင်း (Morning Sickness)၊ အလွန်အမင်း မောပန်းနွမ်းနယ်ခြင်း၊ ရင်သားတင်းမာနာကျင်ခြင်း၊ ဆီးခဏခဏသွားခြင်းနှင့် စိတ်ခံစားမှု အတက်အကျမြန်ခြင်းများ ဖြစ်ပေါ်တတ်ပါသည်။',
@@ -79,13 +80,13 @@ const TRIMESTER_DATA: TrimesterInfo[] = [
     ],
     dosAndDonts: [
       { do: 'တစ်နေ့လျှင် အနည်းဆုံး ၈ နာရီမှ ၉ နာရီ အိပ်ရေးဝဝ အိပ်စက်ပါ', dont: 'အရက်၊ ဆေးလိပ်နှင့် ကဖင်းဓာတ် အလွန်အကျွံ သောက်သုံးခြင်း လုံးဝရှောင်ပါ' },
-      { do: 'လတ်ဆတ်သော သစ်သီးနှင့် အရွက်စိမ်းများ စားပါ', dont: 'အစိမ်းစား အသား/ငါး (Sushi) နှင့် မကျက်တကျက် ဥများ လုံးဝမစားပါနှင့်' },
+      { do: 'လတ်ဆတ်သော သစ်သီးနှင့် အရွက်စိမ်းများ စားပါ', dont: 'အစိမ်းစား အသား/ငါး နှင့် မကျက်တကျက် ဥများ လုံးဝမစားပါနှင့်' },
       { do: 'သက်သောင့်သက်သာရှိသော ဖိနပ်နှင့် အဝတ်အစား ဝတ်ဆင်ပါ', dont: 'ဆရာဝန် ညွှန်ကြားချက်မပါဘဲ မည်သည့် အကိုက်အခဲပျောက်ဆေးမျှ မသောက်ပါနှင့်' }
     ]
   },
   {
     trimester: 2,
-    titleMm: 'ဒုတိယ ၃ လပတ် (Second Trimester)',
+    titleMm: 'ဒုတိယ ၃ လပတ်',
     weeks: 'အပတ်စဉ် ၁၃ မှ ၂၇ အပတ်',
     babyGrowthMm: 'ကလေးငယ်သည် မျက်တောင်ခတ်နိုင်ပြီး အသံများကို စတင်ကြားနိုင်ပါသည်။ လက်သည်းခြေသည်းများ ဖွဲ့စည်းပြီး အပတ် ၂၀ ဝန်းကျင်တွင် မိခင်သည် ကလေး၏ ပထမဆုံး လှုပ်ရှားမှုကို စတင်ခံစားရပါသည် (Quickening)။',
     motherChangesMm: 'မနက်ခင်းအန်ခြင်းများ သက်သာလာပြီး အားအင်ပိုမိုပြည့်ဝလာသော ရွှေရောင်ကာလ (Golden Period) ဖြစ်ပါသည်။ ဝမ်းဗိုက်သိသာစွာ ကြီးထွားလာပြီး ဗိုက်နှင့် ပေါင်တို့တွင် အကြောပြတ်ရာများ (Stretch marks) ပေါ်လာနိုင်ပါသည်။',
@@ -108,7 +109,7 @@ const TRIMESTER_DATA: TrimesterInfo[] = [
   },
   {
     trimester: 3,
-    titleMm: 'တတိယ ၃ လပတ် (Third Trimester)',
+    titleMm: 'တတိယ ၃ လပတ်',
     weeks: 'အပတ်စဉ် ၂၈ မှ မွေးဖွားသည်အထိ (၄၀ အပတ်)',
     babyGrowthMm: 'ကလေးသည် ကိုယ်အလေးချိန် လျင်မြန်စွာ တက်လာပြီး အဆုတ်အပါအဝင် အင်္ဂါအစိတ်အပိုင်းအားလုံး ပြီးပြည့်စုံစွာ ဖွံ့ဖြိုးလာပါသည်။ ကလေးခေါင်းသည် တင်ပါးဆုံတွင်းသို့ စတင်ဆင်းသက်လာပါသည် (Engagement)။',
     motherChangesMm: 'ရင်ပြည့်ရင်ကယ်ဖြစ်ခြင်း၊ အသက်ရှူမဝခြင်း၊ ခြေထောက်နှင့် ခြေကျင်းဝတ်များ ရောင်ရမ်းလာခြင်း၊ မကြာခဏ ဆီးသွားချင်ခြင်း၊ ခါးနာခြင်းနှင့် အိပ်မပျော်ခြင်းတို့ ဖြစ်တတ်ပါသည်။ မကြာခဏ သားအိမ်ညှစ်သလို ခံစားရနိုင်ပါသည် (Braxton Hicks Contractions)။',
@@ -291,7 +292,7 @@ export const PregnancyCareModule: React.FC = () => {
     {
       category: '📄 အရေးကြီး စာရွက်စာတမ်းများ',
       items: [
-        { id: 'doc1', text: 'ကိုယ်ဝန်ဆောင် ဆေးမှတ်တမ်းစာအုပ် (ANC Card) နှင့် အာထရာဆောင်း အဖြေများ' },
+        { id: 'doc1', text: 'ကိုယ်ဝန်ဆောင် ဆေးမှတ်တမ်းစာအုပ် နှင့် အာထရာဆောင်း အဖြေများ' },
         { id: 'doc2', text: 'မိခင်နှင့် ဖခင်၏ နိုင်ငံသားစိစစ်ရေးကတ် (NRC) / အိမ်ထောင်စုစာရင်း မိတ္တူ' },
         { id: 'doc3', text: 'ကျန်းမာရေး အာမခံကတ် သို့မဟုတ် ဆေးရုံဘောက်ချာ စာရွက်စာတမ်းများ' },
         { id: 'doc4', text: 'အရေးပေါ် ဆက်သွယ်ရမည့် ဖုန်းနံပါတ်များနှင့် ဆရာဝန်ဖုန်းနံပါတ်' }
@@ -301,22 +302,22 @@ export const PregnancyCareModule: React.FC = () => {
       category: '🤰 မွေးမိခင် မိခင်အတွက် လိုအပ်ချက်များ',
       items: [
         { id: 'mom1', text: 'ရှေ့ကြယ်သီးတပ် သက်သောင့်သက်သာ အင်္ကျီ/ဂါဝန် (နို့တိုက်ရလွယ်ကူသော) ၃ စုံ' },
-        { id: 'mom2', text: 'မွေးမိခင်သုံး လစဉ်သုံးပစ္စည်း (Maternity Pads) နှင့် တစ်ခါသုံး အတွင်းခံများ' },
-        { id: 'mom3', text: 'နို့တိုက် ဘရာစီယာ (Nursing Bra) နှင့် ရင်သားအစိုခံပြား (Breast Pads)' },
+        { id: 'mom2', text: 'မွေးမိခင်သုံး လစဉ်သုံးပစ္စည်း နှင့် တစ်ခါသုံး အတွင်းခံများ' },
+        { id: 'mom3', text: 'နို့တိုက် ဘရာစီယာ နှင့် ရင်သားအစိုခံပြား' },
         { id: 'mom4', text: 'ခြေအိတ်နွေးနွေး၊ ခေါင်းစွပ်၊ စောင်ပါး နှင့် ဖိနပ်အပါး' },
-        { id: 'mom5', text: 'သွားတိုက်တံ၊ မျက်နှာသုတ်ပုဝါ၊ ဆပ်ပြာ၊ နှုတ်ခမ်းအစိုဓာတ်ထိန်းဆီ (Lip balm)' },
-        { id: 'mom6', text: 'ဖုန်းအားသွင်းကြိုး (Power bank) နှင့် အားဖြည့် မုန့်အချို/ရေသန့်ဘူး' }
+        { id: 'mom5', text: 'သွားတိုက်တံ၊ မျက်နှာသုတ်ပုဝါ၊ ဆပ်ပြာ၊ နှုတ်ခမ်းအစိုဓာတ်ထိန်းဆီ' },
+        { id: 'mom6', text: 'ဖုန်းအားသွင်းကြိုး နှင့် အားဖြည့် မုန့်အချို/ရေသန့်ဘူး' }
       ]
     },
     {
       category: '👶 မွေးကင်းစ ကလေးငယ်အတွက် လိုအပ်ချက်များ',
       items: [
         { id: 'baby1', text: 'မွေးကင်းစ ကလေးဝတ် ချည်သားအင်္ကျီ ၄ စုံမှ ၅ စုံ' },
-        { id: 'baby2', text: 'ကလေးသေးခံ (Newborn Diapers) ၁ ထုပ် နှင့် ရေစိုတစ်ရှူး (Baby Wipes)' },
-        { id: 'baby3', text: 'ကလေးပတ် ပုဝါစောင် (Swaddle blankets) ၃ ထည်' },
+        { id: 'baby2', text: 'ကလေးသေးခံ ၁ ထုပ် နှင့် ရေစိုတစ်ရှူး' },
+        { id: 'baby3', text: 'ကလေးပတ် ပုဝါစောင် ၃ ထည်' },
         { id: 'baby4', text: 'ကလေး ခေါင်းစွပ်ဦးထုပ်၊ လက်အိတ်၊ ခြေအိတ် ၂ စုံစီ' },
-        { id: 'baby5', text: 'မွေးကင်းစ အနှီးထည် (Cloth diapers/nappies) ၁၀ ထည်ခန့်' },
-        { id: 'baby6', text: 'ကလေး ပြန်လည်ခေါ်ဆောင်ရန် ကားထိုင်ခုံ (Baby Car Seat) သို့မဟုတ် ပခက်ငယ်' }
+        { id: 'baby5', text: 'မွေးကင်းစ အနှီးထည် ၁၀ ထည်ခန့်' },
+        { id: 'baby6', text: 'ကလေး ပြန်လည်ခေါ်ဆောင်ရန် ကားထိုင်ခုံ သို့မဟုတ် ပခက်ငယ်' }
       ]
     }
   ];
@@ -333,16 +334,10 @@ export const PregnancyCareModule: React.FC = () => {
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="p-2 bg-white/20 backdrop-blur-md rounded-xl text-xl">🤰</span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 tracking-wide uppercase">
-                Maternal & Pregnancy Care
-              </span>
             </div>
             <h1 className="text-base font-bold tracking-tight">
               ကိုယ်ဝန်ဆောင် ကျန်းမာရေးနှင့် စောင့်ရှောက်မှု လမ်းညွှန်
-            </h1>
-            <p className="text-xs sm:text-sm text-teal-100 max-w-2xl leading-relaxed">
-              သန္ဓေဆောင်ကာလ ၃ လပတ် အဆင့်ဆင့် ပြောင်းလဲမှုများ၊ အန္တရာယ်လက္ခဏာများ၊ EDD မွေးဖွားရက် တွက်ချက်ခြင်း၊ ကလေးလှုပ်ရှားမှု ရေတွက်စနစ်နှင့် ဆေးရုံအိတ် ပြင်ဆင်မှု စစ်ဆေးလွှာ။
-            </p>
+             <InfoTip text="သန္ဓေဆောင်ကာလ ၃ လပတ် အဆင့်ဆင့် ပြောင်းလဲမှုများ၊ အန္တရာယ်လက္ခဏာများ၊ EDD မွေးဖွားရက် တွက်ချက်ခြင်း၊ ကလေးလှုပ်ရှားမှု ရေတွက်စနစ်နှင့် ဆေးရုံအိတ် ပြင်ဆင်မှု စစ်ဆေးလွှာ။" /></h1>
           </div>
           <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-2 rounded-xl text-xs border border-white/20 shrink-0">
             <Heart className="w-4 h-4 text-rose-300" />
@@ -355,16 +350,16 @@ export const PregnancyCareModule: React.FC = () => {
       <div className="bg-red-50 border-2 border-red-300 rounded-2xl p-3 sm:p-4 text-red-950 space-y-3 shadow-xs">
         <div className="flex items-center gap-2 text-red-700 font-bold text-sm">
           <ShieldAlert className="w-5 h-5 text-red-600 shrink-0" />
-          <span>⚠️ ကိုယ်ဝန်ဆောင်ချိန် ချက်ချင်း ဆေးရုံ/ဆေးခန်း ပြသရမည့် အရေးပေါ် အန္တရာယ်လက္ခဏာများ (Danger Signs)</span>
+          <span>⚠️ ကိုယ်ဝန်ဆောင်ချိန် ချက်ချင်း ဆေးရုံ/ဆေးခန်း ပြသရမည့် အရေးပေါ် အန္တရာယ်လက္ခဏာများ</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs text-red-900 font-medium">
           <div className="p-2.5 bg-white/80 rounded-xl border border-red-200 flex items-start gap-2">
             <span className="text-red-600 font-bold text-base leading-none">•</span>
-            <span>မိန်းမကိုယ်မှ သွေးဆင်းခြင်း သို့မဟုတ် သွေးစွန်းခြင်း (Vaginal Bleeding)</span>
+            <span>မိန်းမကိုယ်မှ သွေးဆင်းခြင်း သို့မဟုတ် သွေးစွန်းခြင်း</span>
           </div>
           <div className="p-2.5 bg-white/80 rounded-xl border border-red-200 flex items-start gap-2">
             <span className="text-red-600 font-bold text-base leading-none">•</span>
-            <span>ပြင်းထန်စွာ ခေါင်းကိုက်ခြင်း၊ မျက်စိပြာခြင်း/ဝေဝါးခြင်း (Pre-eclampsia)</span>
+            <span>ပြင်းထန်စွာ ခေါင်းကိုက်ခြင်း၊ မျက်စိပြာခြင်း/ဝေဝါးခြင်း</span>
           </div>
           <div className="p-2.5 bg-white/80 rounded-xl border border-red-200 flex items-start gap-2">
             <span className="text-red-600 font-bold text-base leading-none">•</span>
@@ -372,7 +367,7 @@ export const PregnancyCareModule: React.FC = () => {
           </div>
           <div className="p-2.5 bg-white/80 rounded-xl border border-red-200 flex items-start gap-2">
             <span className="text-red-600 font-bold text-base leading-none">•</span>
-            <span>ရေမြွှာရည် စောစီးစွာ ပေါက်ခြင်း သို့မဟုတ် အရည်များ ဆင်းခြင်း (Water Leaking)</span>
+            <span>ရေမြွှာရည် စောစီးစွာ ပေါက်ခြင်း သို့မဟုတ် အရည်များ ဆင်းခြင်း</span>
           </div>
           <div className="p-2.5 bg-white/80 rounded-xl border border-red-200 flex items-start gap-2">
             <span className="text-red-600 font-bold text-base leading-none">•</span>
@@ -396,13 +391,12 @@ export const PregnancyCareModule: React.FC = () => {
             <div>
               <h2 className="text-sm font-bold text-slate-800">
                 📅 မွေးဖွားမည့်ရက် (EDD) တွက်ချက်ခြင်း
-              </h2>
-              <p className="text-[11px] text-slate-500">နောက်ဆုံး ရာသီစတင်ရက် (LMP) ဖြင့် တွက်ပါ</p>
+               <InfoTip text="နောက်ဆုံး ရာသီစတင်ရက် (LMP) ဖြင့် တွက်ပါ" /></h2>
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700">နောက်ဆုံး ရာသီစတင်ခဲ့သည့်ရက် (LMP Date)</label>
+            <label className="text-xs font-bold text-slate-700">နောက်ဆုံး ရာသီစတင်ခဲ့သည့်ရက်</label>
             <input 
               type="date" 
               value={lmpDate}
@@ -459,9 +453,8 @@ export const PregnancyCareModule: React.FC = () => {
               </div>
               <div>
                 <h2 className="text-sm font-bold text-slate-800">
-                  🦶 ကလေးလှုပ်ရှားမှု ရေတွက်စနစ် (Fetal Kick Counter)
-                </h2>
-                <p className="text-[11px] text-slate-500">၂ နာရီအတွင်း ကလေး ၁၀ ကြိမ် လှုပ်ရှားမှုကို ရေတွက်ပါ</p>
+                  🦶 ကလေးလှုပ်ရှားမှု ရေတွက်စနစ်
+                 <InfoTip text="၂ နာရီအတွင်း ကလေး ၁၀ ကြိမ် လှုပ်ရှားမှုကို ရေတွက်ပါ" /></h2>
               </div>
             </div>
             <div className="flex items-center gap-1.5">
@@ -526,8 +519,7 @@ export const PregnancyCareModule: React.FC = () => {
           <div>
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
               🌱 သန္ဓေဆောင် ကာလအလိုက် ပြည့်စုံသော စောင့်ရှောက်မှု လမ်းညွှန်
-            </h2>
-            <p className="text-xs text-slate-500">ပထမ၊ ဒုတိယနှင့် တတိယ ၃ လပတ်အလိုက် အပြောင်းအလဲများနှင့် လိုက်နာရန်များ</p>
+             <InfoTip text="ပထမ၊ ဒုတိယနှင့် တတိယ ၃ လပတ်အလိုက် အပြောင်းအလဲများနှင့် လိုက်နာရန်များ" /></h2>
           </div>
 
           {/* Trimester Tabs */}
@@ -608,7 +600,7 @@ export const PregnancyCareModule: React.FC = () => {
 
               {/* Do's and Don'ts */}
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-3">
-                <span className="text-xs font-bold text-slate-800 block">⚖️ ပြုလုပ်ရန် နှင့် ရှောင်ကြဉ်ရန်များ (Do's & Don'ts)</span>
+                <span className="text-xs font-bold text-slate-800 block">⚖️ ပြုလုပ်ရန် နှင့် ရှောင်ကြဉ်ရန်များ</span>
                 <div className="space-y-2">
                   {tri.dosAndDonts.map((item, idx) => (
                     <div key={idx} className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -638,9 +630,8 @@ export const PregnancyCareModule: React.FC = () => {
             </div>
             <div>
               <h2 className="text-base font-bold text-slate-900">
-                🧳 ဆေးရုံသွား အိတ်ပြင်ဆင်မှု စစ်ဆေးလွှာ (Hospital Bag Checklist)
-              </h2>
-              <p className="text-xs text-slate-500">မွေးဖွားရန် ဆေးရုံတက်ရောက်ချိန် မဖြစ်မနေ ယူဆောင်သွားရမည့် ပစ္စည်းများ</p>
+                🧳 ဆေးရုံသွား အိတ်ပြင်ဆင်မှု စစ်ဆေးလွှာ
+               <InfoTip text="မွေးဖွားရန် ဆေးရုံတက်ရောက်ချိန် မဖြစ်မနေ ယူဆောင်သွားရမည့် ပစ္စည်းများ" /></h2>
             </div>
           </div>
 

@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { Modal } from '../common/Modal';
 import { Plus, Trash2, Heart, Activity, AlertCircle, Info, Calendar, BarChart2, Table, TrendingUp, Utensils, Pencil } from 'lucide-react';
 import { useHealthData } from '../../context/HealthDataContext';
@@ -332,13 +333,13 @@ export const BloodPressureModule: React.FC = () => {
           <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Activity className="w-6 h-6 text-rose-500" />
             သွေးတိုး / သွေးပေါင်ချိန် မှတ်တမ်း
-          </h2>
+           <InfoTip text="နေ့စဉ် သွေးပေါင်ချိန်ကို တိကျစွာမှတ်တမ်းတင်ပြီး နှလုံးနှင့် သွေးကြောကျန်းမာရေးကို စောင့်ကြပ်ပါ" /> </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             {selectedPatient
               ? `အသုံးပြုသူ ${selectedPatient.displayName} ၏ သွေးပေါင်ချိန်စောင့်ကြည့်မှု`
               : selectedFamilyMember
                 ? `အသုံးပြုသူ ${selectedFamilyMember.name} ၏ သွေးပေါင်ချိန်စောင့်ကြည့်မှု`
-                : 'နေ့စဉ် သွေးပေါင်ချိန်ကို တိကျစွာမှတ်တမ်းတင်ပြီး နှလုံးနှင့် သွေးကြောကျန်းမာရေးကို စောင့်ကြပ်ပါ'}
+                : ''}
           </p>
         </div>
 
@@ -356,7 +357,7 @@ export const BloodPressureModule: React.FC = () => {
         {/* Latest Reading */}
         <div className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-            <span>နောက်ဆုံးတိုင်းတာချက် (Latest)</span>
+            <span>နောက်ဆုံးတိုင်းတာချက်</span>
             <Activity className="w-4 h-4 text-rose-500" />
           </div>
           <div className="flex items-baseline gap-1 mt-1">
@@ -388,7 +389,7 @@ export const BloodPressureModule: React.FC = () => {
         {/* Pulse */}
         <div className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-            <span>နှလုံးခုန်နှုန်း (Pulse)</span>
+            <span>နှလုံးခုန်နှုန်း</span>
             <Heart className="w-4 h-4 text-amber-500" />
           </div>
           <div className="flex items-baseline gap-1 mt-1">
@@ -405,7 +406,7 @@ export const BloodPressureModule: React.FC = () => {
         {/* Average BP */}
         <div className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-            <span>ပျမ်းမျှ သွေးပေါင်ချိန် (Average)</span>
+            <span>ပျမ်းမျှ သွေးပေါင်ချိန်</span>
             <Info className="w-4 h-4 text-blue-500" />
           </div>
           <div className="flex items-baseline gap-1 mt-1">
@@ -456,7 +457,7 @@ export const BloodPressureModule: React.FC = () => {
               }`}
             >
               <BarChart2 className="w-3.5 h-3.5 text-rose-600" />
-              <span>📊 Graph & Data</span>
+              <span>📊 ဂရပ်နှင့် မှတ်တမ်း</span>
             </button>
             <button
               onClick={() => setViewMode('graph')}
@@ -467,7 +468,7 @@ export const BloodPressureModule: React.FC = () => {
               }`}
             >
               <TrendingUp className="w-3.5 h-3.5 text-rose-600" />
-              <span>📈 Graph View</span>
+              <span>📈 ဂရပ်</span>
             </button>
             <button
               onClick={() => setViewMode('table')}
@@ -478,7 +479,7 @@ export const BloodPressureModule: React.FC = () => {
               }`}
             >
               <Table className="w-3.5 h-3.5 text-rose-600" />
-              <span>📋 Data ဇယား</span>
+              <span>📋 မှတ်တမ်းဇယား</span>
             </button>
           </div>
 
@@ -562,9 +563,9 @@ export const BloodPressureModule: React.FC = () => {
                 <tr>
                   <th className="py-2 px-3 font-medium">ရက်စွဲ / အချိန်</th>
                   {isPooledView && <th className="py-2 px-3 font-medium">ပိုင်ရှင်</th>}
-                  <th className="py-2 px-3 font-medium">အပေါ်သွေး (Sys)</th>
-                  <th className="py-2 px-3 font-medium">အောက်သွေး (Dia)</th>
-                  <th className="py-2 px-3 font-medium">နှလုံးခုန် (Pulse)</th>
+                  <th className="py-2 px-3 font-medium">အပေါ်သွေး</th>
+                  <th className="py-2 px-3 font-medium">အောက်သွေး</th>
+                  <th className="py-2 px-3 font-medium">နှလုံးခုန်</th>
                   <th className="py-2 px-3 font-medium">အခြေအနေ သတ်မှတ်ချက်</th>
                   <th className="py-2 px-3 font-medium">စားသုံးခဲ့သော အစားအသောက်</th>
                   <th className="py-2 px-3 font-medium">တိုင်းတာချိန်</th>
@@ -827,7 +828,7 @@ export const BloodPressureModule: React.FC = () => {
               {/* Notes */}
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  ထပ်ဆောင်းမှတ်ချက် (General Notes)
+                  ထပ်ဆောင်းမှတ်ချက်
                 </label>
                 <input
                   type="text"

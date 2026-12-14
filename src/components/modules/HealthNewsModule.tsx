@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { 
   Search, 
   Bookmark, 
@@ -359,10 +360,7 @@ export const HealthNewsModule: React.FC = () => {
                 </div>
                 <h2 className="text-base font-extrabold text-slate-900">
                   ကျန်းမာရေး ဗဟုသုတ စာကြည့်တိုက်
-                </h2>
-                <p className="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
-                  ကာကွယ်ဆေးများ၊ သိုင်းရွိုက်၊ သွေးတိုး၊ ဆီးချို၊ နှလုံး၊ အသည်း၊ ကျောက်ကပ်၊ ကလေးနှင့် သက်ကြီးကျန်းမာရေးအတွက် အထူးကုဆရာဝန်ကြီးများ၏ လက်တွေ့ကျ လမ်းညွှန်ချက်များ
-                </p>
+                 <InfoTip text="ကာကွယ်ဆေးများ၊ သိုင်းရွိုက်၊ သွေးတိုး၊ ဆီးချို၊ နှလုံး၊ အသည်း၊ ကျောက်ကပ်၊ ကလေးနှင့် သက်ကြီးကျန်းမာရေးအတွက် အထူးကုဆရာဝန်ကြီးများ၏ လက်တွေ့ကျ လမ်းညွှန်ချက်များ" /></h2>
                 <p className="text-[11px] text-slate-500 mt-2 max-w-2xl leading-relaxed bg-white/70 border border-emerald-100 rounded-xl px-2.5 py-2">
                   ℹ️ ဤဆောင်းပါးများသည် သတင်းမဟုတ်ပါ — App ထဲမှာ ထည့်သွင်းထားသော အထွေထွေ ကျန်းမာရေး ဗဟုသုတ စာစောင်များဖြစ်ပြီး အကြောင်းအရာ အသစ် အလိုအလျောက် တက်မလာပါ။ မိမိတစ်ဦးချင်းစီအတွက် ဆေးညွှန်းမဟုတ်ပါ — ရောဂါအခြေအနေအတွက် ဆရာဝန်နှင့် တိုက်ရိုက် ပြသပါ။
                 </p>
@@ -598,7 +596,7 @@ export const HealthNewsModule: React.FC = () => {
               <div className="p-3 rounded-2xl bg-emerald-50/90 border border-emerald-200 text-xs shadow-xs">
                 <div className="flex items-center gap-2 font-bold text-emerald-900 mb-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>အဓိက လိုက်နာဆောင်ရွက်ရန် အချက်များ (Key Action Points):</span>
+                  <span>အဓိက လိုက်နာဆောင်ရွက်ရန် အချက်များ:</span>
                 </div>
                 <ul className="space-y-2 text-slate-700">
                   {activeArticle.keyTakeaways.map((point, idx) => (

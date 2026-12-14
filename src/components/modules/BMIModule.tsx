@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { Modal } from '../common/Modal';
 import { 
   Scale, 
@@ -557,13 +558,13 @@ export const BMIModule: React.FC = () => {
             <div>
               <h2 className="text-base font-bold text-slate-900 dark:text-white">
                 BMI နှင့် ခန္ဓာကိုယ် ဖွဲ့စည်းမှု တွက်ချက်ခြင်း
-              </h2>
+               <InfoTip text="အရပ်အမောင်း၊ ကိုယ်အလေးချိန်၊ မွေးသက္ကရာဇ်မှ အသက်တွက်ချက်မှုနှင့် ကျန်းမာသော ကိုယ်အလေးချိန် အညွှန်းကိန်းများ" /> </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 {selectedPatient
                   ? `အသုံးပြုသူ ${selectedPatient.displayName} ၏ BMI မှတ်တမ်းများ`
                   : selectedFamilyMember
                     ? `အသုံးပြုသူ ${selectedFamilyMember.name} ၏ BMI မှတ်တမ်းများ`
-                    : 'အရပ်အမောင်း၊ ကိုယ်အလေးချိန်၊ မွေးသက္ကရာဇ်မှ အသက်တွက်ချက်မှုနှင့် ကျန်းမာသော ကိုယ်အလေးချိန် အညွှန်းကိန်းများ'}
+                    : ''}
               </p>
             </div>
           </div>
@@ -595,7 +596,7 @@ export const BMIModule: React.FC = () => {
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-400 flex items-center gap-1.5">
               <Calendar className="w-4 h-4 text-teal-500" />
-              တွက်ချက်ထားသော အသက် (Age)
+              တွက်ချက်ထားသော အသက်
             </span>
             <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 font-semibold border border-teal-200 dark:border-teal-800">
               အလိုအလျောက်
@@ -608,7 +609,7 @@ export const BMIModule: React.FC = () => {
                 {activeAgeYears !== null ? activeAgeYears : '--'}
               </span>
               <span className="text-sm font-semibold text-slate-500">
-                {activeAgeYears !== null ? 'နှစ် (Years)' : 'နှစ်'}
+                {activeAgeYears !== null ? 'နှစ်' : 'နှစ်'}
               </span>
             </div>
 
@@ -678,7 +679,7 @@ export const BMIModule: React.FC = () => {
             <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] text-slate-500 flex items-center justify-between">
               <span>စံသတ်မှတ်ချက်:</span>
               <span className="font-semibold text-slate-700 dark:text-slate-300">
-                အာရှပစိဖိတ် (Asian Criteria)
+                အာရှပစိဖိတ်
               </span>
             </div>
           </div>
@@ -754,10 +755,7 @@ export const BMIModule: React.FC = () => {
         <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
           <Activity className="w-4 h-4 text-teal-600" />
           အာရှ-ပစိဖိတ် BMI စံသတ်မှတ်ချက် တိုင်းတာပြကွက် (Asian BMI Classification Spectrum)
-        </h3>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">
-          အာရှလူမျိုးများတွင် ခန္ဓာကိုယ်အဆီဓာတ် ပိုမိုလွယ်ကူစွာ စုစည်းတတ်သဖြင့် WHO Asian Standard အရ BMI ၂၃ နှင့်အထက်တွင် ကျန်းမာရေးစောင့်ရှောက်မှု စတင်ရန် သတ်မှတ်ထားပါသည်
-        </p>
+         <InfoTip text="အာရှလူမျိုးများတွင် ခန္ဓာကိုယ်အဆီဓာတ် ပိုမိုလွယ်ကူစွာ စုစည်းတတ်သဖြင့် WHO Asian Standard အရ BMI ၂၃ နှင့်အထက်တွင် ကျန်းမာရေးစောင့်ရှောက်မှု စတင်ရန် သတ်မှတ်ထားပါသည်" /></h3>
 
         {/* Visual Multi-Color Bar */}
         <div className="relative pt-6 pb-2">
@@ -877,7 +875,7 @@ export const BMIModule: React.FC = () => {
               }`}
             >
               <BarChart2 className="w-3.5 h-3.5 text-teal-600" />
-              <span>📊 Graph & Data</span>
+              <span>📊 ဂရပ်နှင့် မှတ်တမ်း</span>
             </button>
             <button
               onClick={() => setViewMode('graph')}
@@ -888,7 +886,7 @@ export const BMIModule: React.FC = () => {
               }`}
             >
               <TrendingUp className="w-3.5 h-3.5 text-teal-600" />
-              <span>📈 Graph View</span>
+              <span>📈 ဂရပ်</span>
             </button>
             <button
               onClick={() => setViewMode('table')}
@@ -899,7 +897,7 @@ export const BMIModule: React.FC = () => {
               }`}
             >
               <Table className="w-3.5 h-3.5 text-teal-600" />
-              <span>📋 Data ဇယား</span>
+              <span>📋 မှတ်တမ်းဇယား</span>
             </button>
           </div>
 
@@ -1017,8 +1015,8 @@ export const BMIModule: React.FC = () => {
                   <tr>
                     <th className="py-2 px-3 font-semibold">ရက်စွဲ</th>
                     {isPooledView && <th className="py-2 px-3 font-semibold">ပိုင်ရှင်</th>}
-                    <th className="py-2 px-3 font-semibold">အရပ် (Height)</th>
-                    <th className="py-2 px-3 font-semibold">ကိုယ်အလေးချိန် (Weight)</th>
+                    <th className="py-2 px-3 font-semibold">အရပ်</th>
+                    <th className="py-2 px-3 font-semibold">ကိုယ်အလေးချိန်</th>
                     <th className="py-2 px-3 font-semibold">BMI တန်ဖိုး</th>
                     <th className="py-2 px-3 font-semibold">အဆင့်ခွဲခြားချက်</th>
                     <th className="py-2 px-3 font-semibold">ခါးအတိုင်းအတာ</th>
@@ -1137,7 +1135,7 @@ export const BMIModule: React.FC = () => {
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                     <Ruler className="w-3.5 h-3.5 text-teal-600" />
-                    အရပ်အမောင်း (Height)
+                    အရပ်အမောင်း
                   </label>
                   <div className="flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5 text-[11px] font-bold">
                     <button
@@ -1208,7 +1206,7 @@ export const BMIModule: React.FC = () => {
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                     <Scale className="w-3.5 h-3.5 text-teal-600" />
-                    ကိုယ်အလေးချိန် (Weight)
+                    ကိုယ်အလေးချိန်
                   </label>
                   <div className="flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5 text-[11px] font-bold">
                     <button
@@ -1278,7 +1276,7 @@ export const BMIModule: React.FC = () => {
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                    ရက်စွဲ (Date)
+                    ရက်စွဲ
                   </label>
                   <input
                     type="date"
@@ -1313,7 +1311,7 @@ export const BMIModule: React.FC = () => {
               {/* Notes */}
               <div>
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                  မှတ်ချက် (Notes)
+                  မှတ်ချက်
                 </label>
                 <input
                   type="text"
@@ -1374,7 +1372,7 @@ export const BMIModule: React.FC = () => {
             <form onSubmit={handleSaveProfile} className="mt-3 space-y-3">
               <div>
                 <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                  မွေးသက္ကရာဇ် (Date of Birth)
+                  မွေးသက္ကရာဇ်
                 </label>
                 <input
                   type="date"
@@ -1400,7 +1398,7 @@ export const BMIModule: React.FC = () => {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                    ကျား/မ (Gender)
+                    ကျား/မ
                   </label>
                   <select
                     value={editGender}
@@ -1408,15 +1406,15 @@ export const BMIModule: React.FC = () => {
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs"
                   >
                     <option value="">မရွေးရသေးပါ</option>
-                    <option value="male">အမျိုးသား (Male)</option>
-                    <option value="female">အမျိုးသမီး (Female)</option>
-                    <option value="other">အခြား (Other)</option>
+                    <option value="male">အမျိုးသား</option>
+                    <option value="female">အမျိုးသမီး</option>
+                    <option value="other">အခြား</option>
                   </select>
                 </div>
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                    သွေးအုပ်စု (Blood Type)
+                    သွေးအုပ်စု
                   </label>
                   <select
                     value={editBloodType}

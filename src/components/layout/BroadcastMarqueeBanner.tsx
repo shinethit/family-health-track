@@ -86,7 +86,7 @@ export const BroadcastMarqueeBanner: React.FC<BroadcastMarqueeBannerProps> = ({ 
         <button
           onClick={() => setIsPaused(!isPaused)}
           className="p-1 rounded-md hover:bg-white/20 transition-colors cursor-pointer text-[10px] font-bold"
-          title={isPaused ? "ပြန်ဖွင့်မည် (Play)" : "ခေတ္တရပ်မည် (Pause)"}
+          title={isPaused ? "ပြန်ဖွင့်မည်" : "ခေတ္တရပ်မည်"}
         >
           {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
         </button>

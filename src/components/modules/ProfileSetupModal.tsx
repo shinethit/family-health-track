@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { User, Check, Calendar, Ruler, Scale, AlertCircle, AtSign } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Modal } from '../common/Modal';
@@ -272,10 +273,7 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({ isOpen, on
       <div>
         <h3 className="text-base font-bold text-slate-900 dark:text-white">
           ကိုယ်ရေးအချက်အလက် ဖြည့်စွက်ခြင်း
-        </h3>
-        <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-          အချက်အလက်များကို နောက်မှ ပြန်ပြင်လို့ရပါသည်
-        </p>
+         <InfoTip text="အချက်အလက်များကို နောက်မှ ပြန်ပြင်လို့ရပါသည်" /></h3>
       </div>
     </div>
   );
@@ -322,7 +320,7 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({ isOpen, on
 
           <div>
             <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              အသုံးပြုသူအမည် (Username)
+              အသုံးပြုသူအမည် <InfoTip text="အင်္ဂလိပ်အက္ခရာအသေး၊ ဂဏန်း၊ _ သို့မဟုတ် . သာ — ၃ လုံးမှ ၂၀ လုံးအထိ။ အီးမေးလ်အစား ဒီအမည်နဲ့ ဝင်လို့ရပါမယ်။" />
             </label>
             <div className="relative">
               <AtSign className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
@@ -334,9 +332,6 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({ isOpen, on
                 className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
               />
             </div>
-            <p className="text-[11px] text-slate-400 mt-1">
-              အင်္ဂလိပ်အက္ခရာအသေး၊ ဂဏန်း၊ _ သို့မဟုတ် . သာ — ၃ လုံးမှ ၂၀ လုံးအထိ။ Email အစား ဒီ username နဲ့ ဝင်လို့ရပါမယ်။
-            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -365,9 +360,9 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({ isOpen, on
                 className="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
               >
                 <option value="">မရွေးပါ</option>
-                <option value="male">ကျား (Male)</option>
-                <option value="female">မ (Female)</option>
-                <option value="other">အခြား (Other)</option>
+                <option value="male">ကျား</option>
+                <option value="female">မ</option>
+                <option value="other">အခြား</option>
               </select>
             </div>
           </div>

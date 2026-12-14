@@ -321,7 +321,7 @@ export const TrendsOverview: React.FC<TrendsOverviewProps> = ({ onNavigateTab })
 
   if (latestLab?.renal?.uricAcid && latestLab.renal.uricAcid > 7.2) {
     alerts.push({
-      title: 'ယူရစ်အက်စစ် မြင့်မားနေသည် (Uric Acid High)',
+      title: 'ယူရစ်အက်စစ် မြင့်မားနေသည်',
       desc: `ယူရစ်အက်စစ် ${latestLab.renal.uricAcid} mg/dL ဖြစ်သဖြင့် အဆစ်အမြစ်ရောင်ခြင်း (ဂေါက်) မဖြစ်စေရန် အသားနီ၊ ကလီစာနှင့် ဘီယာ ရှောင်ပါ။`,
       type: 'warning',
     });
@@ -479,7 +479,7 @@ export const TrendsOverview: React.FC<TrendsOverviewProps> = ({ onNavigateTab })
       <div className="bg-white rounded-2xl border border-slate-200 shadow-xs divide-y divide-slate-100 overflow-hidden">
         {/* Age & Profile — E-L3: age is not a BMI shortcut; no navigation. */}
         <div className="flex items-center justify-between gap-2 px-3 py-2">
-          <span className="text-xs font-bold text-slate-500 shrink-0">အသက် (Age)</span>
+          <span className="text-xs font-bold text-slate-500 shrink-0">အသက်</span>
           <span className="text-right min-w-0">
             <span className="text-sm font-extrabold font-mono text-slate-900">
               {activeAgeYears !== null ? activeAgeYears : '--'} <span className="text-[11px] text-slate-500 font-sans">နှစ်</span>
@@ -611,7 +611,7 @@ export const TrendsOverview: React.FC<TrendsOverviewProps> = ({ onNavigateTab })
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
               }`}
             >
-              📊 Graph & Data
+              📊 ဂရပ်နှင့် မှတ်တမ်း
             </button>
             <button
               onClick={() => setViewMode('graph')}
@@ -621,7 +621,7 @@ export const TrendsOverview: React.FC<TrendsOverviewProps> = ({ onNavigateTab })
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
               }`}
             >
-              📈 Graph View သာ
+              📈 ဂရပ်သာ
             </button>
             <button
               onClick={() => setViewMode('table')}
@@ -631,7 +631,7 @@ export const TrendsOverview: React.FC<TrendsOverviewProps> = ({ onNavigateTab })
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
               }`}
             >
-              📋 Data ဇယားသာ
+              📋 မှတ်တမ်းဇယားသာ
             </button>
           </div>
         </div>
@@ -750,7 +750,7 @@ export const TrendsOverview: React.FC<TrendsOverviewProps> = ({ onNavigateTab })
                       <th className="py-2 px-3 font-semibold">ရက်စွဲ / အချိန်</th>
                       <th className="py-2 px-3 font-semibold">အပေါ်သွေး (SYS)</th>
                       <th className="py-2 px-3 font-semibold">အောက်သွေး (DIA)</th>
-                      <th className="py-2 px-3 font-semibold">နှလုံးခုန် (Pulse)</th>
+                      <th className="py-2 px-3 font-semibold">နှလုံးခုန်</th>
                       <th className="py-2 px-3 font-semibold">အခြေအနေ</th>
                       <th className="py-2 px-3 font-semibold">တိုင်းချိန် အခြေအနေ</th>
                       <th className="py-2 px-3 font-semibold">စားသုံးခဲ့သော အစားအသောက်</th>
@@ -906,7 +906,7 @@ export const TrendsOverview: React.FC<TrendsOverviewProps> = ({ onNavigateTab })
                   <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 border-b border-slate-200 dark:border-slate-800">
                     <tr>
                       <th className="py-2 px-3 font-semibold">ရက်စွဲ</th>
-                      <th className="py-2 px-3 font-semibold">အရပ် (Height)</th>
+                      <th className="py-2 px-3 font-semibold">အရပ်</th>
                       <th className="py-2 px-3 font-semibold">ကိုယ်အလေးချိန်</th>
                       <th className="py-2 px-3 font-semibold">BMI တန်ဖိုး</th>
                       <th className="py-2 px-3 font-semibold">အဆင့်သတ်မှတ်ချက်</th>
@@ -973,7 +973,7 @@ export const TrendsOverview: React.FC<TrendsOverviewProps> = ({ onNavigateTab })
             </div>
             <div>
               <h3 className="font-bold text-base text-slate-900">
-                ဆရာဝန်၏ ကျန်းမာရေးလမ်းညွှန်ချက်များနှင့် ဆေးညွှန်းများ (Doctor Consultations)
+                ဆရာဝန်၏ ကျန်းမာရေးလမ်းညွှန်ချက်များနှင့် ဆေးညွှန်းများ
               </h3>
               <p className="text-xs text-slate-600">
                 {viewName} အတွက် ဆရာဝန်မှ အကြံပြုထားသော အစားအသောက်နှင့် ဆေးဝါးသုံးစွဲမှု လမ်းညွှန်ချက်များ
@@ -1019,7 +1019,7 @@ export const TrendsOverview: React.FC<TrendsOverviewProps> = ({ onNavigateTab })
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
             {/* Hb */}
             <div className="p-2 rounded-2xl bg-slate-50 border border-slate-200">
-              <span className="text-slate-500 block text-[11px] font-bold">သွေးအား (Hb)</span>
+              <span className="text-slate-500 block text-[11px] font-bold">သွေးအား</span>
               <span className="text-base font-extrabold font-mono text-slate-900">
                 {latestLab.cbc?.hemoglobin != null ? `${latestLab.cbc.hemoglobin} g/dL` : '--'}
               </span>
@@ -1055,7 +1055,7 @@ export const TrendsOverview: React.FC<TrendsOverviewProps> = ({ onNavigateTab })
 
             {/* Creatinine */}
             <div className="p-2 rounded-2xl bg-slate-50 border border-slate-200">
-              <span className="text-slate-500 block text-[11px] font-bold">ကျောက်ကပ် (Creatinine)</span>
+              <span className="text-slate-500 block text-[11px] font-bold">ကျောက်ကပ်</span>
               <span className="text-base font-extrabold font-mono text-slate-900">
                 {latestLab.renal?.creatinine != null ? `${latestLab.renal.creatinine} mg/dL` : '--'}
               </span>
@@ -1067,7 +1067,7 @@ export const TrendsOverview: React.FC<TrendsOverviewProps> = ({ onNavigateTab })
 
             {/* Uric Acid */}
             <div className="p-2 rounded-2xl bg-slate-50 border border-slate-200">
-              <span className="text-slate-500 block text-[11px] font-bold">ဂေါက်/ယူရစ် (Uric Acid)</span>
+              <span className="text-slate-500 block text-[11px] font-bold">ဂေါက်/ယူရစ်</span>
               <span className="text-base font-extrabold font-mono text-slate-900">
                 {latestLab.renal?.uricAcid != null ? `${latestLab.renal.uricAcid} mg/dL` : '--'}
               </span>
@@ -1079,7 +1079,7 @@ export const TrendsOverview: React.FC<TrendsOverviewProps> = ({ onNavigateTab })
 
             {/* Cholesterol */}
             <div className="p-2 rounded-2xl bg-slate-50 border border-slate-200">
-              <span className="text-slate-500 block text-[11px] font-bold">ကိုလက်စထရော (Chol)</span>
+              <span className="text-slate-500 block text-[11px] font-bold">ကိုလက်စထရော</span>
               <span className="text-base font-extrabold font-mono text-slate-900">
                 {latestLab.lipid?.totalCholesterol != null ? `${latestLab.lipid.totalCholesterol} mg/dL` : '--'}
               </span>

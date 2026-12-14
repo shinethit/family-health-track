@@ -1,5 +1,7 @@
 import React, { useState, useMemo } from 'react';
-import { ShieldCheck, CheckCircle2, AlertCircle, X, ChevronDown, ChevronUp } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, AlertCircle, X, ChevronDown, ChevronUp, Search, UserPlus, Users, Check } from 'lucide-react';
+import { useLayoutTier } from '../../hooks/useLayoutTier';
+import { railHeightCss } from '../../lib/layoutTier';
 import { useHealthData, isPatientOnly, resolveCleanName } from '../../context/HealthDataContext';
 import { useAuth } from '../../context/AuthContext';
 import { calculateBPCategory, calculateGlucoseStatus } from '../../lib/medicalCalculations';
@@ -84,6 +86,9 @@ export const AdminPatientPortal: React.FC = () => {
   } = useHealthData();
   const { isAdmin } = useAuth();
 
+  // v2.4.26: big-screen master-detail columns (directory / selected
+  // user / Q&A + alerts). Phone keeps the single column exactly.
+  const layoutTier = useLayoutTier();
   const [searchTerm, setSearchTerm] = useState('');
   const [filterCondition, setFilterCondition] = useState<string>('all');
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -367,7 +372,207 @@ export const AdminPatientPortal: React.FC = () => {
     familyMembers.some((f) => f.id === questionUserId);
 
   return (
-    <div className="space-y-6">
+    <div className="md:grid md:grid-cols-[232px_minmax(0,1fr)] md:grid-rows-[auto_minmax(0,1fr)] md:gap-5 md:items-start xl:grid-cols-[248px_minmax(0,780px)_308px] xl:justify-center">
+      {/* Left column (big screens): user directory — search + rows.
+          Picking a person here shows their records in the centre
+          without leaving the page. Same search/filter state as the
+          centre list, so both stay in step. */}
+      {/* Single mount: directory exists only on big screens — on a
+          phone it is not in the DOM at all (no hidden duplicate
+          search input); the centre list owns search there. */}
+      {layoutTier !== 'phone' && (
+      <aside
+        className="shell-rail block sticky self-start min-w-0 md:col-start-1 md:row-start-1 md:row-span-2 xl:row-span-1"
+        style={{ top: 'var(--shell-sticky-top, 125px)', height: railHeightCss() }}
+        aria-label="အသုံးပြုသူများ စာရင်း"
+      >
+        <div className="h-full min-h-0 flex flex-col bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="p-3 border-b border-slate-100">
+            <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+              <Users className="w-4 h-4 text-emerald-600" />
+              အသုံးပြုသူများ ({actualPatients.length} ဦး)
+            </h3>
+            <div className="relative mt-2">
+              <Search className="w-4 h-4 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <input
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="အမည် / ဖုန်း ရှာရန်"
+                aria-label="အသုံးပြုသူ ရှာရန်"
+                className="w-full pl-8 pr-2 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-emerald-400"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsAddPatientOpen(true)}
+              className="mt-2 w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+            >
+              <UserPlus className="w-4 h-4" />
+              အသုံးပြုသူ အသစ်ထည့်မည်
+            </button>
+          </div>
+          <div className="flex-1 min-h-0 overflow-y-auto rail-scroll p-2 space-y-0.5">
+            {filteredPatients.length === 0 ? (
+              <p className="px-2 py-3 text-xs text-slate-400 font-semibold">ရှာတွေ့သူ မရှိပါ</p>
+            ) : filteredPatients.map(patient => {
+              const isSelected = patient.id === selectedPatientId;
+              return (
+                <button
+                  key={patient.id}
+                  type="button"
+                  onClick={() => setSelectedPatientId(patient.id)}
+                  aria-pressed={isSelected}
+                  className={`w-full flex items-center gap-2.5 p-2.5 rounded-xl text-left cursor-pointer transition-colors ${
+                    isSelected ? 'bg-emerald-50 border border-emerald-300' : 'border border-transparent hover:bg-slate-100'
+                  }`}
+                >
+                  <span className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs shrink-0 ${isSelected ? 'bg-emerald-600' : 'bg-slate-400'}`}>
+                    {getResolvedName(patient)?.charAt(0) || 'U'}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[13px] font-bold text-slate-900 truncate">{getResolvedName(patient)}</span>
+                    <span className="block text-[11px] text-slate-500 truncate">
+                      {patient.phone || patient.email || 'အချက်အလက် မစုံသေးပါ'}
+                      {isIncompletePatient(patient) ? ' • မစုံ' : ''}
+                    </span>
+                  </span>
+                  {isSelected && <Check className="w-4 h-4 text-emerald-600 shrink-0" />}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </aside>
+      )}
+
+      {/* Right column (desktop) / strip above centre (tablet):
+          pending Q&A queue + alerts. Single mount; the centre list's
+          own pending block hides on big screens so it never doubles. */}
+      {layoutTier !== 'phone' && (
+      <aside
+        className={`shell-rail block min-w-0 md:col-start-2 md:row-start-1 xl:col-start-3 xl:row-start-1 ${
+          layoutTier === 'desktop' ? 'sticky self-start overflow-y-auto rail-scroll pr-0.5' : ''
+        } ${isComparing ? 'xl:hidden' : ''}`}
+        style={layoutTier === 'desktop'
+          ? { top: 'var(--shell-sticky-top, 125px)', maxHeight: railHeightCss() }
+          : undefined}
+        aria-label="မေးခွန်းများနှင့် သတိပေးချက်များ"
+      >
+        {layoutTier === 'tablet' ? (
+          <div className="flex items-center gap-2 px-3 py-2 rounded-2xl border border-amber-200 bg-amber-50 text-xs">
+            <span className="min-w-0 flex-1 truncate font-semibold text-amber-900">
+              {pendingQuestions.length > 0
+                ? `❓ ဖြေရန်စောင့်နေသော မေးခွန်း ${pendingQuestions.length} ခု — ${pendingQuestions[0].title}`
+                : 'ဖြေရန်စောင့်နေသော မေးခွန်း မရှိပါ'}
+              {countIncomplete > 0 ? ` • အချက်အလက် မစုံသူ ${countIncomplete} ဦး` : ''}
+            </span>
+            {pendingQuestions.length > 0 && (() => {
+              const ownerId = ownerPatientIdForQuestion(pendingQuestions[0].userId);
+              return ownerId ? (
+                <button
+                  type="button"
+                  onClick={() => setSelectedPatientId(ownerId)}
+                  className="shrink-0 px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold cursor-pointer"
+                >
+                  ကြည့်ပြီး ဖြေမည်
+                </button>
+              ) : null;
+            })()}
+          </div>
+        ) : layoutTier === 'desktop' ? (
+          <div className="space-y-4">
+            <section className="bg-white rounded-3xl border border-slate-200 shadow-sm p-4" aria-label="ဖြေရန်စောင့်နေသော မေးခွန်းများ">
+              <h3 className="text-xs font-extrabold text-slate-800">
+                ❓ ဖြေရန်စောင့်နေသော မေးခွန်းများ ({pendingQuestions.length} ခု)
+              </h3>
+              {pendingQuestions.length === 0 ? (
+                <p className="mt-2 text-xs text-slate-400 font-semibold">စောင့်နေသော မေးခွန်း မရှိပါ</p>
+              ) : (
+                <div className="mt-2 space-y-1.5">
+                  {pendingQuestions.slice(0, 8).map(q => {
+                    const ownerId = ownerPatientIdForQuestion(q.userId);
+                    const owner = ownerId ? patientsList.find(pp => pp.id === ownerId) : undefined;
+                    return (
+                      <div key={q.id} className="p-2.5 rounded-2xl bg-amber-50 border border-amber-100">
+                        <p className="text-xs font-bold text-slate-900 truncate">{q.title}</p>
+                        <p className="text-[11px] text-slate-500 mt-0.5 truncate">
+                          {q.patientName || 'အသုံးပြုသူ'}
+                          {isFamilyMemberQuestion(q.userId) && owner ? ` (${getResolvedName(owner)} ၏ မိသားစုဝင်)` : ''}
+                          {q.urgency === 'urgent' ? ' • 🔴 အရေးကြီး' : q.urgency === 'moderate' ? ' • 🟡 အလယ်အလတ်' : ''}
+                        </p>
+                        {owner && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedPatientId(owner.id)}
+                            className="mt-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-amber-600 hover:bg-amber-700 text-white cursor-pointer"
+                          >
+                            ကြည့်ပြီး ဖြေမည်
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+            <section className="bg-white rounded-3xl border border-slate-200 shadow-sm p-4" aria-label="သတိပေးချက်များ">
+              <h3 className="text-xs font-extrabold text-slate-800">သတိပေးချက်များ</h3>
+              <div className="mt-2 space-y-1 text-xs font-semibold text-slate-600">
+                <p>အသုံးပြုသူ စုစုပေါင်း: <strong className="text-slate-900">{actualPatients.length} ဦး</strong></p>
+                <p>အချက်အလက် မစုံသေးသူ: <strong className={countIncomplete > 0 ? 'text-amber-700' : 'text-slate-900'}>{countIncomplete} ဦး</strong></p>
+                <p>ဖြေရန်စောင့်နေသော မေးခွန်း: <strong className={pendingQuestions.length > 0 ? 'text-amber-700' : 'text-slate-900'}>{pendingQuestions.length} ခု</strong></p>
+              </div>
+              {selectedPatient && (
+                <div className="mt-3 pt-3 border-t border-slate-100">
+                  <p className="text-[11px] font-extrabold text-slate-400">လက်ရှိ ကြည့်နေသော အသုံးပြုသူ</p>
+                  <p className="mt-0.5 text-sm font-extrabold text-slate-900 truncate">{getResolvedName(selectedPatient)}</p>
+                  {selectedPatient.chronicConditions && selectedPatient.chronicConditions.length > 0 && (
+                    <p className="text-[11px] text-slate-500 truncate">{selectedPatient.chronicConditions.join(' • ')}</p>
+                  )}
+                </div>
+              )}
+            </section>
+          </div>
+        ) : null}
+      </aside>
+      )}
+
+      {/* Centre column: selected user's detail (person banner pinned
+          on big screens so records are never attributed to the wrong
+          person), or stats/tools/list when nobody is selected. */}
+      <div className={`min-w-0 space-y-6 max-md:[&>*:nth-child(2)]:!mt-0 md:col-start-2 md:row-start-2 xl:row-start-1 ${isComparing ? 'xl:col-span-2' : ''}`}>
+        <div
+          className="hidden md:flex sticky z-20 items-center gap-3 px-4 py-2.5 rounded-2xl border border-emerald-200 bg-emerald-50/95 backdrop-blur-md shadow-xs"
+          style={{ top: 'var(--shell-sticky-top, 125px)' }}
+          aria-label={selectedPatient ? `ကြည့်နေသော အသုံးပြုသူ: ${getResolvedName(selectedPatient)}` : 'အသုံးပြုသူများ စာရင်း'}
+        >
+          <div className="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-sm shadow-sm shrink-0">
+            {selectedPatient ? (getResolvedName(selectedPatient)?.charAt(0) || 'U') : <Users className="w-4 h-4" />}
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-extrabold text-emerald-950 truncate">
+              {isComparing
+                ? 'အသုံးပြုသူများ နှိုင်းယှဉ်ခြင်း'
+                : selectedPatient
+                  ? `ကြည့်နေသော အသုံးပြုသူ: ${getResolvedName(selectedPatient)}`
+                  : 'အသုံးပြုသူများ စာရင်း'}
+            </p>
+            <p className="text-[11px] font-semibold text-emerald-800/80 truncate">
+              {selectedPatient
+                ? 'အောက်ပါ မှတ်တမ်းများသည် ဤသူ၏ မှတ်တမ်းများ ဖြစ်ပါသည်'
+                : 'ဘယ်ဘက်စာရင်းမှ တစ်ဦး ရွေးလျှင် ထိုသူ၏ မှတ်တမ်းများ ဤနေရာတွင် ပြပါမည်'}
+            </p>
+          </div>
+          {selectedPatient && (
+            <button
+              type="button"
+              onClick={() => setSelectedPatientId(null)}
+              className="shrink-0 px-3 py-1.5 rounded-xl bg-white border border-emerald-200 text-emerald-800 text-[11px] font-bold cursor-pointer hover:bg-emerald-100"
+            >
+              စာရင်းသို့ ပြန်သွားမည် ✕
+            </button>
+          )}
+        </div>
       {/* Action Alert Banner */}
       {actionAlert && (
         <div className={`p-4 rounded-3xl border text-xs font-bold flex items-center justify-between gap-3 animate-in fade-in duration-200 ${
@@ -393,13 +598,16 @@ export const AdminPatientPortal: React.FC = () => {
       {/* 1. Firestore Quota & Live Database Statistics */}
       {/* v2.4.24: stats are always shown now (one compact card), so the
           collapse toggle and its state are gone. */}
-      <AdminQuotaBanner
-        dbStats={dbStats}
-        isRefreshing={isRefreshing}
-        onRefresh={handleRefresh}
-      />
+      <div className={selectedPatientId ? 'md:hidden' : ''}>
+        <AdminQuotaBanner
+          dbStats={dbStats}
+          isRefreshing={isRefreshing}
+          onRefresh={handleRefresh}
+        />
+      </div>
 
       {/* 1b. Data Repair — ရှိပြီးသား မှတ်တမ်းဟောင်းတွေရဲ့ patientEmail ပြင်ဆင်ခြင်း */}
+      <div className={`space-y-6 ${selectedPatientId ? 'md:hidden' : ''}`}>
       <CollapsibleToolPanel
         title="ဒေတာ ပြန်ပြင်ခြင်း (Data Repair)"
         open={openTools.repair}
@@ -430,6 +638,7 @@ export const AdminPatientPortal: React.FC = () => {
           onDeleteTicker={deleteBroadcastTicker}
         />
       </CollapsibleToolPanel>
+      </div>
 
       {/* 3. Patient Comparison / Details / List */}
       {isComparing ? (
@@ -461,7 +670,7 @@ export const AdminPatientPortal: React.FC = () => {
         <>
           {/* Pending doctor questions — ALL of them, not just the first one */}
           {pendingQuestions.length > 0 && (
-            <div className="mb-4 p-4 rounded-3xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 space-y-2">
+            <div className="md:hidden mb-4 p-4 rounded-3xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 space-y-2">
               <p className="text-xs font-bold text-amber-800 dark:text-amber-200">
                 ❓ ဖြေကြားရန် စောင့်ဆိုင်းနေသော မေးခွန်းများ ({pendingQuestions.length} ခု)
               </p>
@@ -541,11 +750,14 @@ export const AdminPatientPortal: React.FC = () => {
             getResolvedName={getResolvedName}
             getMissingFields={getMissingFields}
             selectable
+            controlsInDirectory={layoutTier !== 'phone'}
             selectedIds={compareIds}
             onToggleSelect={toggleCompareSelect}
           />
         </>
       )}
+
+      </div>
 
       {/* Modals */}
       <AdminAddPatientModal

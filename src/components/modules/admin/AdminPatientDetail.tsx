@@ -1335,7 +1335,10 @@ export const AdminPatientDetail: React.FC<AdminPatientDetailProps> = ({
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      {/* Latest-value cards: 2 across only from lg — at tablet width the
+          centre column is ~468px, where md 2-col cards clipped the
+          delete button past the viewport edge. */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         {/* Latest BP */}
         <div className="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
           <div className="flex items-center justify-between">

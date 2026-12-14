@@ -33,6 +33,10 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { HealthDataProvider, useHealthData } from './context/HealthDataContext';
 import { NotificationProvider, useNotifications } from './context/NotificationContext';
 import { Sidebar } from './components/layout/Sidebar';
+import { RightRail } from './components/layout/RightRail';
+import { CentrePersonBanner } from './components/layout/CentrePersonBanner';
+import { useLayoutTier } from './hooks/useLayoutTier';
+import { centreVariantForTab, stickyTopCss, railHeightCss } from './lib/layoutTier';
 import { Navbar } from './components/layout/Navbar';
 import { LoginScreen } from './components/auth/LoginScreen';
 import { CURRENT_SYSTEM_VERSION } from './constants/version';
@@ -171,6 +175,41 @@ const MainContent: React.FC = () => {
     setBroadcastDismissed(false);
   }, [activeBroadcastKey]);
   const showBroadcast = hasActiveBroadcast && !broadcastDismissed;
+
+  // v2.4.26 big-screen column layout. Phone (<768px) is unchanged:
+  // drawer + single column. Tablet (768-1279): 232px left rail +
+  // centre, right-rail content as an alert strip above the centre.
+  // Desktop (>=1280): 248px rail + centre capped at 780px + 308px
+  // context rail, shell max 1440px. The doctor portal lays out its
+  // own columns (directory / selected user / Q&A) inside the shell.
+  const layoutTier = useLayoutTier();
+  const isBigScreen = layoutTier !== 'phone';
+  const centreVariant = centreVariantForTab(activeTab);
+  const isAdminPortalWide = isAdmin && activeTab === 'admin' && isBigScreen;
+
+  // The sticky tab strip's height varies when its pills wrap, so the
+  // rails' sticky offset is measured, not guessed: --tabstrip-h feeds
+  // --shell-sticky-top (header + tab strip + breathing room).
+  const tabStripRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const el = tabStripRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--tabstrip-h', `${el.offsetHeight}px`);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Crossing into a big-screen tier with the phone drawer open would
+  // double-mount the Sidebar (drawer + rail). Close the drawer; the
+  // rail takes over. In the doctor portal the drawer stays available
+  // on purpose (the left column there is the user directory).
+  useEffect(() => {
+    if (isBigScreen && !isAdminPortalWide && isSidebarOpen) {
+      setIsSidebarOpen(false);
+    }
+  }, [isBigScreen, isAdminPortalWide, isSidebarOpen]);
 
   // Ask once for missing profile basics after login — never mandatory:
   // the modal can always be skipped. A real SAVE stops the reminders for
@@ -500,8 +539,8 @@ const MainContent: React.FC = () => {
           if (!isProfileSetupOpenRef.current) {
             showVersionToast({
               message: servedVersion
-                ? `🔄 ဗားရှင်းအသစ် ${servedVersion} ရပါပြီ — စာမျက်နှာကို ပြန်ဖွင့်ပြီး (Reload) အသစ်ရယူပါ။`
-                : '🔄 ဗားရှင်းအသစ် ရောက်ရှိနေပါသည် — စာမျက်နှာကို ပြန်ဖွင့်ပြီး (Reload) အသစ်ရယူပါ။',
+                ? `🔄 ဗားရှင်းအသစ် ${servedVersion} ရပါပြီ — စာမျက်နှာကို ပြန်ဖွင့်ပြီး အသစ်ရယူပါ။`
+                : '🔄 ဗားရှင်းအသစ် ရောက်ရှိနေပါသည် — စာမျက်နှာကို ပြန်ဖွင့်ပြီး အသစ်ရယူပါ။',
               type: 'updated',
             });
           }
@@ -607,7 +646,10 @@ const MainContent: React.FC = () => {
   const currentCategoryTabs = currentCategory.tabs;
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-white text-slate-900 flex flex-col font-sans">
+    <div
+      className="min-h-screen w-full overflow-x-clip bg-white text-slate-900 flex flex-col font-sans"
+      style={{ '--shell-sticky-top': stickyTopCss(showBroadcast) } as React.CSSProperties}
+    >
       {/* Live Version Check Toast Notification */}
       {versionToast && (
         <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[70] max-w-[calc(100vw-2rem)] px-4 py-2.5 rounded-2xl shadow-xl border border-indigo-200 bg-white/95 text-slate-900 flex items-center gap-2.5 text-xs font-bold animate-in fade-in slide-in-from-top-2 backdrop-blur-md">
@@ -637,25 +679,34 @@ const MainContent: React.FC = () => {
         </div>
       )}
 
-      <Sidebar 
-        isOpen={isSidebarOpen} 
-        onClose={() => setIsSidebarOpen(false)}
-        onOpenNotifications={() => setIsNotificationsOpen(true)}
-        onOpenUserGuide={() => setIsUserGuideOpen(true)}
-        onOpenPrivacyPolicy={() => setIsPrivacyPolicyOpen(true)}
-        onOpenVersionHistory={() => setIsVersionHistoryOpen(true)}
-        onOpenPassportModal={() => setIsPassportOpen(true)}
-        onOpenDataBackup={() => setIsDataBackupOpen(true)}
-        onOpenDeleteAccount={() => setIsDeleteAccountOpen(true)}
-        onOpenChangePassword={() => setIsChangePasswordOpen(true)}
-        onOpenProfileEdit={() => setIsProfileSetupOpen(true)}
-        onManualCheckVersion={() => handleCheckVersion(true)}
-        setActiveTab={(tab) => setActiveTab(tab as any)}
-        setCategoryGroup={setSelectedCategoryGroup}
-      />
+      {/* Sidebar — SINGLE MOUNT: the phone drawer here, or the
+          persistent left rail inside <main> on big screens, never
+          both (double-mounting would duplicate its listeners/state).
+          In the doctor portal on big screens neither renders until
+          the drawer is opened: the left column is the user directory. */}
+      {(layoutTier === 'phone' || isSidebarOpen) && (
+        <Sidebar
+          variant="drawer"
+          isOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
+          onOpenNotifications={() => setIsNotificationsOpen(true)}
+          onOpenUserGuide={() => setIsUserGuideOpen(true)}
+          onOpenPrivacyPolicy={() => setIsPrivacyPolicyOpen(true)}
+          onOpenVersionHistory={() => setIsVersionHistoryOpen(true)}
+          onOpenPassportModal={() => setIsPassportOpen(true)}
+          onOpenDataBackup={() => setIsDataBackupOpen(true)}
+          onOpenDeleteAccount={() => setIsDeleteAccountOpen(true)}
+          onOpenChangePassword={() => setIsChangePasswordOpen(true)}
+          onOpenProfileEdit={() => setIsProfileSetupOpen(true)}
+          onManualCheckVersion={() => handleCheckVersion(true)}
+          setActiveTab={(tab) => setActiveTab(tab as any)}
+          setCategoryGroup={setSelectedCategoryGroup}
+        />
+      )}
       {/* Fixed Top Section: Navbar & Marquee */}
       <div className="fixed top-0 left-0 right-0 z-40 w-full bg-white shadow-md">
-        <Navbar 
+        <Navbar
+          hideMenuButton={isBigScreen && !isAdminPortalWide}
           onOpenSidebar={() => setIsSidebarOpen(true)}
           onOpenNotifications={() => setIsNotificationsOpen(true)}
           onOpenPassportModal={() => setIsPassportOpen(true)}
@@ -673,7 +724,7 @@ const MainContent: React.FC = () => {
 
       {/* Selected Patient Banner for Admin (Simple & Crisp) */}
       {selectedPatient && isAdmin && (
-        <div className="bg-emerald-50 border-b border-emerald-200 px-4 py-2 text-xs text-emerald-900 flex items-center justify-between">
+        <div className="md:hidden bg-emerald-50 border-b border-emerald-200 px-4 py-2 text-xs text-emerald-900 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
             <span>လက်ရှိ ကြည့်ရှုနေသော အသုံးပြုသူ: <strong>{selectedPatient.displayName}</strong></span>
@@ -689,14 +740,14 @@ const MainContent: React.FC = () => {
 
       
       {/* Clean Minimal Module Indicator */}
-      <div className={`bg-white/95 backdrop-blur-md border-b border-slate-200 sticky ${showBroadcast ? 'top-[105px] sm:top-[110px]' : 'top-16'} z-30 w-full shadow-xs`}>
+      <div ref={tabStripRef} className={`bg-white/95 backdrop-blur-md border-b border-slate-200 sticky ${showBroadcast ? 'top-[105px] sm:top-[110px]' : 'top-16'} z-30 w-full shadow-xs`}>
         {/* Tab strip — one-tap switching between the current category's tabs.
             v2.4.24: merged with the old header row above it. Its current-tab
             label duplicated the active pill here, and its "မော်ဂျူး ပြောင်းမည်"
             button now lives in this strip. Always rendered (no length > 1
             gate) so single-tab categories (family, admin) keep their only
             path to the sidebar. */}
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-2">
           <div className="flex flex-wrap gap-1.5">
               {currentCategoryTabs.map((tab) => {
                 const TabIcon = tab.icon;
@@ -717,9 +768,13 @@ const MainContent: React.FC = () => {
                   </button>
                 );
               })}
+              {/* Big screens: the left rail carries cross-group
+                  navigation, so this drawer button hides — except in
+                  the doctor portal, where the left column is the user
+                  directory and this remains the way to other modules. */}
               <button
                 onClick={() => setIsSidebarOpen(true)}
-                className="shrink-0 ml-auto flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+                className={`shrink-0 ml-auto flex ${isAdminPortalWide ? '' : 'md:hidden'} items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer`}
                 aria-label="မော်ဂျူး ပြောင်းမည်"
               >
                 <span>မော်ဂျူး ပြောင်းမည်</span>
@@ -728,8 +783,94 @@ const MainContent: React.FC = () => {
             </div>
           </div>
       </div>
-      {/* Main Content Area - Pure White Clean Layout */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4">
+      {/* Main Content Area - Pure White Clean Layout.
+          v2.4.26: phone keeps the single centred column exactly;
+          big screens get the column grid (see layoutTier.ts). Labs
+          spans centre+right; the doctor portal lays out its own
+          columns, so the shell grid stands down for it. One page
+          scroll — rails are sticky with their own overflow, the
+          centre scrolls with the page. No root overflow is added. */}
+      <main className={`shell-main flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 py-3 sm:py-4 ${
+        isAdminPortalWide
+          ? ''
+          : centreVariant === 'wide'
+            ? 'md:grid md:grid-cols-[232px_minmax(0,1fr)] md:grid-rows-[auto_minmax(0,1fr)] md:gap-5 md:items-start xl:grid-cols-[248px_minmax(0,1108px)] xl:justify-center'
+            : 'md:grid md:grid-cols-[232px_minmax(0,1fr)] md:grid-rows-[auto_minmax(0,1fr)] md:gap-5 md:items-start xl:grid-cols-[248px_minmax(0,780px)_308px] xl:justify-center'
+      }`}>
+        {/* Left rail — the Sidebar's rail variant (single mount; the
+            drawer above renders only on phones / when opened). */}
+        {isBigScreen && !isAdminPortalWide && !isSidebarOpen && (
+          <aside
+            className="shell-rail sticky self-start min-w-0 md:col-start-1 md:row-start-1 md:row-span-2 xl:row-span-1"
+            style={{ top: 'var(--shell-sticky-top, 125px)', height: railHeightCss() }}
+            aria-label="မိသားစုဝင်များနှင့် မော်ဂျူးများ"
+          >
+            <Sidebar
+              variant="rail"
+              isOpen={false}
+              onClose={() => setIsSidebarOpen(false)}
+              navGroups={moduleCategories.map(cat => ({
+                id: cat.id,
+                nameMm: cat.nameMm,
+                tabs: cat.tabs.map(tab => ({
+                  id: tab.id,
+                  label: tab.label,
+                  icon: tab.icon,
+                  badge: (tab as { badge?: number }).badge,
+                })),
+              }))}
+              activeTab={activeTab}
+              onOpenNotifications={() => setIsNotificationsOpen(true)}
+              onOpenUserGuide={() => setIsUserGuideOpen(true)}
+              onOpenPrivacyPolicy={() => setIsPrivacyPolicyOpen(true)}
+              onOpenVersionHistory={() => setIsVersionHistoryOpen(true)}
+              onOpenPassportModal={() => setIsPassportOpen(true)}
+              onOpenDataBackup={() => setIsDataBackupOpen(true)}
+              onOpenDeleteAccount={() => setIsDeleteAccountOpen(true)}
+              onOpenChangePassword={() => setIsChangePasswordOpen(true)}
+              onOpenProfileEdit={() => setIsProfileSetupOpen(true)}
+              onManualCheckVersion={() => handleCheckVersion(true)}
+              setActiveTab={(tab) => setActiveTab(tab as any)}
+              setCategoryGroup={setSelectedCategoryGroup}
+            />
+          </aside>
+        )}
+
+        {/* Right context rail (desktop) / alert strip (tablet).
+            Labs at desktop spans centre+right, so no rail there. */}
+        {isBigScreen && !isAdminPortalWide && !(layoutTier === 'desktop' && centreVariant === 'wide') && (
+          <aside
+            className={`shell-rail min-w-0 md:col-start-2 md:row-start-1 xl:col-start-3 xl:row-start-1 ${
+              layoutTier === 'desktop' ? 'sticky self-start overflow-y-auto rail-scroll pr-0.5' : ''
+            }`}
+            style={layoutTier === 'desktop'
+              ? { top: 'var(--shell-sticky-top, 125px)', maxHeight: railHeightCss() }
+              : undefined}
+            aria-label="သတိပေးချက်များနှင့် အကျဉ်း"
+          >
+            <RightRail
+              variant={layoutTier === 'desktop' ? 'rail' : 'strip'}
+              onNavigateTab={(tab) => setActiveTab(tab as any)}
+              onOpenNotifications={() => setIsNotificationsOpen(true)}
+            />
+          </aside>
+        )}
+
+        {/* Centre column. The inner cap keeps records/charts at
+            780px and articles/guides at a 720px reading width even
+            where the tablet centre track is wider; labs and the
+            doctor portal use their full span. */}
+        <div className={`min-w-0 ${isAdminPortalWide ? '' : 'md:col-start-2 md:row-start-2 xl:row-start-1'}`}>
+        <div className={`w-full ${
+          centreVariant === 'reading'
+            ? 'md:max-w-[720px] md:mx-auto'
+            : centreVariant === 'standard'
+              ? 'md:max-w-[780px] md:mx-auto'
+              : ''
+        }`}>
+        {/* Whose data the centre shows — pinned label on big screens
+            (the doctor portal pins its own selected-user banner). */}
+        {isBigScreen && !isAdminPortalWide && <CentrePersonBanner />}
         {/* First-run welcome — 3-step checklist for a brand-new user with
             no records yet. Small and dismissible; never blocks the app. */}
         {showFirstRunWelcome && activeTab === 'trends' && !isProfileSetupOpen && (
@@ -806,15 +947,17 @@ const MainContent: React.FC = () => {
           {activeTab === 'milestones' && <ChildMilestonesModule />}
           {activeTab === 'elderly_care' && <ElderlyCareModule />}
         </Suspense>
+        </div>
+        </div>
       </main>
 
       {/* Simple Clean Footer */}
       <footer className="bg-white border-t border-slate-200 py-3 text-center text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div className="max-w-[1440px] mx-auto px-4 md:px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Heart className="w-4 h-4 text-rose-500" />
             <span className="font-semibold text-slate-800">
-              မိသားစု ကျန်းမာရေး စောင့်ရှောက်မှု စနစ် (Family Health Portal)
+              မိသားစု ကျန်းမာရေး စောင့်ရှောက်မှု စနစ်
             </span>
           </div>
 

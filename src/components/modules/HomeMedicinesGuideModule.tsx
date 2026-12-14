@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { 
   Pill, 
   Search, 
@@ -60,11 +61,8 @@ export const HomeMedicinesGuideModule: React.FC = () => {
               <span>အိမ်သုံး ဆေးဝါးများ အသုံးပြုပုံနှင့် လုံခြုံရေး လမ်းညွှန်</span>
             </div>
             <h2 className="text-base font-extrabold text-slate-900">
-              အိမ်သုံး ဆေးဝါးများ လမ်းညွှန် (Household OTC Guide)
-            </h2>
-            <p className="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
-              အသုံးများသော အိမ်သုံး ဆေးဝါးများ၏ သောက်သုံးရန် ပမာဏ (Min/Max Dose)၊ ဘေးထွက်ဆိုးကျိုးများ၊ သတိပြုရန်များနှင့် မတည့်သော ဆေးဝါး/အစားအသောက်များ အပြည့်အစုံ
-            </p>
+              အိမ်သုံး ဆေးဝါးများ လမ်းညွှန်
+             <InfoTip text="အသုံးများသော အိမ်သုံး ဆေးဝါးများ၏ သောက်သုံးရန် ပမာဏ၊ ဘေးထွက်ဆိုးကျိုးများ၊ သတိပြုရန်များနှင့် မတည့်သော ဆေးဝါး/အစားအသောက်များ အပြည့်အစုံ" /></h2>
           </div>
         </div>
 
@@ -168,11 +166,11 @@ export const HomeMedicinesGuideModule: React.FC = () => {
                 {/* Quick Dosage Info */}
                 <div className="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-100 text-xs">
                   <div>
-                    <span className="text-[11px] font-bold text-emerald-700 block uppercase">အနည်းဆုံး ပမာဏ (Min):</span>
+                    <span className="text-[11px] font-bold text-emerald-700 block uppercase">အနည်းဆုံး ပမာဏ:</span>
                     <p className="font-semibold text-slate-800 text-[11px]">{med.minDose}</p>
                   </div>
                   <div>
-                    <span className="text-[11px] font-bold text-rose-700 block uppercase">အများဆုံး ပမာဏ (Max):</span>
+                    <span className="text-[11px] font-bold text-rose-700 block uppercase">အများဆုံး ပမာဏ:</span>
                     <p className="font-semibold text-slate-800 text-[11px]">{med.maxDose}</p>
                   </div>
                 </div>
@@ -238,7 +236,7 @@ export const HomeMedicinesGuideModule: React.FC = () => {
               <div className="bg-teal-50/60 p-3.5 rounded-2xl border border-teal-200/80 space-y-1.5">
                 <h4 className="font-bold text-teal-900 flex items-center gap-1.5 text-xs">
                   <CheckCircle2 className="w-4 h-4 text-teal-600" />
-                  <span>အသုံးပြုနိုင်သော ရောဂါများ (Indications):</span>
+                  <span>အသုံးပြုနိုင်သော ရောဂါများ:</span>
                 </h4>
                 <ul className="list-disc list-inside space-y-1 text-slate-700 pl-1">
                   {activeMedicine.indications.map((ind, idx) => (
@@ -251,24 +249,24 @@ export const HomeMedicinesGuideModule: React.FC = () => {
               <div className="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
                 <h4 className="font-bold text-slate-900 flex items-center gap-1.5 text-xs">
                   <Clock className="w-4 h-4 text-sky-600" />
-                  <span>သောက်သုံးပုံနှင့် ဆေးပမာဏ (Dosage & Instructions):</span>
+                  <span>သောက်သုံးပုံနှင့် ဆေးပမာဏ:</span>
                 </h4>
                 <p className="text-slate-700 leading-relaxed font-medium">
                   {activeMedicine.usage}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-200">
                   <div className="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
-                    <span className="font-bold text-emerald-900 block text-[11px]">အနည်းဆုံး ပမာဏ (Min Dose):</span>
+                    <span className="font-bold text-emerald-900 block text-[11px]">အနည်းဆုံး ပမာဏ:</span>
                     <p className="text-slate-800 font-semibold">{activeMedicine.minDose}</p>
                   </div>
                   <div className="bg-rose-50 p-2.5 rounded-xl border border-rose-200">
-                    <span className="font-bold text-rose-900 block text-[11px]">အများဆုံး ပမာဏ (Max Dose):</span>
+                    <span className="font-bold text-rose-900 block text-[11px]">အများဆုံး ပမာဏ:</span>
                     <p className="text-slate-800 font-semibold">{activeMedicine.maxDose}</p>
                   </div>
                 </div>
                 {activeMedicine.childDose && (
                   <div className="bg-amber-50 p-2.5 rounded-xl border border-amber-200 text-amber-950 font-medium">
-                    <strong className="font-bold text-amber-900">ကလေးများ ပမာဏ (Child Dose):</strong> {activeMedicine.childDose}
+                    <strong className="font-bold text-amber-900">ကလေးများ ပမာဏ:</strong> {activeMedicine.childDose}
                   </div>
                 )}
               </div>
@@ -277,7 +275,7 @@ export const HomeMedicinesGuideModule: React.FC = () => {
               <div className="bg-rose-50/70 p-3.5 rounded-2xl border border-rose-200/80 space-y-1.5">
                 <h4 className="font-bold text-rose-900 flex items-center gap-1.5 text-xs">
                   <AlertTriangle className="w-4 h-4 text-rose-600" />
-                  <span>ဖြစ်နိုင်သော ဘေးထွက်ဆိုးကျိုးများ (Side Effects):</span>
+                  <span>ဖြစ်နိုင်သော ဘေးထွက်ဆိုးကျိုးများ:</span>
                 </h4>
                 <ul className="list-disc list-inside space-y-1 text-slate-700 pl-1">
                   {activeMedicine.sideEffects.map((se, idx) => (
@@ -290,7 +288,7 @@ export const HomeMedicinesGuideModule: React.FC = () => {
               <div className="bg-amber-50/70 p-3.5 rounded-2xl border border-amber-200/80 space-y-1.5">
                 <h4 className="font-bold text-amber-900 flex items-center gap-1.5 text-xs">
                   <ShieldAlert className="w-4 h-4 text-amber-600" />
-                  <span>သတိပြုရန် အချက်များ (Precautions & Warnings):</span>
+                  <span>သတိပြုရန် အချက်များ:</span>
                 </h4>
                 <ul className="list-disc list-inside space-y-1 text-slate-700 pl-1">
                   {activeMedicine.precautions.map((p, idx) => (
@@ -304,7 +302,7 @@ export const HomeMedicinesGuideModule: React.FC = () => {
                 <div className="bg-purple-50/80 p-3.5 rounded-2xl border border-purple-200 text-xs space-y-1.5">
                   <h4 className="font-bold text-purple-900 flex items-center gap-1">
                     <Pill className="w-3.5 h-3.5 text-purple-600" />
-                    <span>မတည့်သော ဆေးများ (Drug Interactions):</span>
+                    <span>မတည့်သော ဆေးများ:</span>
                   </h4>
                   <ul className="list-disc list-inside space-y-1 text-slate-700">
                     {activeMedicine.drugInteractions.map((di, idx) => (
@@ -316,7 +314,7 @@ export const HomeMedicinesGuideModule: React.FC = () => {
                 <div className="bg-emerald-50/80 p-3.5 rounded-2xl border border-emerald-200 text-xs space-y-1.5">
                   <h4 className="font-bold text-emerald-900 flex items-center gap-1">
                     <Utensils className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>မတည့်သော အစားအသောက် (Food Interactions):</span>
+                    <span>မတည့်သော အစားအသောက်:</span>
                   </h4>
                   <ul className="list-disc list-inside space-y-1 text-slate-700">
                     {activeMedicine.foodInteractions.map((fi, idx) => (

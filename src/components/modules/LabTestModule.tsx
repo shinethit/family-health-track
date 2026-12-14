@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { Modal } from '../common/Modal';
 import { 
   FlaskConical, 
@@ -1303,12 +1304,12 @@ export const LabTestModule: React.FC = () => {
   const categoriesList: { id: LabCategory; label: string; icon: any }[] = [
     { id: 'all', label: 'စစ်ဆေးချက် အားလုံး', icon: FlaskConical },
     { id: 'cbc', label: 'သွေးဆဲလ် (CBC)', icon: Activity },
-    { id: 'glucose', label: 'ဆီးချို/သကြား (Glucose)', icon: Droplets },
+    { id: 'glucose', label: 'ဆီးချို/သကြား', icon: Droplets },
     { id: 'liver', label: 'အသည်း (LFT)', icon: FlaskConical },
-    { id: 'renal', label: 'ကျောက်ကပ် (RFT/Uric)', icon: TestTube2 },
-    { id: 'lipid', label: 'သွေးတွင်းအဆီ (Lipid)', icon: Heart },
+    { id: 'renal', label: 'ကျောက်ကပ်', icon: TestTube2 },
+    { id: 'lipid', label: 'သွေးတွင်းအဆီ', icon: Heart },
     { id: 'thyroid', label: 'သိုင်းရွိုက် (TFT)', icon: Dna },
-    { id: 'urine', label: 'ဆီးစစ်ဆေးချက် (Urine)', icon: FileText },
+    { id: 'urine', label: 'ဆီးစစ်ဆေးချက်', icon: FileText },
     { id: 'inflammatory', label: 'ရောင်ရမ်းမှု/ဗီတာမင်', icon: Sparkles }
   ];
 
@@ -1331,13 +1332,13 @@ export const LabTestModule: React.FC = () => {
           <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <FlaskConical className="w-6 h-6 text-purple-600 dark:text-purple-400" />
             ဓာတ်ခွဲခန်းစစ်ဆေးချက်များ
-          </h2>
+           <InfoTip text="စစ်ဆေးခဲ့သော ဓာတ်ခွဲအဖြေများကို ဓာတ်ခွဲခန်းစံနှုန်းများနှင့် ယှဉ်ပြပြီး တိကျစွာ မှတ်တမ်းတင်နိုင်ပါသည်" /> </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             {selectedPatient
               ? `အသုံးပြုသူ ${selectedPatient.displayName} ၏ ဓာတ်ခွဲစစ်ဆေးချက် မှတ်တမ်းများ`
               : selectedFamilyMember
                 ? `အသုံးပြုသူ ${selectedFamilyMember.name} ၏ ဓာတ်ခွဲစစ်ဆေးချက် မှတ်တမ်းများ`
-                : 'စစ်ဆေးခဲ့သော ဓာတ်ခွဲအဖြေများကို ဓာတ်ခွဲခန်းစံနှုန်းများနှင့် ယှဉ်ပြပြီး တိကျစွာ မှတ်တမ်းတင်နိုင်ပါသည်'}
+                : ''}
           </p>
         </div>
 
@@ -1353,10 +1354,7 @@ export const LabTestModule: React.FC = () => {
       {labRecords.length === 0 ? (
         <div className="p-4 text-center bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
           <FlaskConical className="w-8 h-8 text-slate-400 mx-auto mb-3" />
-          <h3 className="font-semibold text-slate-800 dark:text-slate-200">ဓာတ်ခွဲခန်းစစ်ဆေးချက် မရှိသေးပါ</h3>
-          <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-            အထက်ပါခလုတ်ကိုနှိပ်၍ မိမိစစ်ဆေးခဲ့သော စစ်ဆေးချက်များကို ရွေးချယ်ထည့်သွင်းပါ။ (စစ်ဆေးခဲ့သည့် အကွက်များကိုသာ သိမ်းဆည်းပေးမည်ဖြစ်ပါသည်)
-          </p>
+          <h3 className="font-semibold text-slate-800 dark:text-slate-200">ဓာတ်ခွဲခန်းစစ်ဆေးချက် မရှိသေးပါ <InfoTip text="အထက်ပါခလုတ်ကိုနှိပ်၍ မိမိစစ်ဆေးခဲ့သော စစ်ဆေးချက်များကို ရွေးချယ်ထည့်သွင်းပါ။ (စစ်ဆေးခဲ့သည့် အကွက်များကိုသာ သိမ်းဆည်းပေးမည်ဖြစ်ပါသည်)" /></h3>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -1614,7 +1612,7 @@ export const LabTestModule: React.FC = () => {
                           {/* Center-Right: Reference Range */}
                           <div className="md:w-4/12 flex flex-col justify-center text-xs">
                             <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                              စံနှုန်း (Ref): <strong className="font-mono text-slate-700 dark:text-slate-200">{item.refRangeText}</strong>
+                              စံနှုန်း: <strong className="font-mono text-slate-700 dark:text-slate-200">{item.refRangeText}</strong>
                             </span>
                             {item.isCustomRef && (
                               <span className="text-[11px] text-purple-600 dark:text-purple-400 font-medium">
@@ -1674,7 +1672,7 @@ export const LabTestModule: React.FC = () => {
                         </div>
                         <div className="md:w-4/12 flex flex-col justify-center text-xs">
                           <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                            စံနှုန်း (Ref): <strong className="font-mono text-slate-700 dark:text-slate-200">{item.ref}</strong>
+                            စံနှုန်း: <strong className="font-mono text-slate-700 dark:text-slate-200">{item.ref}</strong>
                           </span>
                         </div>
                       </div>
@@ -1701,10 +1699,7 @@ export const LabTestModule: React.FC = () => {
                 <div>
                   <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">
                     {editingId ? 'ဓာတ်ခွဲခန်းစစ်ဆေးချက် ပြင်ဆင်မည်' : 'ဓာတ်ခွဲခန်းစစ်ဆေးချက် အသစ်ထည့်သွင်းခြင်း (Lab Test Entry)'}
-                  </h3>
-                  <p className="text-[11px] text-slate-500">
-                    မိမိစစ်ဆေးခဲ့သော ဓာတ်ခွဲအဖြေကိုသာ ရိုက်ထည့်ပါ (မထည့်သော စစ်ဆေးချက်များ အလိုအလျောက် ပယ်ဖျက်ပါမည်)
-                  </p>
+                   <InfoTip text="မိမိစစ်ဆေးခဲ့သော ဓာတ်ခွဲအဖြေကိုသာ ရိုက်ထည့်ပါ (မထည့်သော စစ်ဆေးချက်များ အလိုအလျောက် ပယ်ဖျက်ပါမည်)" /></h3>
                 </div>
               </div>
 
@@ -1936,7 +1931,7 @@ export const LabTestModule: React.FC = () => {
                           </span>
                           
                           <div className="flex items-center gap-1">
-                            <span className="text-[11px] text-slate-500">အနည်းဆုံး (Min):</span>
+                            <span className="text-[11px] text-slate-500">အနည်းဆုံး:</span>
                             <input
                               type="number"
                               step="any"
@@ -1948,7 +1943,7 @@ export const LabTestModule: React.FC = () => {
                           </div>
 
                           <div className="flex items-center gap-1">
-                            <span className="text-[11px] text-slate-500">အများဆုံး (Max):</span>
+                            <span className="text-[11px] text-slate-500">အများဆုံး:</span>
                             <input
                               type="number"
                               step="any"
@@ -1981,7 +1976,7 @@ export const LabTestModule: React.FC = () => {
               <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    ဓာတ်ခွဲခန်း မှတ်ချက် (Notes)
+                    ဓာတ်ခွဲခန်း မှတ်ချက်
                   </label>
                   <input
                     type="text"
@@ -1994,7 +1989,7 @@ export const LabTestModule: React.FC = () => {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    ဆရာဝန်၏ သုံးသပ်ချက် / ညွှန်ကြားချက် (Doctor's Review)
+                    ဆရာဝန်၏ သုံးသပ်ချက် / ညွှန်ကြားချက်
                   </label>
                   <input
                     type="text"

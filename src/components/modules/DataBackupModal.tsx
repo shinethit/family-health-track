@@ -1016,7 +1016,7 @@ export const DataBackupModal: React.FC<DataBackupModalProps> = ({ isOpen, onClos
             </div>
             <div>
               <h3 className="font-extrabold text-base sm:text-lg text-slate-900">
-                ဒေတာ ထုတ်ယူခြင်း & ပြန်လည်သွင်းခြင်း (Data Backup & Restore)
+                ဒေတာ ထုတ်ယူခြင်း & ပြန်လည်သွင်းခြင်း
               </h3>
               <p className="text-xs text-slate-500">
                 {targetName} ၏ ကျန်းမာရေးမှတ်တမ်းများကို သိမ်းဆည်းရန် သို့မဟုတ် ပြန်လည်သွင်းယူရန်
@@ -1044,7 +1044,7 @@ export const DataBackupModal: React.FC<DataBackupModalProps> = ({ isOpen, onClos
             }`}
           >
             <Download className="w-4 h-4" />
-            <span>ဒေတာ ထုတ်ယူမည် (Export)</span>
+            <span>ဒေတာ ထုတ်ယူမည်</span>
           </button>
           <button
             onClick={() => { setActiveTab('import'); setImportError(null); setImportStatus(null); }}
@@ -1055,7 +1055,7 @@ export const DataBackupModal: React.FC<DataBackupModalProps> = ({ isOpen, onClos
             }`}
           >
             <Upload className="w-4 h-4" />
-            <span>ဒေတာ ပြန်သွင်းမည် (Restore / Import)</span>
+            <span>ဒေတာ ပြန်သွင်းမည်</span>
           </button>
         </div>
 

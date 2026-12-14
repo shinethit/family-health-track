@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { 
   Heart, 
   Users, 
@@ -158,7 +159,7 @@ const SPECIAL_CARE_TOPICS: SpecialCareTopic[] = [
   },
   {
     id: 'mobility_physical_disabilities',
-    titleMm: 'ကိုယ်အင်္ဂါ ချို့ယွင်းမှုနှင့် ဘီးတပ်ကုလားထိုင် (Wheelchair) အသုံးပြုသူများ စောင့်ရှောက်ရေး',
+    titleMm: 'ကိုယ်အင်္ဂါ ချို့ယွင်းမှုနှင့် ဘီးတပ်ကုလားထိုင် အသုံးပြုသူများ စောင့်ရှောက်ရေး',
     subtitleMm: 'Physical & Mobility Disabilities - အဆင်ပြေချောမွေ့စွာ ရွှေ့ပြောင်းခြင်းနှင့် လွတ်လပ်သော နေထိုင်မှု',
     category: 'mobility',
     icon: '🦽',
@@ -258,13 +259,13 @@ const SPECIAL_CARE_TOPICS: SpecialCareTopic[] = [
 ];
 
 const ACCESSIBILITY_CHECKLIST_ITEMS = [
-  { id: '1', title: 'ရေချိုးခန်းနှင့် အိမ်သာတွင် ချော်မလဲစေသော ရော်ဘာဖျာ (Anti-slip Mat) ခင်းထားခြင်း' },
-  { id: '2', title: 'အိမ်သာနှင့် ရေချိုးခန်း နံရံတွင် လက်ကိုင်ဘား (Grab Bars) တပ်ဆင်ထားခြင်း' },
-  { id: '3', title: 'အခန်းအဝင်အထွက် တံခါးများတွင် လှေကားထစ်အစား လျှောစောက်ပြေပြေ (Ramps) ပြုလုပ်ထားခြင်း' },
+  { id: '1', title: 'ရေချိုးခန်းနှင့် အိမ်သာတွင် ချော်မလဲစေသော ရော်ဘာဖျာ ခင်းထားခြင်း' },
+  { id: '2', title: 'အိမ်သာနှင့် ရေချိုးခန်း နံရံတွင် လက်ကိုင်ဘား တပ်ဆင်ထားခြင်း' },
+  { id: '3', title: 'အခန်းအဝင်အထွက် တံခါးများတွင် လှေကားထစ်အစား လျှောစောက်ပြေပြေ ပြုလုပ်ထားခြင်း' },
   { id: '4', title: 'ဆေးဘူးများပေါ်တွင် ထိတွေ့သိရှိနိုင်သော တိပ် သို့မဟုတ် အမှတ်အသားဖြင့် ခွဲခြားထားခြင်း' },
-  { id: '5', title: 'အရေးပေါ် အလင်းရောင် အချက်ပြ (Visual Alerts) သို့မဟုတ် တုန်ခါမှု အချက်ပေးစနစ် ထားရှိခြင်း' },
+  { id: '5', title: 'အရေးပေါ် အလင်းရောင် အချက်ပြ သို့မဟုတ် တုန်ခါမှု အချက်ပေးစနစ် ထားရှိခြင်း' },
   { id: '6', title: 'လမ်းလျှောက်ရာ လမ်းတစ်လျှောက်တွင် လျှပ်စစ်ဝါယာကြိုးများနှင့် ခလုတ်တိုက်နိုင်သော ပစ္စည်းများ ရှင်းလင်းထားခြင်း' },
-  { id: '7', title: 'ညဘက် အလင်းရောင် လုံလောက်စေရန် ညမီးသီး (Night Lights) များ တပ်ဆင်ထားခြင်း' },
+  { id: '7', title: 'ညဘက် အလင်းရောင် လုံလောက်စေရန် ညမီးသီး များ တပ်ဆင်ထားခြင်း' },
   { id: '8', title: 'အရေးပေါ် ဖုန်းနံပါတ်များနှင့် ဆေးမှတ်တမ်းကတ်ကို အလွယ်တကူ ယူနိုင်သော နေရာတွင် ထားရှိခြင်း' }
 ];
 
@@ -351,10 +352,7 @@ export const SpecialNeedsCareModule: React.FC = () => {
 
           <h1 className="text-xl sm:text-2xl font-black tracking-tight mb-2">
             မသန်စွမ်းနှင့် အထူးလိုအပ်ချက် စောင့်ရှောက်ရေး
-          </h1>
-          <p className="text-indigo-100/90 text-sm sm:text-base max-w-3xl leading-relaxed">
-            အမြင်အာရုံ၊ အကြားအာရုံ ချို့ယွင်းသူများ၊ လေဖြတ်/အကြောသေ ဝေဒနာရှင်များ၊ Wheelchair နှင့် ကိုယ်အင်္ဂါမသန်စွမ်းသူများ၊ အိပ်ရာထဲ လှဲနေရသူများနှင့် အထူးဖွံ့ဖြိုးမှု လိုအပ်ချက်ရှိသူများအတွက် ဆေးပညာလမ်းညွှန်ချက်များနှင့် အိမ်တွင်း ဘေးကင်းလုံခြုံရေး စနစ်။
-          </p>
+           <InfoTip text="အမြင်အာရုံ၊ အကြားအာရုံ ချို့ယွင်းသူများ၊ လေဖြတ်/အကြောသေ ဝေဒနာရှင်များ၊ Wheelchair နှင့် ကိုယ်အင်္ဂါမသန်စွမ်းသူများ၊ အိပ်ရာထဲ လှဲနေရသူများနှင့် အထူးဖွံ့ဖြိုးမှု လိုအပ်ချက်ရှိသူများအတွက် ဆေးပညာလမ်းညွှန်ချက်များနှင့် အိမ်တွင်း ဘေးကင်းလုံခြုံရေး စနစ်။" /></h1>
 
           {/* Quick Metrics / Action Row */}
           <div className="mt-4 pt-4 border-t border-indigo-600/40 flex flex-wrap items-center justify-between gap-3">
@@ -400,7 +398,7 @@ export const SpecialNeedsCareModule: React.FC = () => {
             { id: 'visual', label: 'မျက်စိမမြင်/အမြင်အာရုံ', icon: EyeOff },
             { id: 'hearing', label: 'နားမကြား/အကြားအာရုံ', icon: VolumeX },
             { id: 'stroke', label: 'လေဖြတ်/အကြောသေ', icon: Brain },
-            { id: 'mobility', label: 'ကိုယ်အင်္ဂါ/Wheelchair', icon: Footprints },
+            { id: 'mobility', label: 'ကိုယ်အင်္ဂါ', icon: Footprints },
             { id: 'bedridden', label: 'အိပ်ရာထဲလှဲနေရသူ', icon: Activity },
             { id: 'neuro', label: 'အထူးဖွံ့ဖြိုးမှုလိုအပ်ချက်', icon: Smile }
           ].map(cat => {
@@ -653,8 +651,7 @@ export const SpecialNeedsCareModule: React.FC = () => {
                   <CheckSquare className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-slate-900 text-base">အိမ်တွင်း ဘေးကင်းရေး Checklist</h3>
-                  <p className="text-xs text-slate-500">မသန်စွမ်းနှင့် အထူးဂရုစိုက်ရသူများအတွက် အိမ်တွင်း စစ်ဆေးချက်</p>
+                  <h3 className="font-extrabold text-slate-900 text-base">အိမ်တွင်း ဘေးကင်းရေး Checklist <InfoTip text="မသန်စွမ်းနှင့် အထူးဂရုစိုက်ရသူများအတွက် အိမ်တွင်း စစ်ဆေးချက်" /></h3>
                 </div>
               </div>
               <button

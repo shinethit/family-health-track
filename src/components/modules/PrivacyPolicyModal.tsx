@@ -72,7 +72,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
             <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
               <h4 className="font-bold text-slate-900 text-xs sm:text-sm flex items-center gap-2">
                 <Database className="w-4 h-4 text-teal-600" />
-                <span>၁။ သိမ်းဆည်းထားသော အချက်အလက်များနှင့် သိုလှောင်မှု (Data Stored in Google Firebase)</span>
+                <span>၁။ သိမ်းဆည်းထားသော အချက်အလက်များနှင့် သိုလှောင်မှု</span>
               </h4>
               <p className="text-slate-600 leading-relaxed">
                 အသုံးပြုသူ ကိုယ်တိုင် ထည့်သွင်းထားသော သွေးပေါင်ချိန်၊ သွေးတွင်းသကြားဓာတ်၊ BMI ညွှန်းကိန်း၊ ဓာတ်ခွဲခန်း ဆေးစစ်ချက်များ၊ ဆေးဝါးမှတ်တမ်းများနှင့် အကောင့်အချက်အလက်များကို Google Cloud Firebase (Firestore) Cloud Database ပေါ်တွင် စနစ်တကျ လုံခြုံစွာ သိုလှောင်ထားရှိပါသည်။
@@ -83,7 +83,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
             <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
               <h4 className="font-bold text-slate-900 text-xs sm:text-sm flex items-center gap-2">
                 <Stethoscope className="w-4 h-4 text-indigo-600" />
-                <span>၂။ စီမံခန့်ခွဲသူများ အသုံးပြုသူမှတ်တမ်း ကြည့်ရှုခွင့် (Administrator & Doctor Record Access)</span>
+                <span>၂။ စီမံခန့်ခွဲသူများ အသုံးပြုသူမှတ်တမ်း ကြည့်ရှုခွင့်</span>
               </h4>
               <p className="text-slate-600 leading-relaxed">
                 စနစ်တွင် သတ်မှတ်ထားသော စီမံခန့်ခွဲသူ (Admin/ဆရာဝန်) များသည် အသုံးပြုသူများ၏ သွေးပေါင်၊ ဆီးချို၊ ဆေးမှတ်တမ်း၊ ကာကွယ်ဆေးနှင့် ဓာတ်ခွဲခန်းမှတ်တမ်းများကို ဆေးပညာဆိုင်ရာ အကြံပြုချက်ပေးရန်၊ စောင့်ရှောက်မှုကြီးကြပ်ရန်နှင့် မေးခွန်းများကို ဖြေကြားပေးရန်အတွက် တိုက်ရိုက် ကြည့်ရှုခွင့် ရရှိပါသည်။
@@ -94,7 +94,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
             <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
               <h4 className="font-bold text-slate-900 text-xs sm:text-sm flex items-center gap-2">
                 <UserCheck className="w-4 h-4 text-rose-600" />
-                <span>၃။ ဒေတာ ထုတ်ယူခွင့်နှင့် အကောင့်ဖျက်သိမ်းခွင့် (Export & Permanent Account Deletion Rights)</span>
+                <span>၃။ ဒေတာ ထုတ်ယူခွင့်နှင့် အကောင့်ဖျက်သိမ်းခွင့်</span>
               </h4>
               <p className="text-slate-600 leading-relaxed">
                 အသုံးပြုသူများသည် မိမိတို့၏ ကျန်းမာရေးမှတ်တမ်းအားလုံး (သွေးပေါင်၊ သွေးချို၊ ဆေးဝါး၊ ကာကွယ်ဆေး စသည်) ကို JSON နှင့် CSV ဖိုင်များအဖြစ် အချိန်မရွေး Export ဒေါင်းလုဒ်ဆွဲ ထုတ်ယူနိုင်ပါသည်။ ထို့အပြင် "အကောင့်ဖျက်သိမ်းမည် (Delete Account)" စနစ်မှတစ်ဆင့် မိမိတို့၏ မှတ်တမ်းအားလုံးနှင့် အကောင့်ကို စနစ်အတွင်းမှ လုံးဝ အပြီးတိုင် ဖျက်ပစ်နိုင်ခွင့် အပြည့်အဝ ရှိပါသည်။
@@ -105,7 +105,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
             <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
               <h4 className="font-bold text-slate-900 text-xs sm:text-sm flex items-center gap-2">
                 <KeyRound className="w-4 h-4 text-amber-600" />
-                <span>၄။ အကောင့်ဝင်ရောက်မှုနှင့် စကားဝှက် လုံခြုံရေး (Firebase Authentication)</span>
+                <span>၄။ အကောင့်ဝင်ရောက်မှုနှင့် စကားဝှက် လုံခြုံရေး</span>
               </h4>
               <p className="text-slate-600 leading-relaxed">
                 အကောင့်ဝင်ရောက်မှုကို Google Firebase Authentication (Email/Password) စနစ်ဖြင့် လုံခြုံစွာ စီမံထားပါသည်။ အသုံးပြုသူ၏ Password များကို စနစ်က ရိုးရိုးစာသားဖြင့် သိမ်းဆည်းထားခြင်း မရှိပါ။

@@ -51,9 +51,6 @@ export const DeletePatientModal: React.FC<DeletePatientModalProps> = ({
         <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
           အသုံးပြုသူမှတ်တမ်း အပြီးဖျက်ပစ်မည်
         </h3>
-        <p className="text-xs text-rose-500 font-semibold">
-          Permanent User Profile Deletion
-        </p>
       </div>
     </div>
   );
@@ -121,7 +118,7 @@ export const DeletePatientModal: React.FC<DeletePatientModalProps> = ({
           </div>
           <div className="text-xs space-y-0.5">
             <div className="font-bold text-slate-800 dark:text-slate-200">
-              ဆက်စပ် ဆေးမှတ်တမ်းများအားလုံးပါ တစ်ပြိုင်နက် ဖျက်မည် (Cascade Delete)
+              ဆက်စပ် ဆေးမှတ်တမ်းများအားလုံးပါ တစ်ပြိုင်နက် ဖျက်မည်
             </div>
             <div className="text-[11px] text-slate-500 leading-normal">
               ဤအသုံးပြုသူ၏ သွေးပေါင်ချိန် (BP)၊ သွေးချို (Glucose)၊ BMI၊ ဓာတ်ခွဲခန်းစစ်ဆေးချက်များနှင့် သောက်ဆေးမှတ်တမ်းများအားလုံးပါ Cloud Database မှ အပြီးတိုင် ရှင်းထုတ်ပေးမည်ဖြစ်ပါသည်။
@@ -137,7 +134,7 @@ export const DeletePatientModal: React.FC<DeletePatientModalProps> = ({
             disabled={isDeleting}
             className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold transition-all cursor-pointer text-xs"
           >
-            မဖျက်တော့ပါ (Cancel)
+            မဖျက်တော့ပါ
           </button>
           <button
             type="button"

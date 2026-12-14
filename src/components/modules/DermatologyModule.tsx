@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { useAuth } from '../../context/AuthContext';
 import { usePersistentState } from '../../lib/usePersistentState';
 import { 
@@ -95,7 +96,7 @@ export const DermatologyModule: React.FC = () => {
   const skinConditions = [
     {
       id: 'acne',
-      nameMm: 'ဝက်ခြံ (Acne Vulgaris)',
+      nameMm: 'ဝက်ခြံ',
       category: 'အဆီဂလင်း ရောင်ရမ်းခြင်း',
       symptoms: 'နဖူး၊ ပါး၊ မေးစေ့တွင် အဆီဖု၊ ထိလိုက်ပါက နာကျင်သော အနီဖု သို့မဟုတ် ပြည်ဖုများ ပေါ်ထွက်ခြင်း။',
       triggers: 'အဆီပြန်ခြင်း၊ ဟော်မုန်းအပြောင်းအလဲ၊ မိတ်ကပ်မသန့်ရှင်းခြင်း၊ မြန်မာနိုင်ငံ၏ ပူအိုက်စိုစွတ်သော ရာသီဥတု။',
@@ -104,16 +105,16 @@ export const DermatologyModule: React.FC = () => {
     },
     {
       id: 'eczema',
-      nameMm: 'ကြက်သားအရေပြား / ဓာတ်မတည့် ယားယံစက် (Atopic Eczema)',
+      nameMm: 'ကြက်သားအရေပြား / ဓာတ်မတည့် ယားယံစက်',
       category: 'အရေပြား ဓာတ်မတည့်မှု',
       symptoms: 'အရေပြား အလွန်ခြောက်သွေ့ခြင်း၊ နီရဲယားယံခြင်း၊ စက်ဝိုင်းပုံ ကွက်များဖြစ်ပြီး ကုတ်ပါက အကြေးခွံကွာခြင်း။',
       triggers: 'ဓာတုပစ္စည်း ပြင်းထန်သော ဆပ်ပြာ၊ ဖုန်မှုန့်၊ ရာသီဥတု အအေးလွန်ခြင်း၊ အမွှေးနံ့သာများ။',
-      treatment: 'အမွှေးနံ့မပါသော အစိုဓာတ်ထိန်းခရင်မ် (Moisturizer) ပုံမှန်လိမ်းပါ၊ ဆပ်ပြာနုနု သုံးပါ။',
+      treatment: 'အမွှေးနံ့မပါသော အစိုဓာတ်ထိန်းခရင်မ် ပုံမှန်လိမ်းပါ၊ ဆပ်ပြာနုနု သုံးပါ။',
       warning: 'ကုတ်ဖဲ့ရာမှ ပိုးဝင်ပြီး ပြည်ယိုပါက ပဋိဇီဝဆေး လိမ်းဆေး လိုအပ်ပါသည်။'
     },
     {
       id: 'fungal',
-      nameMm: 'ပွေး၊ ညှင်း၊ ခရုသင်း (Fungal Infections / Tinea)',
+      nameMm: 'ပွေး၊ ညှင်း၊ ခရုသင်း',
       category: 'မှိုပိုး ကူးစက်ခြင်း',
       symptoms: 'ရင်ဘတ်၊ ကျော၊ ပေါင်ခြံများတွင် အဖြူကွက်၊ အနီကွက် သို့မဟုတ် အနားသတ်နီရဲသော စက်ဝိုင်းပုံ ကွက်များ ယားယံခြင်း။',
       triggers: 'ချွေးထွက်လွန်ခြင်း၊ စိုစွတ်သော အဝတ်အစား ကြာရှည်ဝတ်ဆင်ခြင်း၊ သူတစ်ပါး တဘက်/အဝတ်အစား မျှဝေသုံးစွဲခြင်း။',
@@ -122,12 +123,12 @@ export const DermatologyModule: React.FC = () => {
     },
     {
       id: 'hives',
-      nameMm: 'အပူဖု / အသင်းအပင်း / ဓာတ်မတည့် အဖုအပိန့် (Urticaria / Hives)',
+      nameMm: 'အပူဖု / အသင်းအပင်း / ဓာတ်မတည့် အဖုအပိန့်',
       category: 'အလာဂျီ တုံ့ပြန်မှု',
       symptoms: 'တစ်ကိုယ်လုံးတွင် ခြင်ကိုက်သကဲ့သို့ ဖောင်းကြွနီရဲပြီး အလွန်ယားယံသော အဖုများ ရုတ်တရက် ပေါ်ပေါက်လာခြင်း။',
       triggers: 'ပင်လယ်စာ၊ ဥ၊ ဆေးဝါးများ၊ အင်းဆက်ကိုက်ခြင်း၊ အပူလွန်/အအေးလွန်ခြင်း။',
       treatment: 'Antihistamine (Cetirizine / Loratadine) သောက်ဆေး၊ ရေအေးဝတ် ကပ်ပေးပါ။',
-      warning: 'နှုတ်ခမ်း၊ လျှာ ရောင်ရမ်းပြီး အသက်ရှူရပ်လာပါက (Anaphylaxis) အရေးပေါ် ဆေးရုံသို့ ချက်ချင်းသွားပါ။'
+      warning: 'နှုတ်ခမ်း၊ လျှာ ရောင်ရမ်းပြီး အသက်ရှူရပ်လာပါက အရေးပေါ် ဆေးရုံသို့ ချက်ချင်းသွားပါ။'
     }
   ];
 
@@ -150,10 +151,7 @@ export const DermatologyModule: React.FC = () => {
             </div>
             <h1 className="text-base font-extrabold tracking-tight">
               အရေပြား ကျန်းမာရေးနှင့် မြန်မာ့ရာသီဥတု အလှအပ ထိန်းသိမ်းနည်း
-            </h1>
-            <p className="text-rose-100 text-xs sm:text-sm mt-1 max-w-2xl">
-              အမျိုးအစားအလိုက် အရေပြား ထိန်းသိမ်းနည်း၊ မှဲ့နှင့် အဖုအပိန့် ကင်ဆာသတိပေးစနစ် ABCDE၊ ဝက်ခြံနှင့် မှိုပိုး ကုသနည်းများ။
-            </p>
+             <InfoTip text="အမျိုးအစားအလိုက် အရေပြား ထိန်းသိမ်းနည်း၊ မှဲ့နှင့် အဖုအပိန့် ကင်ဆာသတိပေးစနစ် ABCDE၊ ဝက်ခြံနှင့် မှိုပိုး ကုသနည်းများ။" /></h1>
           </div>
 
           <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md p-1.5 rounded-xl border border-white/20 self-start md:self-auto">
@@ -202,8 +200,7 @@ export const DermatologyModule: React.FC = () => {
             <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-100">
               <Sparkles className="w-5 h-5 text-rose-600" />
               <div>
-                <h3 className="font-bold text-slate-900 text-base">မိမိ အရေပြား အမျိုးအစား စစ်ဆေးခြင်း (Skin Type Quiz)</h3>
-                <p className="text-slate-500 text-xs">အောက်ပါ မေးခွန်းများကို ဖြေဆို၍ သင့်လျော်သော Skincare စနစ်ကို ရယူပါ</p>
+                <h3 className="font-bold text-slate-900 text-base">မိမိ အရေပြား အမျိုးအစား စစ်ဆေးခြင်း <InfoTip text="အောက်ပါ မေးခွန်းများကို ဖြေဆို၍ သင့်လျော်သော Skincare စနစ်ကို ရယူပါ" /></h3>
               </div>
             </div>
 
@@ -256,10 +253,10 @@ export const DermatologyModule: React.FC = () => {
                     စစ်ဆေးတွေ့ရှိချက်
                   </span>
                   <h3 className="text-xl font-extrabold text-slate-900 mt-2">
-                    {quizResult === 'dry' ? 'အရေပြား ခြောက်သွေ့သူ (Dry Skin)' :
-                     quizResult === 'oily' ? 'အဆီပြန် အရေပြား (Oily Skin)' :
-                     quizResult === 'combination' ? 'အဆီနှင့်ခြောက်သွေ့ ရောနှော အရေပြား (Combination Skin)' :
-                     quizResult === 'sensitive' ? 'ဓာတ်မတည့်လွယ်သော အရေပြား (Sensitive Skin)' : 'ပုံမှန် အရေပြား (Normal Skin)'}
+                    {quizResult === 'dry' ? 'အရေပြား ခြောက်သွေ့သူ' :
+                     quizResult === 'oily' ? 'အဆီပြန် အရေပြား' :
+                     quizResult === 'combination' ? 'အဆီနှင့်ခြောက်သွေ့ ရောနှော အရေပြား' :
+                     quizResult === 'sensitive' ? 'ဓာတ်မတည့်လွယ်သော အရေပြား' : 'ပုံမှန် အရေပြား'}
                   </h3>
                 </div>
 
@@ -268,7 +265,7 @@ export const DermatologyModule: React.FC = () => {
                   <ul className="list-disc list-inside space-y-1 text-slate-700">
                     {quizResult === 'dry' && (
                       <>
-                        <li>Cream သို့မဟုတ် Lotion ပုံစံ အစိုဓာတ်ထိန်းဆေး (Moisturizer) ထူထူ လိမ်းပေးပါ။</li>
+                        <li>Cream သို့မဟုတ် Lotion ပုံစံ အစိုဓာတ်ထိန်းဆေး ထူထူ လိမ်းပေးပါ။</li>
                         <li>Hyaluronic Acid ပါဝင်သော စီရမ် အသုံးပြုပါ။</li>
                         <li>ရေပူလွန်းသော ရေချိုးခြင်း ရှောင်ကြဉ်ပါ။</li>
                       </>
@@ -288,7 +285,7 @@ export const DermatologyModule: React.FC = () => {
                     )}
                     {quizResult === 'sensitive' && (
                       <>
-                        <li>အမွှေးနံ့သာ (Fragrance)၊ အရက်ပြန် (Alcohol) နှင့် ပါရာဘင် မပါသော သစ်ဆေး သုံးပါ။</li>
+                        <li>အမွှေးနံ့သာ၊ အရက်ပြန် နှင့် ပါရာဘင် မပါသော သစ်ဆေး သုံးပါ။</li>
                         <li>Mineral/Physical Sunscreen (Zinc Oxide ပါဝင်သော) ကို အသုံးပြုပါ။</li>
                       </>
                     )}
@@ -319,8 +316,7 @@ export const DermatologyModule: React.FC = () => {
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100">
               <AlertTriangle className="w-5 h-5 text-amber-500" />
               <div>
-                <h3 className="font-bold text-slate-900 text-base">မှဲ့နှင့် အရေပြားအဖု ကင်ဆာသတိပေးစနစ် (ABCDE Criteria)</h3>
-                <p className="text-slate-500 text-xs">မိမိခန္ဓာကိုယ်ပေါ်မှ မှဲ့ သို့မဟုတ် အဖုအပိန့်များကို စစ်ဆေးပါ</p>
+                <h3 className="font-bold text-slate-900 text-base">မှဲ့နှင့် အရေပြားအဖု ကင်ဆာသတိပေးစနစ် <InfoTip text="မိမိခန္ဓာကိုယ်ပေါ်မှ မှဲ့ သို့မဟုတ် အဖုအပိန့်များကို စစ်ဆေးပါ" /></h3>
               </div>
             </div>
 
@@ -365,7 +361,7 @@ export const DermatologyModule: React.FC = () => {
               </div>
               <p className="font-normal text-slate-700 mt-1">
                 {abcdeRiskCount >= 2 
-                  ? 'သတိပေးချက်- အချက် ၂ ချက်နှင့်အထက် ကိုက်ညီပါက အရေပြားအထူးကု ဆရာဝန်ကြီးနှင့် မှန်ဘီလူး (Dermoscopy) ဖြင့် သေချာစွာ စစ်ဆေးသင့်ပါသည်။'
+                  ? 'သတိပေးချက်- အချက် ၂ ချက်နှင့်အထက် ကိုက်ညီပါက အရေပြားအထူးကု ဆရာဝန်ကြီးနှင့် မှန်ဘီလူး ဖြင့် သေချာစွာ စစ်ဆေးသင့်ပါသည်။'
                   : 'လက်ရှိတွင် စိုးရိမ်ဖွယ်ရာ လက္ခဏာ မတွေ့ရှိပါ။ သို့ရာတွင် မှဲ့များ ရုတ်တရက် ကြီးထွားလာပါက ဆရာဝန်နှင့် ပြသပါ။'}
               </p>
             </div>
@@ -381,8 +377,7 @@ export const DermatologyModule: React.FC = () => {
           <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="font-bold text-slate-900 text-base">အဖြစ်များသော အရေပြား ရောဂါများနှင့် ကုသနည်း</h3>
-                <p className="text-slate-500 text-xs">ဝက်ခြံ၊ ပွေး၊ ညှင်း၊ ဓာတ်မတည့်မှုနှင့် အပူဖုများ</p>
+                <h3 className="font-bold text-slate-900 text-base">အဖြစ်များသော အရေပြား ရောဂါများနှင့် ကုသနည်း <InfoTip text="ဝက်ခြံ၊ ပွေး၊ ညှင်း၊ ဓာတ်မတည့်မှုနှင့် အပူဖုများ" /></h3>
               </div>
 
               <div className="relative">
@@ -442,7 +437,7 @@ export const DermatologyModule: React.FC = () => {
               </p>
               <ul className="text-xs space-y-1.5 text-slate-700 list-disc list-inside bg-slate-50 p-3 rounded-xl">
                 <li>အပြင်မထွက်မီ မိနစ် ၂၀ ကြိုတင်၍ နေလောင်ကာခရင်မ် လိမ်းပါ။</li>
-                <li>လက်နှစ်ချောင်းစာ (Two-finger rule) ပမာဏ လုံလောက်စွာ သုံးပါ။</li>
+                <li>လက်နှစ်ချောင်းစာ ပမာဏ လုံလောက်စွာ သုံးပါ။</li>
                 <li>အပြင်တွင် ၂ နာရီကျော် ကြာပါက ထပ်မံ လိမ်းပေးပါ။</li>
               </ul>
             </div>

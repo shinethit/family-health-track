@@ -140,7 +140,7 @@ export const BloodPressureChart: React.FC<BloodPressureChartProps> = ({ records,
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div>
           <h3 className="font-semibold text-slate-800 dark:text-slate-100 text-sm">
-            သွေးပေါင်ချိန် ပြောင်းလဲမှု Trend (Blood Pressure Chart)
+            သွေးပေါင်ချိန် ပြောင်းလဲမှု Trend
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             စံနှုန်း: 120/80 mmHg (ပုံမှန်) / ≥ 140/90 mmHg (သွေးတိုးအဆင့် ၂)
@@ -177,7 +177,7 @@ export const BloodPressureChart: React.FC<BloodPressureChartProps> = ({ records,
           </div>
         ))}
         <span className="text-slate-400 dark:text-slate-500">
-          အပေါ်သွေး (SYS) အစိုင်း · အောက်သွေး (DIA) အစက်ချ · နှလုံးခုန် (Pulse) အစက်အစက်
+          အပေါ်သွေး (SYS) အစိုင်း · အောက်သွေး (DIA) အစက်ချ · နှလုံးခုန် အစက်အစက်
         </span>
       </div>
 
@@ -521,7 +521,7 @@ export const BloodSugarChart: React.FC<BloodSugarChartProps> = ({ records, class
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div>
           <h3 className="font-semibold text-slate-800 dark:text-slate-100 text-sm">
-            သွေးတွင်းသကြားဓာတ် ပြောင်းလဲမှု Trend (Blood Glucose)
+            သွေးတွင်းသကြားဓာတ် ပြောင်းလဲမှု Trend
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">{caption}</p>
         </div>

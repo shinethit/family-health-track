@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { useAuth } from '../../context/AuthContext';
 import { usePersistentState } from '../../lib/usePersistentState';
 import { 
@@ -109,16 +110,13 @@ export const ClinicalDietModule: React.FC = () => {
             <Utensils className="w-8 h-8 text-emerald-200" />
           </div>
           <div>
-            <h2 className="text-base font-bold tracking-tight">ရောဂါအလိုက် အာဟာရနှင့် စားသောက်ဖွယ်ရာ လမ်းညွှန်</h2>
-            <p className="text-xs text-emerald-100 mt-1">
-              သွေးတိုး၊ ဆီးချို နှင့် နာတာရှည်ရောဂါများအတွက် မြန်မာ့ရိုးရာ အစားအစာများကို ကျန်းမာရေးနှင့် ညီညွတ်စွာ စားသုံးနည်း
-            </p>
+            <h2 className="text-base font-bold tracking-tight">ရောဂါအလိုက် အာဟာရနှင့် စားသောက်ဖွယ်ရာ လမ်းညွှန် <InfoTip text="သွေးတိုး၊ ဆီးချို နှင့် နာတာရှည်ရောဂါများအတွက် မြန်မာ့ရိုးရာ အစားအစာများကို ကျန်းမာရေးနှင့် ညီညွတ်စွာ စားသုံးနည်း" /></h2>
           </div>
         </div>
 
         <div className="flex items-center gap-2 bg-white/10 p-1.5 rounded-2xl backdrop-blur-xs shrink-0">
           <Sparkles className="w-5 h-5 text-amber-300 animate-bounce" />
-          <span className="text-xs font-bold text-emerald-100">DASH & GI Certified</span>
+          <span className="text-xs font-bold text-emerald-100">DASH နှင့် GI စံနှုန်း</span>
         </div>
       </div>
 
@@ -135,7 +133,7 @@ export const ClinicalDietModule: React.FC = () => {
             className="w-full bg-white border border-slate-300 text-slate-900 text-xs font-bold rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-hidden cursor-pointer shadow-2xs"
           >
             <option value="hypertension">❤️ သွေးတိုး ရောဂါရှင် (DASH Diet)</option>
-            <option value="diabetes">💧 ဆီးချို ရောဂါရှင် (Low GI Diet)</option>
+            <option value="diabetes">💧 ဆီးချို ရောဂါရှင်</option>
             <option value="kidney">💜 ကျောက်ကပ်/အသည်း အာဟာရ</option>
           </select>
         </div>
@@ -163,7 +161,7 @@ export const ClinicalDietModule: React.FC = () => {
             }`}
           >
             <Droplet className="w-4 h-4" />
-            <span>ဆီးချို ရောဂါရှင် (Low GI Diet)</span>
+            <span>ဆီးချို ရောဂါရှင်</span>
           </button>
 
           <button
@@ -225,8 +223,7 @@ export const ClinicalDietModule: React.FC = () => {
           <div className="flex items-center gap-2.5 text-emerald-900 border-b border-emerald-200 pb-3">
             <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
             <div>
-              <h3 className="text-base font-bold">စားသုံးရန် အကြံပြုသော အစားအစာများ</h3>
-              <p className="text-xs text-emerald-700">ကျန်းမာရေးအတွက် သင့်တော်ပြီး သွေးတိုး/ဆီးချို ထိန်းပေးနိုင်ပါသည်</p>
+              <h3 className="text-base font-bold">စားသုံးရန် အကြံပြုသော အစားအစာများ <InfoTip text="ကျန်းမာရေးအတွက် သင့်တော်ပြီး သွေးတိုး/ဆီးချို ထိန်းပေးနိုင်ပါသည်" /></h3>
             </div>
           </div>
 
@@ -245,8 +242,7 @@ export const ClinicalDietModule: React.FC = () => {
           <div className="flex items-center gap-2.5 text-rose-900 border-b border-rose-200 pb-3">
             <XCircle className="w-6 h-6 text-rose-600 shrink-0" />
             <div>
-              <h3 className="text-base font-bold">ရှောင်ကြဉ်ရမည့် သို့မဟုတ် လျှော့စားရမည့် အစားအစာများ</h3>
-              <p className="text-xs text-rose-700">သွေးပေါင်ချိန်နှင့် သွေးသကြားဓာတ် ရုတ်တရက် တက်စေနိုင်ပါသည်</p>
+              <h3 className="text-base font-bold">ရှောင်ကြဉ်ရမည့် သို့မဟုတ် လျှော့စားရမည့် အစားအစာများ <InfoTip text="သွေးပေါင်ချိန်နှင့် သွေးသကြားဓာတ် ရုတ်တရက် တက်စေနိုင်ပါသည်" /></h3>
             </div>
           </div>
 

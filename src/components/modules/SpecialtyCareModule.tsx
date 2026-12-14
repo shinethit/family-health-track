@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { 
   Eye, 
   Smile, 
@@ -208,10 +209,10 @@ export const SpecialtyCareModule: React.FC = () => {
   }, [isBrushing, brushTimer]);
 
   useEffect(() => {
-    if (brushTimer > 90) setQuadrant('၁။ အပေါ် ညာဘက် သွားများ (Top Right)');
-    else if (brushTimer > 60) setQuadrant('၂။ အပေါ် ဘယ်ဘက် သွားများ (Top Left)');
-    else if (brushTimer > 30) setQuadrant('၃။ အောက် ညာဘက် သွားများ (Bottom Right)');
-    else if (brushTimer > 0) setQuadrant('၄။ အောက် ဘယ်ဘက် သွားများ (Bottom Left)');
+    if (brushTimer > 90) setQuadrant('၁။ အပေါ် ညာဘက် သွားများ');
+    else if (brushTimer > 60) setQuadrant('၂။ အပေါ် ဘယ်ဘက် သွားများ');
+    else if (brushTimer > 30) setQuadrant('၃။ အောက် ညာဘက် သွားများ');
+    else if (brushTimer > 0) setQuadrant('၄။ အောက် ဘယ်ဘက် သွားများ');
   }, [brushTimer]);
 
   // Tone Generator function using Web Audio API
@@ -324,10 +325,7 @@ export const SpecialtyCareModule: React.FC = () => {
             </div>
             <h1 className="text-base font-extrabold tracking-tight">
               သွား၊ မျက်စိ နှင့် နား/အကြားအာရုံ အထူးကု မှတ်တမ်းနှင့် စစ်ဆေးမှုများ
-            </h1>
-            <p className="text-teal-100 text-xs sm:text-sm mt-1 max-w-2xl">
-              သွားကျန်းမာရေးနှင့် သွားပြကြိုး၊ မျက်စိအမြင်အာရုံ စစ်ဆေးမှု Snellen/Ishihara ကာလာဘလိုင်းနက် စစ်ဆေးမှုနှင့် နားကြားအာရုံ အသံကြိမ်နှုန်းစစ်စနစ်များ။
-            </p>
+             <InfoTip text="သွားကျန်းမာရေးနှင့် သွားပြကြိုး၊ မျက်စိအမြင်အာရုံ စစ်ဆေးမှု Snellen/Ishihara ကာလာဘလိုင်းနက် စစ်ဆေးမှုနှင့် နားကြားအာရုံ အသံကြိမ်နှုန်းစစ်စနစ်များ။" /></h1>
           </div>
 
           <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md p-1.5 rounded-xl border border-white/20 self-start md:self-auto">
@@ -376,8 +374,7 @@ export const SpecialtyCareModule: React.FC = () => {
                       <Sparkles className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-slate-900 text-sm">၂ မိနစ် သွားတိုက် နာရီစနစ် (Brushing Coach)</h3>
-                      <p className="text-slate-500 text-[11px]">ခံတွင်းသန့်ရှင်းရေး အကောင်းဆုံး ရရှိရန်</p>
+                      <h3 className="font-bold text-slate-900 text-sm">၂ မိနစ် သွားတိုက် နာရီစနစ် <InfoTip text="ခံတွင်းသန့်ရှင်းရေး အကောင်းဆုံး ရရှိရန်" /></h3>
                     </div>
                   </div>
                 </div>
@@ -432,8 +429,7 @@ export const SpecialtyCareModule: React.FC = () => {
                 <div>
                   <h3 className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
                     <Smile className="w-4 h-4 text-emerald-600" /> သွားအခြေအနေ ပြကွက် (Interactive Teeth Chart)
-                  </h3>
-                  <p className="text-slate-500 text-xs">သွားနံပါတ်တစ်ခုစီကို နှိပ်၍ အခြေအနေပြောင်းလဲမှတ်တမ်းတင်ပါ</p>
+                   <InfoTip text="သွားနံပါတ်တစ်ခုစီကို နှိပ်၍ အခြေအနေပြောင်းလဲမှတ်တမ်းတင်ပါ" /></h3>
                 </div>
 
                 <div className="flex items-center gap-2 text-[11px] font-semibold">
@@ -448,7 +444,7 @@ export const SpecialtyCareModule: React.FC = () => {
               <div className="space-y-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
                 {/* Upper Jaw (Teeth 1 to 16) */}
                 <div>
-                  <div className="text-[11px] font-bold text-slate-500 text-center mb-1">အပေါ် မေးရိုး သွားများ (Upper Arch)</div>
+                  <div className="text-[11px] font-bold text-slate-500 text-center mb-1">အပေါ် မေးရိုး သွားများ</div>
                   <div className="grid grid-cols-8 sm:grid-cols-16 gap-1 text-center">
                     {Array.from({ length: 16 }, (_, i) => i + 1).map(num => {
                       const st = selectedTeeth[num] || 'Healthy';
@@ -474,7 +470,7 @@ export const SpecialtyCareModule: React.FC = () => {
 
                 {/* Lower Jaw (Teeth 17 to 32) */}
                 <div>
-                  <div className="text-[11px] font-bold text-slate-500 text-center mb-1">အောက် မေးရိုး သွားများ (Lower Arch)</div>
+                  <div className="text-[11px] font-bold text-slate-500 text-center mb-1">အောက် မေးရိုး သွားများ</div>
                   <div className="grid grid-cols-8 sm:grid-cols-16 gap-1 text-center">
                     {Array.from({ length: 16 }, (_, i) => 32 - i).map(num => {
                       const st = selectedTeeth[num] || 'Healthy';
@@ -511,8 +507,7 @@ export const SpecialtyCareModule: React.FC = () => {
               <div>
                 <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
                   <FileText className="w-5 h-5 text-emerald-600" /> သွားကျန်းမာရေး ပြသမှု မှတ်တမ်းများ
-                </h3>
-                <p className="text-slate-500 text-xs">သွားဆေးခန်းပြသခဲ့သည့် ရက်စွဲနှင့် ဆေးကုသမှု အမျိုးအစားများ</p>
+                 <InfoTip text="သွားဆေးခန်းပြသခဲ့သည့် ရက်စွဲနှင့် ဆေးကုသမှု အမျိုးအစားများ" /></h3>
               </div>
 
               <button
@@ -590,8 +585,7 @@ export const SpecialtyCareModule: React.FC = () => {
                       <Eye className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-slate-900 text-sm">အမြင်အာရုံ စစ်ဆေးမှု (Snellen Vision Screening)</h3>
-                      <p className="text-slate-500 text-[11px]">ဖုန်း/ကွန်ပျူတာမှ ၂ ပေအကွာတွင် တည်ရှိ၍ စစ်ဆေးပါ</p>
+                      <h3 className="font-bold text-slate-900 text-sm">အမြင်အာရုံ စစ်ဆေးမှု <InfoTip text="ဖုန်း/ကွန်ပျူတာမှ ၂ ပေအကွာတွင် တည်ရှိ၍ စစ်ဆေးပါ" /></h3>
                     </div>
                   </div>
                 </div>
@@ -639,8 +633,8 @@ export const SpecialtyCareModule: React.FC = () => {
                       <Sparkles className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-slate-900 text-sm">အရောင်ခွဲခြားနိုင်စွမ်း စစ်ဆေးမှု (Color Vision Test)</h3>
-                      <p className="text-slate-500 text-[11px]">Ishihara Plate ရောင်စုံ စစ်ဆေးရေးကတ်</p>
+                      <h3 className="font-bold text-slate-900 text-sm">အရောင်ခွဲခြားနိုင်စွမ်း စစ်ဆေးမှု</h3>
+                      <p className="text-slate-500 text-[11px]">ရောင်စုံ စစ်ဆေးရေးကတ်</p>
                     </div>
                   </div>
                   <span className="text-xs font-extrabold text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full">
@@ -717,8 +711,7 @@ export const SpecialtyCareModule: React.FC = () => {
               <div>
                 <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
                   <Glasses className="w-5 h-5 text-cyan-600" /> မျက်မှန်/မျက်စိ ပါဝါ မှတ်တမ်းများ (Prescription Records)
-                </h3>
-                <p className="text-slate-500 text-xs">ညာဘက် (OD) နှင့် ဘယ်ဘက် (OS) ပါဝါ တန်ဖိုးများ</p>
+                 <InfoTip text="ညာဘက် (OD) နှင့် ဘယ်ဘက် (OS) ပါဝါ တန်ဖိုးများ" /></h3>
               </div>
 
               <button
@@ -757,13 +750,13 @@ export const SpecialtyCareModule: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs font-mono">
                       <div className="space-y-1">
-                        <p className="font-bold text-slate-800 font-sans">ညာဘက် မျက်လုံး (OD - Right Eye):</p>
+                        <p className="font-bold text-slate-800 font-sans">ညာဘက် မျက်လုံး:</p>
                         <p className="text-slate-600">Sphere (SPH): <strong className="text-cyan-700">{ep.odSphere}</strong></p>
                         <p className="text-slate-600">Cylinder (CYL): <strong>{ep.odCylinder}</strong> | Axis: <strong>{ep.odAxis}°</strong></p>
                       </div>
 
                       <div className="space-y-1">
-                        <p className="font-bold text-slate-800 font-sans">ဘယ်ဘက် မျက်လုံး (OS - Left Eye):</p>
+                        <p className="font-bold text-slate-800 font-sans">ဘယ်ဘက် မျက်လုံး:</p>
                         <p className="text-slate-600">Sphere (SPH): <strong className="text-cyan-700">{ep.osSphere}</strong></p>
                         <p className="text-slate-600">Cylinder (CYL): <strong>{ep.osCylinder}</strong> | Axis: <strong>{ep.osAxis}°</strong></p>
                       </div>
@@ -792,19 +785,18 @@ export const SpecialtyCareModule: React.FC = () => {
                 <div>
                   <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
                     <Volume2 className="w-5 h-5 text-amber-500" /> အသံကြိမ်နှုန်း စစ်ဆေးစနစ် (Pure Tone Frequency Test)
-                  </h3>
-                  <p className="text-slate-500 text-xs">နားကြပ်တပ်ဆင်၍ အသံကြိမ်နှုန်း (Hz) တစ်ခုစီကို နှိပ်၍ အသံကြားရခြင်း ရှိမရှိ စမ်းသပ်ပါ</p>
+                   <InfoTip text="နားကြပ်တပ်ဆင်၍ အသံကြိမ်နှုန်း တစ်ခုစီကို နှိပ်၍ အသံကြားရခြင်း ရှိမရှိ စမ်းသပ်ပါ" /></h3>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-4">
                 {[
-                  { freq: 250, label: '250 Hz (Low Pitch)', desc: 'အသံသြသြ' },
-                  { freq: 500, label: '500 Hz (Mid-Low)', desc: 'စကားပြောသံ' },
-                  { freq: 1000, label: '1000 Hz (1 kHz Standard)', desc: 'အခြေခံ အသံ' },
-                  { freq: 2000, label: '2000 Hz (2 kHz)', desc: 'အလယ်အလတ်' },
-                  { freq: 4000, label: '4000 Hz (4 kHz High)', desc: 'စူးစူးဝါးဝါး' },
-                  { freq: 8000, label: '8000 Hz (8 kHz High Pitch)', desc: 'အသံစူးစူး' }
+                  { freq: 250, label: '250 Hz', desc: 'အသံသြသြ' },
+                  { freq: 500, label: '500 Hz', desc: 'စကားပြောသံ' },
+                  { freq: 1000, label: '1000 Hz', desc: 'အခြေခံ အသံ' },
+                  { freq: 2000, label: '2000 Hz', desc: 'အလယ်အလတ်' },
+                  { freq: 4000, label: '4000 Hz', desc: 'စူးစူးဝါးဝါး' },
+                  { freq: 8000, label: '8000 Hz', desc: 'အသံစူးစူး' }
                 ].map(item => {
                   const isPlaying = playingFrequency === item.freq;
                   return (
@@ -860,7 +852,7 @@ export const SpecialtyCareModule: React.FC = () => {
 
                   <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
                     <p className="font-bold text-slate-800 mb-1">နားဖိုခဲ သန့်ရှင်းရေး သတိပေးချက်:</p>
-                    <p className="text-slate-600">နားကပ်ကပ် (Cotton Swabs) ဖြင့် နားအတွင်းသို့ အတင်းထိုးမတုတ်ပါနှင့်။ နားစည်ပေါက်ပြဲနိုင်ပြီး နားဖိုခဲများ အတွင်းသို့ ပိုမိုစုပြုံသွားစေပါသည်။</p>
+                    <p className="text-slate-600">နားကပ်ကပ် ဖြင့် နားအတွင်းသို့ အတင်းထိုးမတုတ်ပါနှင့်။ နားစည်ပေါက်ပြဲနိုင်ပြီး နားဖိုခဲများ အတွင်းသို့ ပိုမိုစုပြုံသွားစေပါသည်။</p>
                   </div>
                 </div>
               </div>
@@ -898,12 +890,12 @@ export const SpecialtyCareModule: React.FC = () => {
                   onChange={(e) => setNewDental({ ...newDental, treatmentType: e.target.value as any })}
                   className="w-full px-3 py-2 border rounded-xl"
                 >
-                  <option value="Checkup">ပုံမှန်စစ်ဆေးခြင်း (Checkup)</option>
-                  <option value="Cleaning">သွားကျောက်ရှင်းခြင်း (Cleaning)</option>
-                  <option value="Filling">သွားဖာခြင်း (Filling)</option>
-                  <option value="Extraction">သွားနှုတ်ခြင်း (Extraction)</option>
-                  <option value="Root Canal">အမြစ်ကုသခြင်း (Root Canal)</option>
-                  <option value="Braces">သွားပြကြိုးတပ်ခြင်း (Braces)</option>
+                  <option value="Checkup">ပုံမှန်စစ်ဆေးခြင်း</option>
+                  <option value="Cleaning">သွားကျောက်ရှင်းခြင်း</option>
+                  <option value="Filling">သွားဖာခြင်း</option>
+                  <option value="Extraction">သွားနှုတ်ခြင်း</option>
+                  <option value="Root Canal">အမြစ်ကုသခြင်း</option>
+                  <option value="Braces">သွားပြကြိုးတပ်ခြင်း</option>
                   <option value="Other">အခြား</option>
                 </select>
               </div>

@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { useAuth } from '../../context/AuthContext';
 import { usePersistentState } from '../../lib/usePersistentState';
 import { 
@@ -38,7 +39,7 @@ interface GeriatricTopic {
 const ELDERLY_TOPICS: GeriatricTopic[] = [
   {
     id: 'dementia_alzheimers',
-    titleMm: 'မေ့လျော့ရောဂါ (Dementia) နှင့် အယ်လ်ဇိုင်းမား (Alzheimer’s)',
+    titleMm: 'မေ့လျော့ရောဂါ နှင့် အယ်လ်ဇိုင်းမား',
     subtitleMm: 'သာမန် အသက်ကြီး၍ မေ့ခြင်းနှင့် ရောဂါကြောင့် မေ့ခြင်း ခွဲခြားခြင်းနှင့် ပြုစုစောင့်ရှောက်မှု',
     category: 'dementia',
     icon: '🧠',
@@ -89,7 +90,7 @@ const ELDERLY_TOPICS: GeriatricTopic[] = [
   },
   {
     id: 'bed_sore_prevention',
-    titleMm: 'အိပ်ရာထဲ လဲနေသော သက်ကြီးရွယ်အိုများ ဖိအားဒဏ်ရာ (Bed Sore) ကာကွယ်နည်း',
+    titleMm: 'အိပ်ရာထဲ လဲနေသော သက်ကြီးရွယ်အိုများ ဖိအားဒဏ်ရာ ကာကွယ်နည်း',
     subtitleMm: '၂ နာရီတစ်ကြိမ် အနေအထားပြောင်းခြင်းနှင့် အရေပြား ပိုးဝင်ခြင်း ကာကွယ်ရေး',
     category: 'daily_care',
     icon: '🛏️',
@@ -114,7 +115,7 @@ const ELDERLY_TOPICS: GeriatricTopic[] = [
   },
   {
     id: 'polypharmacy_safety',
-    titleMm: 'ဆေးဝါး ဘေးကင်းစွာ သောက်သုံးရေး (Polypharmacy Management)',
+    titleMm: 'ဆေးဝါး ဘေးကင်းစွာ သောက်သုံးရေး',
     subtitleMm: 'ဆေးများ ရောထွေးမှားယွင်းမှု ကာကွယ်ခြင်းနှင့် ဘေးထွက်ဆိုးကျိုးများ စောင့်ကြည့်ခြင်း',
     category: 'medication',
     icon: '💊',
@@ -138,7 +139,7 @@ const ELDERLY_TOPICS: GeriatricTopic[] = [
   },
   {
     id: 'elderly_nutrition_dysphagia',
-    titleMm: 'သက်ကြီးရွယ်အို အာဟာရနှင့် အစာမျိုရခက်ခြင်း (Dysphagia) စောင့်ရှောက်မှု',
+    titleMm: 'သက်ကြီးရွယ်အို အာဟာရနှင့် အစာမျိုရခက်ခြင်း စောင့်ရှောက်မှု',
     subtitleMm: 'ရေဓာတ်မခမ်းခြောက်စေရေး၊ ဝမ်းမချုပ်စေရေးနှင့် အစာသီးခြင်း ကာကွယ်နည်း',
     category: 'nutrition',
     icon: '🍲',
@@ -193,7 +194,7 @@ export const ElderlyCareModule: React.FC = () => {
 
   const fallRiskQuestions = [
     { id: 'r1', text: 'လွန်ခဲ့သော ၁ နှစ်အတွင်း အနည်းဆုံး ၁ ကြိမ် ချော်လဲဖူးခြင်း သို့မဟုတ် မူးဝေယိုင်နဲ့ဖူးပါသလား။', score: 2 },
-    { id: 'r2', text: 'ရေချိုးခန်း/အိမ်သာတွင် လက်ကိုင်ဘား (Grab Bars) နှင့် ချော်မလဲသောဖျာ မရှိသေးပါသလား။', score: 2 },
+    { id: 'r2', text: 'ရေချိုးခန်း/အိမ်သာတွင် လက်ကိုင်ဘား နှင့် ချော်မလဲသောဖျာ မရှိသေးပါသလား။', score: 2 },
     { id: 'r3', text: 'နေ့စဉ် သွေးတိုး/စိတ်ငြိမ်ဆေး အပါအဝင် ဆေးဝါး ၄ မျိုးထက်ပို၍ သောက်သုံးနေရပါသလား။', score: 1 },
     { id: 'r4', text: 'အိမ်တွင်း လျှောက်လမ်းများတွင် လျှပ်စစ်ကြိုးများ၊ ကော်ဇောစွန်းများ သို့မဟုတ် အလင်းရောင် အားနည်းပါသလား။', score: 1 },
     { id: 'r5', text: 'ကုလားထိုင် သို့မဟုတ် အိပ်ရာမှ ထသည့်အခါ လက်မထောက်ဘဲ မတ်တပ်ထရပ်ရန် ခက်ခဲပါသလား။', score: 2 },
@@ -227,16 +228,10 @@ export const ElderlyCareModule: React.FC = () => {
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="p-2 bg-white/20 backdrop-blur-md rounded-xl text-xl">👵</span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 tracking-wide uppercase">
-                Geriatric & Elderly Care
-              </span>
             </div>
             <h1 className="text-base font-bold tracking-tight">
-              သက်ကြီးရွယ်အို စောင့်ရှောက်ရေး လမ်းညွှန် (Elderly Care)
-            </h1>
-            <p className="text-xs sm:text-sm text-teal-100 max-w-2xl leading-relaxed">
-              မေ့လျော့ရောဂါ (Dementia)၊ ချော်လဲခြင်း အန္တရာယ် ကာကွယ်ရေး၊ ဖိအားဒဏ်ရာ (Bed Sore) ကာကွယ်မှု၊ ဆေးဝါးဘေးကင်းရေးနှင့် သက်ကြီးအာဟာရ ဆေးပညာ လမ်းညွှန်ချက်များ။
-            </p>
+              သက်ကြီးရွယ်အို စောင့်ရှောက်ရေး လမ်းညွှန်
+             <InfoTip text="မေ့လျော့ရောဂါ၊ ချော်လဲခြင်း အန္တရာယ် ကာကွယ်ရေး၊ ဖိအားဒဏ်ရာ ကာကွယ်မှု၊ ဆေးဝါးဘေးကင်းရေးနှင့် သက်ကြီးအာဟာရ ဆေးပညာ လမ်းညွှန်ချက်များ။" /></h1>
           </div>
           <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-2 rounded-xl text-xs border border-white/20 shrink-0">
             <Heart className="w-4 h-4 text-rose-300" />
@@ -254,9 +249,8 @@ export const ElderlyCareModule: React.FC = () => {
             </div>
             <div>
               <h2 className="text-sm sm:text-base font-bold text-slate-800">
-                🏠 အိမ်တွင်း ချော်လဲခြင်း အန္တရာယ် စစ်ဆေးလွှာ (Home Fall-Risk Screener)
-              </h2>
-              <p className="text-xs text-slate-500">သက်ကြီးရွယ်အိုများ ချော်လဲနိုင်ခြေ အန္တရာယ်အဆင့်ကို စစ်ဆေး၍ ကာကွယ်မှုများ ပြုလုပ်ပါ</p>
+                🏠 အိမ်တွင်း ချော်လဲခြင်း အန္တရာယ် စစ်ဆေးလွှာ
+               <InfoTip text="သက်ကြီးရွယ်အိုများ ချော်လဲနိုင်ခြေ အန္တရာယ်အဆင့်ကို စစ်ဆေး၍ ကာကွယ်မှုများ ပြုလုပ်ပါ" /></h2>
             </div>
           </div>
         </div>

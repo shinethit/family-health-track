@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { useAuth } from '../../context/AuthContext';
 import { usePersistentState } from '../../lib/usePersistentState';
 import { 
@@ -63,7 +64,7 @@ const CHILD_CARE_TOPICS: ChildCareTopic[] = [
   },
   {
     id: 'neonatal_jaundice',
-    titleMm: 'မွေးကင်းစ အသားဝါခြင်း (Neonatal Jaundice)',
+    titleMm: 'မွေးကင်းစ အသားဝါခြင်း',
     subtitleMm: 'သဘာဝအသားဝါခြင်းနှင့် ရောဂါကြောင့် အသားဝါခြင်း ခွဲခြားသိရှိခြင်း',
     category: 'newborn',
     icon: '🟡',
@@ -83,7 +84,7 @@ const CHILD_CARE_TOPICS: ChildCareTopic[] = [
       'ကလေး နို့လုံးဝမစို့ခြင်း၊ ခန္ဓာကိုယ်ပျော့ခွေနေခြင်း သို့မဟုတ် အလွန်အမင်း တောင့်တင်းငိုယိုခြင်း',
       'ဝမ်းအရောင် ဖြူဖျော့ဖျော့ (Clay-colored stool) ဖြစ်နေခြင်း'
     ],
-    doctorGuidance: 'Bilirubin ပမာဏ အလွန်မြင့်မားပါက ဆေးရုံတွင် အပြာရောင် အလင်းပေးကုထုံး (Phototherapy) ဖြင့် အချိန်မီ ကုသမှု ခံယူရပါမည်။'
+    doctorGuidance: 'Bilirubin ပမာဏ အလွန်မြင့်မားပါက ဆေးရုံတွင် အပြာရောင် အလင်းပေးကုထုံး ဖြင့် အချိန်မီ ကုသမှု ခံယူရပါမည်။'
   },
   {
     id: 'breastfeeding_weaning',
@@ -140,7 +141,7 @@ const CHILD_CARE_TOPICS: ChildCareTopic[] = [
   {
     id: 'diarrhea_ors_care',
     titleMm: 'ကလေး ဝမ်းလျှောခြင်းနှင့် ဓာတ်ဆားရည် (ORS) တိုက်ကျွေးနည်း',
-    subtitleMm: 'ရေဓာတ်ခမ်းခြောက်မှု ကာကွယ်ခြင်းနှင့် ဇင့် (Zinc) သောက်ဆေး၏ အခန်းကဏ္ဍ',
+    subtitleMm: 'ရေဓာတ်ခမ်းခြောက်မှု ကာကွယ်ခြင်းနှင့် ဇင့် သောက်ဆေး၏ အခန်းကဏ္ဍ',
     category: 'illness',
     icon: '💧',
     summary: 'ကလေးများတွင် ဝမ်းလျှောခြင်းကြောင့် အသက်အန္တရာယ်ဖြစ်စေသော အဓိကအကြောင်းရင်းမှာ ရေဓာတ်နှင့် ဆားဓာတ် ခမ်းခြောက်ခြင်းဖြစ်ပါသည်။ ဓာတ်ဆားရည်ကို စနစ်တကျ ဖျော်စပ်တိုက်ကျွေးခြင်းဖြင့် အသက်ဘေးမှ ကာကွယ်နိုင်ပါသည်။',
@@ -161,7 +162,7 @@ const CHILD_CARE_TOPICS: ChildCareTopic[] = [
       '၆ နာရီကျော်သည်အထိ ဆီးလုံးဝ မသွားတော့ခြင်း',
       'ဝမ်းထဲတွင် သွေးစ သို့မဟုတ် ချွဲများ ပါလာခြင်း'
     ],
-    doctorGuidance: 'ရေဓာတ်ပြင်းထန်စွာ ခမ်းခြောက်သော လက္ခဏာများ တွေ့ရှိပါက ဆေးရုံသို့ အရေးပေါ်ပို့ဆောင်၍ သွေးကြောသွင်း ဆေးရည် (IV drip) သွင်းကုသမှု ခံယူရပါမည်။'
+    doctorGuidance: 'ရေဓာတ်ပြင်းထန်စွာ ခမ်းခြောက်သော လက္ခဏာများ တွေ့ရှိပါက ဆေးရုံသို့ အရေးပေါ်ပို့ဆောင်၍ သွေးကြောသွင်း ဆေးရည် သွင်းကုသမှု ခံယူရပါမည်။'
   }
 ];
 
@@ -233,20 +234,20 @@ export const ChildCareModule: React.FC = () => {
     if (countEmergencySymptoms > 0 || feverTempF >= 104) {
       return {
         level: 'critical',
-        title: '🚨 အရေးပေါ် ဆေးရုံပြသရန် လိုအပ်သည် (High Risk)',
+        title: '🚨 အရေးပေါ် ဆေးရုံပြသရန် လိုအပ်သည်',
         advice: 'အရေးပေါ် သတိပြုဖွယ် လက္ခဏာများ ရှိနေပါသဖြင့် ဆေးရုံအရေးပေါ်ဌာနသို့ အချိန်မဆိုင်းဘဲ သွားရောက်ပြသပါ။'
       };
     }
     if (feverTempF >= 102) {
       return {
         level: 'moderate',
-        title: '⚠️ အလယ်အလတ် အဆင့် ဖျားနာမှု (Moderate Fever)',
+        title: '⚠️ အလယ်အလတ် အဆင့် ဖျားနာမှု',
         advice: 'ရေကြက်သီးနွေးဖြင့် ရေပတ်တိုက်ပေးပါ၊ ပါရာစီတမော ဆေးရည်ကို ကလေးကိုယ်အလေးချိန်အလိုက် တိုက်ကျွေးပါ၊ ရေနှင့် နို့ရည် များများတိုက်ပါ။ ၂၄ နာရီအတွင်း မသက်သာပါက ဆရာဝန်နှင့် ပြသပါ။'
       };
     }
     return {
       level: 'mild',
-      title: '✅ အပျော့စား ကိုယ်ပူခြင်း (Mild Fever)',
+      title: '✅ အပျော့စား ကိုယ်ပူခြင်း',
       advice: 'ပါးလွှာသော အဝတ်အစား ဝတ်ဆင်ပေးပါ၊ အခန်းတွင်း လေဝင်လေထွက် ကောင်းအောင်ထားပါ၊ ရေဓာတ်ပြည့်ဝစွာ တိုက်ကျွေးပြီး အဖျားကို စောင့်ကြည့်တိုင်းတာပါ။'
     };
   };
@@ -262,16 +263,10 @@ export const ChildCareModule: React.FC = () => {
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="p-2 bg-white/20 backdrop-blur-md rounded-xl text-xl">👶</span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 tracking-wide uppercase">
-                Child & Pediatric Care
-              </span>
             </div>
             <h1 className="text-base font-bold tracking-tight">
               ကလေးငယ် ပြုစုစောင့်ရှောက်ရေး လမ်းညွှန် (မွေးစမှ ၅ နှစ်)
-            </h1>
-            <p className="text-xs sm:text-sm text-sky-100 max-w-2xl leading-relaxed">
-              မွေးကင်းစကလေး ပြုစုမှု၊ ချက်ကြိုးသန့်ရှင်းရေး၊ မိခင်နို့နှင့် ဖြည့်စွက်စာ အဆင့်ဆင့် ကျွေးနည်း၊ ဖျားနာခြင်း၊ ဝမ်းလျှောခြင်းနှင့် ကလေးအရေးပေါ် ရှေးဦးပြုစုမှု ဆေးပညာ လမ်းညွှန်များ။
-            </p>
+             <InfoTip text="မွေးကင်းစကလေး ပြုစုမှု၊ ချက်ကြိုးသန့်ရှင်းရေး၊ မိခင်နို့နှင့် ဖြည့်စွက်စာ အဆင့်ဆင့် ကျွေးနည်း၊ ဖျားနာခြင်း၊ ဝမ်းလျှောခြင်းနှင့် ကလေးအရေးပေါ် ရှေးဦးပြုစုမှု ဆေးပညာ လမ်းညွှန်များ။" /></h1>
           </div>
           <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-2 rounded-xl text-xs border border-white/20 shrink-0">
             <Smile className="w-4 h-4 text-sky-200" />
@@ -290,8 +285,7 @@ export const ChildCareModule: React.FC = () => {
             <div>
               <h2 className="text-sm sm:text-base font-bold text-slate-800">
                 🌡️ ကလေးဖျားနာမှု အဆင့်သတ်မှတ်ခြင်းနှင့် အရေးပေါ် အကဲဖြတ်ကိရိယာ
-              </h2>
-              <p className="text-xs text-slate-500">ကလေး၏ အသက်၊ အပူချိန်နှင့် တွဲဖက်လက္ခဏာများအပေါ် မူတည်၍ လိုက်နာရမည့် အဆင့်ကို စစ်ဆေးပါ</p>
+               <InfoTip text="ကလေး၏ အသက်၊ အပူချိန်နှင့် တွဲဖက်လက္ခဏာများအပေါ် မူတည်၍ လိုက်နာရမည့် အဆင့်ကို စစ်ဆေးပါ" /></h2>
             </div>
           </div>
         </div>
@@ -416,9 +410,8 @@ export const ChildCareModule: React.FC = () => {
             </div>
             <div>
               <h2 className="text-sm sm:text-base font-bold text-slate-800">
-                🥣 အသက်အရွယ်အလိုက် ဖြည့်စွက်စာ ကျွေးမွေးမှု လမ်းညွှန် (Weaning Food Guide)
-              </h2>
-              <p className="text-xs text-slate-500">၆ လမှ စတင်၍ အသက်အလိုက် အစာအမျိုးအစား၊ ပမာဏနှင့် အကြိမ်ရေ</p>
+                🥣 အသက်အရွယ်အလိုက် ဖြည့်စွက်စာ ကျွေးမွေးမှု လမ်းညွှန်
+               <InfoTip text="၆ လမှ စတင်၍ အသက်အလိုက် အစာအမျိုးအစား၊ ပမာဏနှင့် အကြိမ်ရေ" /></h2>
             </div>
           </div>
         </div>
@@ -449,7 +442,7 @@ export const ChildCareModule: React.FC = () => {
         <div className="bg-emerald-50/50 p-3 rounded-xl border border-emerald-100 space-y-3 text-xs">
           {weaningAge === '0_6_months' && (
             <div className="space-y-2">
-              <span className="font-bold text-emerald-950 block text-sm">🍼 မွေးစ မှ ၆ လ: မိခင်နို့တစ်မျိုးတည်း သီးသန့် (Exclusive Breastfeeding)</span>
+              <span className="font-bold text-emerald-950 block text-sm">🍼 မွေးစ မှ ၆ လ: မိခင်နို့တစ်မျိုးတည်း သီးသန့်</span>
               <p className="text-slate-700 leading-relaxed">
                 မိခင်နို့ထဲတွင် ကလေးအတွက် လိုအပ်သော ရေဓာတ်၊ ပရိုတင်း၊ အဆီ၊ ဗီတာမင်နှင့် ရောဂါပိုးမွှားများကို တိုက်ထုတ်ပေးသော ပဋိပစ္စည်းများ (Antibodies) အပြည့်အဝ ပါဝင်ပါသည်။ ၆ လမပြည့်မီ ရေ၊ နို့မှုန့် သို့မဟုတ် မည်သည့် ဖြည့်စွက်စာမျှ တိုက်ကျွေးရန် မလိုပါ။
               </p>
@@ -458,7 +451,7 @@ export const ChildCareModule: React.FC = () => {
 
           {weaningAge === '6_8_months' && (
             <div className="space-y-2">
-              <span className="font-bold text-emerald-950 block text-sm">🥣 ၆ လ မှ ၈ လ: အပျစ်ပြုတ်ထောင်း (Thick Purees & Mashed Foods)</span>
+              <span className="font-bold text-emerald-950 block text-sm">🥣 ၆ လ မှ ၈ လ: အပျစ်ပြုတ်ထောင်း</span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="bg-white p-3 rounded-lg border border-emerald-100">
                   <span className="font-bold text-slate-800 block mb-1">အကြိမ်ရေ:</span>
@@ -478,7 +471,7 @@ export const ChildCareModule: React.FC = () => {
 
           {weaningAge === '9_11_months' && (
             <div className="space-y-2">
-              <span className="font-bold text-emerald-950 block text-sm">🍲 ၉ လ မှ ၁၁ လ: နုပ်နုပ်စဉ်းထားသော အစာများ (Finely Chopped & Finger Foods)</span>
+              <span className="font-bold text-emerald-950 block text-sm">🍲 ၉ လ မှ ၁၁ လ: နုပ်နုပ်စဉ်းထားသော အစာများ</span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="bg-white p-3 rounded-lg border border-emerald-100">
                   <span className="font-bold text-slate-800 block mb-1">အကြိမ်ရေ:</span>
@@ -498,7 +491,7 @@ export const ChildCareModule: React.FC = () => {
 
           {weaningAge === '12_24_months' && (
             <div className="space-y-2">
-              <span className="font-bold text-emerald-950 block text-sm">🍱 ၁ နှစ် မှ ၂ နှစ်: မိသားစု စားပွဲတင် အစားအစာများ (Family Foods)</span>
+              <span className="font-bold text-emerald-950 block text-sm">🍱 ၁ နှစ် မှ ၂ နှစ်: မိသားစု စားပွဲတင် အစားအစာများ</span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="bg-white p-3 rounded-lg border border-emerald-100">
                   <span className="font-bold text-slate-800 block mb-1">အကြိမ်ရေ:</span>

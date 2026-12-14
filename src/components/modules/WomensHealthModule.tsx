@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { useAuth } from '../../context/AuthContext';
 import { usePersistentState } from '../../lib/usePersistentState';
 import { 
@@ -78,7 +79,7 @@ const WOMENS_TOPICS: HealthTopic[] = [
   },
   {
     id: 'endometriosis',
-    titleMm: 'သားအိမ်အတွင်းသား နေရာလွဲရောဂါ (Endometriosis)',
+    titleMm: 'သားအိမ်အတွင်းသား နေရာလွဲရောဂါ',
     subtitleMm: 'ရာသီလာစဉ် ပြင်းထန်စွာ ကိုက်ခဲနာကျင်မှုနှင့် သားအိမ်အပြင်ဘက် အသားစများ ကြီးထွားခြင်း',
     category: 'gynecology',
     icon: '🩸',
@@ -108,11 +109,11 @@ const WOMENS_TOPICS: HealthTopic[] = [
       'အလွန်အမင်း မူးမေ့လဲခြင်း၊ သွေးအားနည်း ရောဂါဖြစ်လာခြင်း',
       'ကလေးယူရန် ကြိုးစားသော်လည်း ၁ နှစ်ကျော်အထိ ကလေးမရနိုင်ခြင်း'
     ],
-    medicalAdvice: 'ပြင်းထန်သော ရာသီကိုက်ခဲမှုကို သာမန်ဟု သဘောမထားဘဲ အာထရာဆောင်း (Ultrasound) သို့မဟုတ် အထူးကုနှင့် တိုင်ပင်၍ အစောဆုံး ရောဂါရှာဖွေကုသမှု ခံယူပါ။'
+    medicalAdvice: 'ပြင်းထန်သော ရာသီကိုက်ခဲမှုကို သာမန်ဟု သဘောမထားဘဲ အာထရာဆောင်း သို့မဟုတ် အထူးကုနှင့် တိုင်ပင်၍ အစောဆုံး ရောဂါရှာဖွေကုသမှု ခံယူပါ။'
   },
   {
     id: 'uterine_fibroids',
-    titleMm: 'သားအိမ် အသားလုံး (Uterine Fibroids)',
+    titleMm: 'သားအိမ် အသားလုံး',
     subtitleMm: 'ကင်ဆာမဟုတ်သော သားအိမ်ကြွက်သားလုံး ကြီးထွားခြင်း',
     category: 'gynecology',
     icon: '🔬',
@@ -216,7 +217,7 @@ const WOMENS_TOPICS: HealthTopic[] = [
   },
   {
     id: 'menopause_care',
-    titleMm: 'သွေးဆုံးကိုင်ခြင်းနှင့် သွေးဆုံးချိန် ကျန်းမာရေး (Menopause)',
+    titleMm: 'သွေးဆုံးကိုင်ခြင်းနှင့် သွေးဆုံးချိန် ကျန်းမာရေး',
     subtitleMm: 'ဟော်မုန်းပြောင်းလဲမှု၊ အရိုးပွရောဂါ ကာကွယ်ရေးနှင့် စိတ်ပိုင်းဆိုင်ရာ ပြုစုစောင့်ရှောက်မှု',
     category: 'menopause',
     icon: '🍂',
@@ -251,7 +252,7 @@ const WOMENS_TOPICS: HealthTopic[] = [
   {
     id: 'vaginal_hygiene',
     titleMm: 'မိန်းမကိုယ် သန့်ရှင်းရေးနှင့် ပိုးဝင်ခြင်း ကာကွယ်နည်း',
-    subtitleMm: 'မှိုပိုးဝင်ခြင်း (Yeast Infection) နှင့် ဘက်တီးရီးယား ပိုးဝင်ခြင်း (BV) ခွဲခြားသိရှိခြင်း',
+    subtitleMm: 'မှိုပိုးဝင်ခြင်း နှင့် ဘက်တီးရီးယား ပိုးဝင်ခြင်း (BV) ခွဲခြားသိရှိခြင်း',
     category: 'hygiene',
     icon: '✨',
     tagColor: 'bg-teal-50 text-teal-700 border-teal-200',
@@ -346,7 +347,7 @@ export const WomensHealthModule: React.FC = () => {
   const assessmentQuestions = [
     { id: 'q1', text: 'လွန်ခဲ့သော ၃ လအတွင်း ရာသီလာရက် ပုံမှန်မဟုတ်ဘဲ အလွန်စောခြင်း သို့မဟုတ် နောက်ကျခြင်း ရှိပါသလား။' },
     { id: 'q2', text: 'ရာသီလာစဉ် အလုပ်မလုပ်နိုင်လောက်အောင် ဝမ်းဗိုက်နှင့် ခါး ပြင်းထန်စွာ ကိုက်ခဲလေ့ ရှိပါသလား။' },
-    { id: 'q3', text: 'လစဉ်သုံးပစ္စည်း (Pad) ကို ၁ နာရီ သို့မဟုတ် ၂ နာရီတစ်ကြိမ် မကြာခဏ ပြည့်လျှံ၍ လဲလှယ်နေရပါသလား။' },
+    { id: 'q3', text: 'လစဉ်သုံးပစ္စည်း ကို ၁ နာရီ သို့မဟုတ် ၂ နာရီတစ်ကြိမ် မကြာခဏ ပြည့်လျှံ၍ လဲလှယ်နေရပါသလား။' },
     { id: 'q4', text: 'မိန်းမကိုယ်မှ အနံ့ဆိုးထွက်ခြင်း၊ ယားယံခြင်း သို့မဟုတ် ပုံမှန်မဟုတ်သော အဖြူဆင်းခြင်း ရှိပါသလား။' },
     { id: 'q5', text: 'ရင်သား သို့မဟုတ် ချိုင်းအောက်တွင် အဖုအကျိတ် စမ်းမိခြင်း သို့မဟုတ် နို့သီးခေါင်းမှ အရည်ထွက်ခြင်း ရှိပါသလား။' },
     { id: 'q6', text: 'မျက်နှာ/မေးစေ့တွင် အမွေးကြမ်းများ ပေါက်ခြင်း သို့မဟုတ် ဆံပင်ထိပ်ပိုင်း သိသာစွာ ကျွတ်ပါသလား။' }
@@ -369,16 +370,10 @@ export const WomensHealthModule: React.FC = () => {
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
               <span className="p-2 bg-white/20 backdrop-blur-md rounded-xl text-xl">🌸</span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 tracking-wide uppercase">
-                Women's Health & Gynecology
-              </span>
             </div>
             <h1 className="text-base font-bold tracking-tight">
               အမျိုးသမီး ကျန်းမာရေးနှင့် ရောဂါများ လမ်းညွှန်
-            </h1>
-            <p className="text-xs sm:text-sm text-rose-100 max-w-2xl leading-relaxed">
-              ရာသီစက်ဝန်း၊ သားဥအိမ်ရေအိတ် (PCOS)၊ သားအိမ်အသားလုံး၊ သားအိမ်ခေါင်းနှင့် ရင်သားကင်ဆာ ကြိုတင်စစ်ဆေးမှု၊ သွေးဆုံးကိုင်ခြင်းနှင့် မိန်းမကိုယ် ကျန်းမာရေးဆိုင်ရာ ပြည့်စုံသော ဆေးပညာ လမ်းညွှန်ချက်များ။
-            </p>
+             <InfoTip text="ရာသီစက်ဝန်း၊ သားဥအိမ်ရေအိတ် (PCOS)၊ သားအိမ်အသားလုံး၊ သားအိမ်ခေါင်းနှင့် ရင်သားကင်ဆာ ကြိုတင်စစ်ဆေးမှု၊ သွေးဆုံးကိုင်ခြင်းနှင့် မိန်းမကိုယ် ကျန်းမာရေးဆိုင်ရာ ပြည့်စုံသော ဆေးပညာ လမ်းညွှန်ချက်များ။" /></h1>
           </div>
           <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-2 rounded-xl text-xs border border-white/20 shrink-0">
             <Activity className="w-4 h-4 text-rose-200" />
@@ -396,9 +391,8 @@ export const WomensHealthModule: React.FC = () => {
             </div>
             <div>
               <h2 className="text-sm sm:text-base font-bold text-slate-800">
-                🩸 ရာသီစက်ဝန်းနှင့် သားဥကြွေရက် တွက်ချက်ခြင်း (Period & Ovulation Calculator)
-              </h2>
-              <p className="text-xs text-slate-500">နောက်တစ်ကြိမ် ရာသီလာမည့်ရက်နှင့် ကိုယ်ဝန်ရနိုင်ခြေ အမြင့်ဆုံးရက်များကို ခန့်မှန်းတွက်ချက်ပါ</p>
+                🩸 ရာသီစက်ဝန်းနှင့် သားဥကြွေရက် တွက်ချက်ခြင်း
+               <InfoTip text="နောက်တစ်ကြိမ် ရာသီလာမည့်ရက်နှင့် ကိုယ်ဝန်ရနိုင်ခြေ အမြင့်ဆုံးရက်များကို ခန့်မှန်းတွက်ချက်ပါ" /></h2>
             </div>
           </div>
         </div>
@@ -462,7 +456,7 @@ export const WomensHealthModule: React.FC = () => {
             <div className="bg-white p-3.5 rounded-xl border border-amber-100 shadow-2xs">
               <span className="text-[11px] font-bold text-amber-700 block mb-1">ကိုယ်ဝန်ရနိုင်ခြေ မြင့်မားသောကာလ</span>
               <p className="text-xs font-bold text-slate-800">{cycleResults.fertileWindow}</p>
-              <span className="text-[11px] text-slate-500">Fertile Window (ကလေးယူရန် သို့မဟုတ် သန္ဓေတားရန်)</span>
+              <span className="text-[11px] text-slate-500">ကလေးယူနိုင်ခြေ အမြင့်ဆုံးရက်များ</span>
             </div>
           </div>
         )}
@@ -478,8 +472,7 @@ export const WomensHealthModule: React.FC = () => {
             <div>
               <h2 className="text-sm sm:text-base font-bold text-slate-800">
                 🩺 အမျိုးသမီး ကျန်းမာရေး လက္ခဏာများ မိမိကိုယ်တိုင် စစ်ဆေးခြင်း
-              </h2>
-              <p className="text-xs text-slate-500">မိမိတွင် အောက်ပါ လက္ခဏာများ ရှိပါက အမှန်ခြစ်၍ ဆရာဝန်နှင့် ပြသရန် လို/မလို စစ်ဆေးပါ</p>
+               <InfoTip text="မိမိတွင် အောက်ပါ လက္ခဏာများ ရှိပါက အမှန်ခြစ်၍ ဆရာဝန်နှင့် ပြသရန် လို/မလို စစ်ဆေးပါ" /></h2>
             </div>
           </div>
           {positiveAnswersCount > 0 && (
@@ -725,7 +718,7 @@ export const WomensHealthModule: React.FC = () => {
             <div className="space-y-2.5 bg-red-50 rounded-xl p-3 border border-red-200">
               <div className="flex items-center gap-2 text-red-900 font-bold text-xs">
                 <ShieldAlert className="w-4 h-4 text-red-600" />
-                <span>⚠️ အရေးပေါ် သတိပြုရမည့် အန္တရာယ်လက္ခဏာများ (Red Flags)</span>
+                <span>⚠️ အရေးပေါ် သတိပြုရမည့် အန္တရာယ်လက္ခဏာများ</span>
               </div>
               <ul className="space-y-1.5 text-xs text-red-950 font-medium">
                 {activeTopic.warningSigns.map((w, idx) => (

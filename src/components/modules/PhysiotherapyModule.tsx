@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { 
   Activity, 
   Play, 
@@ -226,16 +227,9 @@ export const PhysiotherapyModule: React.FC = () => {
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-medium mb-2 backdrop-blur-xs">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
-              <span>Physiotherapy & Physical Rehabilitation</span>
-            </div>
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight">
               အရိုး၊ အကြောနှင့် ကာယကုထုံး လေ့ကျင့်ခန်းများ
-            </h1>
-            <p className="text-emerald-100 text-xs sm:text-sm mt-1.5 max-w-2xl leading-relaxed">
-              ခါးနာ၊ ဇက်ကြောတက်၊ ဒူးနာ၊ ပခုံးအဆစ်ခဲခြင်းနှင့် လေဖြတ်ပြီးနောက် ပြန်လည်သန်စွမ်းရေးအတွက် ဆေးခန်းအဆင့် ကာယကုထုံး လမ်းညွှန်နှင့် တိုက်ရိုက် လေ့ကျင့်နိုင်သည့် စနစ်။
-            </p>
+             <InfoTip text="ခါးနာ၊ ဇက်ကြောတက်၊ ဒူးနာ၊ ပခုံးအဆစ်ခဲခြင်းနှင့် လေဖြတ်ပြီးနောက် ပြန်လည်သန်စွမ်းရေးအတွက် ဆေးခန်းအဆင့် ကာယကုထုံး လမ်းညွှန်နှင့် တိုက်ရိုက် လေ့ကျင့်နိုင်သည့် စနစ်။" /></h1>
           </div>
 
           {/* Daily Streak & Completion Card */}
@@ -304,7 +298,7 @@ export const PhysiotherapyModule: React.FC = () => {
               }`}
             >
               <Zap className="w-4 h-4 text-rose-500" />
-              <span>လက်ရှိ လေ့ကျင့်ခန်း (Timer)</span>
+              <span>လက်ရှိ လေ့ကျင့်ခန်း</span>
             </button>
           )}
         </div>
@@ -508,10 +502,7 @@ export const PhysiotherapyModule: React.FC = () => {
           <div className="bg-slate-50 p-3 sm:p-5 rounded-2xl border border-slate-200 text-center max-w-3xl mx-auto">
             <h2 className="text-base font-bold text-slate-900">
               မိမိ ခန္ဓာကိုယ် နာကျင်နေသည့် နေရာကို နှိပ်၍ လေ့ကျင့်ခန်း ရွေးချယ်ပါ
-            </h2>
-            <p className="text-xs text-slate-600 mt-1">
-              လည်ပင်း၊ ပခုံး၊ ခါး၊ ဒူးဆစ် သို့မဟုတ် လေဖြတ်ပြန်လည်သန်စွမ်းရေးအတွက် သီးသန့် ကာယကုထုံးများကို တိုက်ရိုက် ကြည့်ရှုနိုင်ပါသည်။
-            </p>
+             <InfoTip text="လည်ပင်း၊ ပခုံး၊ ခါး၊ ဒူးဆစ် သို့မဟုတ် လေဖြတ်ပြန်လည်သန်စွမ်းရေးအတွက် သီးသန့် ကာယကုထုံးများကို တိုက်ရိုက် ကြည့်ရှုနိုင်ပါသည်။" /></h2>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-6">
               {BODY_PARTS.map(part => {
@@ -568,7 +559,7 @@ export const PhysiotherapyModule: React.FC = () => {
             {/* Countdown Display */}
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center space-y-3">
               <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                စက္ကန့် တိုက်ရိုက် ရေတွက်စနစ် (Timer)
+                စက္ကန့် တိုက်ရိုက် ရေတွက်စနစ်
               </div>
 
               <div className="text-5xl font-black text-slate-900 font-mono tracking-tight">
@@ -739,7 +730,7 @@ export const PhysiotherapyModule: React.FC = () => {
 
             <div className="space-y-3 text-xs text-slate-700 leading-relaxed">
               <div className="bg-indigo-50/50 p-3.5 rounded-xl border border-indigo-100">
-                <div className="font-bold text-indigo-900 mb-1">အဓိက သော့ချက်များ (Key Takeaways):</div>
+                <div className="font-bold text-indigo-900 mb-1">အဓိက သော့ချက်များ:</div>
                 <ul className="list-disc list-inside space-y-1 text-slate-700">
                   {selectedArticle.keyTakeaways.map((k, i) => (
                     <li key={i}>{k}</li>

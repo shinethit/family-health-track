@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { Modal } from '../common/Modal';
 import { Pill, Plus, Trash2, Clock, Sparkles, X, Check, Pencil } from 'lucide-react';
 import { useHealthData } from '../../context/HealthDataContext';
@@ -296,7 +297,7 @@ export const MedicationsModule: React.FC = () => {
 
   // Preset drug templates
   const presets = [
-    { trade: 'Biogesic', chem: ['Paracetamol'], dose: '500 mg', freq: 'လိုအပ်သည့်အခါ (PRN / As needed)', timing: 'after_meal' as const, for: 'အဖျားကျ/အကိုက်အခဲ' },
+    { trade: 'Biogesic', chem: ['Paracetamol'], dose: '500 mg', freq: 'လိုအပ်သည့်အခါ', timing: 'after_meal' as const, for: 'အဖျားကျ/အကိုက်အခဲ' },
     { trade: 'Norvasc', chem: ['Amlodipine'], dose: '5 mg', freq: 'မနက် (၁) ကြိမ်', timing: 'after_meal' as const, for: 'သွေးတိုးရောဂါ' },
     { trade: 'Glucophage', chem: ['Metformin HCl'], dose: '500 mg', freq: 'မနက် (၁) ကြိမ် + ည (၁) ကြိမ်', timing: 'with_meal' as const, for: 'ဆီးချိုရောဂါ' },
     { trade: 'Lipitor', chem: ['Atorvastatin'], dose: '10 mg', freq: 'ညအိပ်ရာဝင် (၁) ကြိမ်', timing: 'bedtime' as const, for: 'သွေးတွင်းအဆီကျဆေး' },
@@ -445,14 +446,14 @@ export const MedicationsModule: React.FC = () => {
         <div>
           <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Pill className="w-6 h-6 text-sky-500" />
-            သောက်နေသောဆေးများ စာရင်း
+            သောက်နေသောဆေးများ စာရင်း <InfoTip text="သွေးတိုး၊ ဆီးချို၊ အဆီကျနှင့် အခြားသောက်သုံးနေသော ဆေးဝါးများကို တိကျစွာ မှတ်တမ်းတင်ပါ" />
           </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             {selectedPatient
               ? `အသုံးပြုသူ ${selectedPatient.displayName} ၏ လက်ရှိသောက်နေသော ဆေးဝါးများနှင့် ဆေးချိန်ညွှန်းချက်များ`
               : selectedFamilyMember
                 ? `အသုံးပြုသူ ${selectedFamilyMember.name} ၏ လက်ရှိသောက်နေသော ဆေးဝါးများနှင့် ဆေးချိန်ညွှန်းချက်များ`
-                : 'သွေးတိုး၊ ဆီးချို၊ အဆီကျနှင့် အခြားသောက်သုံးနေသော ဆေးဝါးများကို တိကျစွာ မှတ်တမ်းတင်ပါ'}
+                : ''}
           </p>
         </div>
 
@@ -475,10 +476,7 @@ export const MedicationsModule: React.FC = () => {
             <div>
               <h3 className="font-extrabold text-sm text-slate-900 dark:text-white">
                 ယနေ့ ဆေးသောက်ရန် စစ်ဆေးမှု
-              </h3>
-              <p className="text-xs text-slate-500">
-                သောက်ပြီးသော ဆေးများကို အမှန်ခြစ်၍ သောက်သုံးမှု မကျန်စေရန် စောင့်ကြည့်ပါ
-              </p>
+               <InfoTip text="သောက်ပြီးသော ဆေးများကို အမှန်ခြစ်၍ သောက်သုံးမှု မကျန်စေရန် စောင့်ကြည့်ပါ" /></h3>
             </div>
           </div>
           
@@ -668,14 +666,14 @@ export const MedicationsModule: React.FC = () => {
                 {/* Details */}
                 <div className="grid grid-cols-2 gap-2 mt-4 text-xs">
                   <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-                    <span className="text-slate-400 text-[11px] block">ဆေးပမာဏ (Dosage)</span>
+                    <span className="text-slate-400 text-[11px] block">ဆေးပမာဏ</span>
                     <span className="font-bold text-slate-800 dark:text-slate-200 font-mono">
                       {med.dosage}
                     </span>
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-                    <span className="text-slate-400 text-[11px] block">သောက်ချိန် (Schedule)</span>
+                    <span className="text-slate-400 text-[11px] block">သောက်ချိန်</span>
                     <span className="font-semibold text-slate-800 dark:text-slate-200">
                       {med.frequency}
                     </span>
@@ -693,7 +691,7 @@ export const MedicationsModule: React.FC = () => {
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-                    <span className="text-slate-400 text-[11px] block">စတင်သောက်သည့်ရက်</span>
+                    <span className="text-slate-400 text-[11px] block">စတင်သောက်သည့်ရက် <InfoTip text="ဒီရက်မရောက်သေးရင် ယနေ့ဆေးစာရင်းမှာ မပါပါ။" /></span>
                     <span className="font-mono text-slate-800 dark:text-slate-200">
                       {med.startDate}{med.endDate ? ` → ${med.endDate}` : ''}
                     </span>
@@ -801,7 +799,7 @@ export const MedicationsModule: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-1">
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    Chemical Name (ဆေးအမည် အစစ် / Active Ingredient)
+                    ဆေးအမည် အစစ် <InfoTip text="အရောင်းအမည် (Brand) ပဲ သိရင်လည်း သိမ်းလို့ရပါတယ် — ဆေးအမည် အစစ် သိရင် ထည့်ပေးပါ။" />
                   </label>
                   <span className="text-[11px] text-slate-400 font-medium">
                     မဖြည့်လည်းရသည်
@@ -827,10 +825,6 @@ export const MedicationsModule: React.FC = () => {
                   </button>
                 </div>
 
-                <p className="text-[11px] text-slate-400 mb-2">
-                  Brand အမည်ပဲ သိရင်လည်း သိမ်းလို့ရပါတယ် — Chemical Name သိရင် ထည့်ပေးပါ။
-                </p>
-
                 {chemicalNames.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60">
                     {chemicalNames.map((chem, i) => (
@@ -849,7 +843,7 @@ export const MedicationsModule: React.FC = () => {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    ဆေးပမာဏ (Dosage) *
+                    ဆေးပမာဏ *
                   </label>
                   <input
                     type="text"
@@ -863,7 +857,7 @@ export const MedicationsModule: React.FC = () => {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    ဘယ်နှစ်ရက်သောက်ရန် (Duration)
+                    ဘယ်နှစ်ရက်သောက်ရန် <InfoTip text="မဖြည့်လည်းရသည် — ဖြည့်ထားရင် မှတ်ချက်ထဲ ထည့်သိမ်းပါမယ်။" />
                   </label>
                   <input
                     type="text"
@@ -872,9 +866,6 @@ export const MedicationsModule: React.FC = () => {
                     onChange={(e) => setDurationDays(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs"
                   />
-                  <p className="text-[11px] text-slate-400 mt-1">
-                    မဖြည့်လည်းရသည် — ဖြည့်ထားရင် မှတ်ချက်ထဲ ထည့်သိမ်းပါမယ်။
-                  </p>
                 </div>
               </div>
 
@@ -882,7 +873,7 @@ export const MedicationsModule: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    သောက်ရမည့်အကြိမ် (Frequency) *
+                    သောက်ရမည့်အကြိမ် *
                   </label>
                   <select
                     value={selectedFreqOption}
@@ -940,7 +931,7 @@ export const MedicationsModule: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    စတင်သောက်သည့်ရက် (Start Date)
+                    စတင်သောက်သည့်ရက်
                   </label>
                   <input
                     type="date"
@@ -948,14 +939,11 @@ export const MedicationsModule: React.FC = () => {
                     onChange={(e) => setStartDate(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs"
                   />
-                  <p className="text-[11px] text-slate-400 mt-1">
-                    ဒီရက်မရောက်သေးရင် ယနေ့ဆေးစာရင်းမှာ မပါပါ။
-                  </p>
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    သောက်ပြီးဆုံးမည့်ရက် (မဖြည့်လည်းရသည်)
+                    သောက်ပြီးဆုံးမည့်ရက် (မဖြည့်လည်းရသည်) <InfoTip text="ဒီရက်ကျော်ရင် သတိပေးချက် မထွက်တော့ပါ။" />
                   </label>
                   <input
                     type="date"
@@ -963,9 +951,6 @@ export const MedicationsModule: React.FC = () => {
                     onChange={(e) => setEndDate(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs"
                   />
-                  <p className="text-[11px] text-slate-400 mt-1">
-                    ဒီရက်ကျော်ရင် သတိပေးချက် မထွက်တော့ပါ။
-                  </p>
                 </div>
               </div>
 
@@ -973,7 +958,7 @@ export const MedicationsModule: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    သောက်ရမည့်အချိန် (မဖြည့်လည်းရသည်)
+                    သောက်ရမည့်အချိန် (မဖြည့်လည်းရသည်) <InfoTip text="အချိန်ထည့်ထားရင် အဲဒီအချိန်ရောက်မှ သတိပေးမယ်။ မထည့်ထားရင် အက်ပ်ဖွင့်ချိန်မှ သတိပေးမယ်။" />
                   </label>
                   <input
                     type="time"
@@ -981,14 +966,11 @@ export const MedicationsModule: React.FC = () => {
                     onChange={(e) => setDoseTime(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs"
                   />
-                  <p className="text-[11px] text-slate-400 mt-1">
-                    အချိန်ထည့်ထားရင် အဲဒီအချိန်ရောက်မှ သတိပေးမယ်။ မထည့်ထားရင် App ဖွင့်ချိန်မှ သတိပေးမယ်။
-                  </p>
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    ဒုတိယ အကြိမ် သောက်ရမည့်အချိန် (မဖြည့်လည်းရသည်)
+                    ဒုတိယ အကြိမ် သောက်ရမည့်အချိန် (မဖြည့်လည်းရသည်) <InfoTip text="တစ်နေ့ ၂ ကြိမ် သောက်ရသော ဆေးအတွက် — ဒုတိယ အကြိမ် အချိန်ရောက်မှ သတိပေးမယ်။" />
                   </label>
                   <input
                     type="time"
@@ -996,9 +978,6 @@ export const MedicationsModule: React.FC = () => {
                     onChange={(e) => setDoseTime2(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs"
                   />
-                  <p className="text-[11px] text-slate-400 mt-1">
-                    တစ်နေ့ ၂ ကြိမ် သောက်ရသော ဆေးအတွက် — ဒုတိယ အကြိမ် အချိန်ရောက်မှ သတိပေးမယ်။
-                  </p>
                 </div>
               </div>
 
@@ -1006,7 +985,7 @@ export const MedicationsModule: React.FC = () => {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    ကုသရန် ရောဂါ (Condition)
+                    ကုသရန် ရောဂါ
                   </label>
                   <input
                     type="text"
@@ -1033,7 +1012,7 @@ export const MedicationsModule: React.FC = () => {
               {/* Notes */}
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  မှတ်ချက် သို့မဟုတ် သတိပြုရန် (Notes)
+                  မှတ်ချက် သို့မဟုတ် သတိပြုရန်
                 </label>
                 <input
                   type="text"

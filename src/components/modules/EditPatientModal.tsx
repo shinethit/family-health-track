@@ -182,7 +182,7 @@ export const EditPatientModal: React.FC<EditPatientModalProps> = ({
       </div>
       <div>
         <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
-          အသုံးပြုသူမှတ်တမ်း ပြင်ဆင်ခြင်း (Edit User Record)
+          အသုံးပြုသူမှတ်တမ်း ပြင်ဆင်ခြင်း
         </h3>
         <p className="text-xs text-slate-500">
           အသုံးပြုသူ ID: <span className="font-mono text-indigo-600 dark:text-indigo-400">{patient.id}</span>
@@ -210,7 +210,7 @@ export const EditPatientModal: React.FC<EditPatientModalProps> = ({
           {/* Section 1: Basic Identifiers */}
           <div className="bg-slate-50 dark:bg-slate-950/60 p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 space-y-3">
             <h4 className="font-bold text-slate-800 dark:text-slate-200 text-xs flex items-center gap-1.5">
-              <span>၁။ အခြေခံ အချက်အလက်များ (Basic Info)</span>
+              <span>၁။ အခြေခံ အချက်အလက်များ</span>
             </h4>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -230,7 +230,7 @@ export const EditPatientModal: React.FC<EditPatientModalProps> = ({
 
               <div>
                 <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  ဖုန်းနံပါတ် (Phone Number)
+                  ဖုန်းနံပါတ်
                 </label>
                 <div className="relative">
                   <Phone className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -312,9 +312,9 @@ export const EditPatientModal: React.FC<EditPatientModalProps> = ({
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-hidden focus:border-indigo-500"
                 >
                   <option value="">မရွေးပါ / မသိပါ</option>
-                  <option value="male">ကျား (Male)</option>
-                  <option value="female">မ (Female)</option>
-                  <option value="other">အခြား (Other)</option>
+                  <option value="male">ကျား</option>
+                  <option value="female">မ</option>
+                  <option value="other">အခြား</option>
                 </select>
               </div>
             </div>
@@ -398,7 +398,7 @@ export const EditPatientModal: React.FC<EditPatientModalProps> = ({
             <div className="flex items-center justify-between">
               <h4 className="font-bold text-slate-800 dark:text-slate-200 text-xs flex items-center gap-1.5">
                 <Heart className="w-3.5 h-3.5 text-rose-500" />
-                <span>၃။ ရောဂါအခံများ သတ်မှတ်ခြင်း (Chronic Conditions)</span>
+                <span>၃။ ရောဂါအခံများ သတ်မှတ်ခြင်း</span>
               </h4>
               <span className="text-[11px] text-slate-400">
                 ရွေးချယ်ထားသော ရောဂါအခံ ({chronicConditions.length}) ခု
@@ -450,7 +450,7 @@ export const EditPatientModal: React.FC<EditPatientModalProps> = ({
           <div className="bg-slate-50 dark:bg-slate-950/60 p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 space-y-3">
             <h4 className="font-bold text-slate-800 dark:text-slate-200 text-xs flex items-center gap-1.5">
               <ShieldAlert className="w-3.5 h-3.5 text-amber-500" />
-              <span>၄။ မတည့်သောဆေးဝါးနှင့် မှတ်ချက်များ (Allergies & Clinical Notes)</span>
+              <span>၄။ မတည့်သောဆေးဝါးနှင့် မှတ်ချက်များ</span>
             </h4>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

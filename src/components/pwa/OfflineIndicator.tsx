@@ -33,7 +33,7 @@ export const OfflineIndicator: React.FC = () => {
         <CheckCircle2 className="w-4 h-4 text-emerald-200" />
         {/* v2.4.16 (H-H10): say only that the internet is back — never claim
             data has synced, because reconnecting alone syncs nothing. */}
-        <span>အင်တာနက် ပြန်ရပါပြီ (Online)</span>
+        <span>အင်တာနက် ပြန်ရပါပြီ</span>
       </div>
     );
   }

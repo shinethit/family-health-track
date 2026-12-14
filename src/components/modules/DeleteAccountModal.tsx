@@ -226,7 +226,7 @@ export const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({ isOpen, 
       console.error('Account deletion error:', err);
       setStep('reauth');
       if (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
-        setError('လျှို့ဝှက်နံပါတ် (Password) မှားယွင်းနေပါသည်။ ပြန်လည်စစ်ဆေးပါ။');
+        setError('လျှို့ဝှက်နံပါတ် မှားယွင်းနေပါသည်။ ပြန်လည်စစ်ဆေးပါ။');
       } else if (err.code === 'auth/requires-recent-login') {
         setError('လုံခြုံရေးအရ အကောင့်ထွက်ပြီး ပြန်လည်ဝင်ရောက်ပြီးမှသာ ဖျက်ပစ်နိုင်ပါမည်။');
       } else {
@@ -344,7 +344,7 @@ export const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({ isOpen, 
               <form onSubmit={(e) => { e.preventDefault(); handleExecuteDeletion(); }} className="space-y-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    လက်ရှိ စကားဝှက် (Current Password) *
+                    လက်ရှိ စကားဝှက် *
                   </label>
                   <div className="relative">
                     <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
@@ -407,7 +407,7 @@ export const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({ isOpen, 
                   <span>အောက်ပါ ဒေတာများ ဖျက်မရခဲ့ပါ</span>
                 </p>
                 <p className="leading-relaxed">
-                  သင့်အကောင့်ကို ဖျက်သိမ်းပြီးပါပြီ၊ သို့သော် ဤအချက်အလက်များ ဖျက်ရာတွင် ချို့ယွင်းချက် ဖြစ်ခဲ့ပါသည်: <strong>{failedNames.join('၊ ')}</strong>။ ကျန်နေသော ဒေတာများ ဖျက်ရန် စနစ်စီမံခန့်ခွဲသူ (Admin) ထံ ဆက်သွယ်ပေးပါ။
+                  သင့်အကောင့်ကို ဖျက်သိမ်းပြီးပါပြီ၊ သို့သော် ဤအချက်အလက်များ ဖျက်ရာတွင် ချို့ယွင်းချက် ဖြစ်ခဲ့ပါသည်: <strong>{failedNames.join('၊ ')}</strong>။ ကျန်နေသော ဒေတာများ ဖျက်ရန် စနစ်စီမံခန့်ခွဲသူ ထံ ဆက်သွယ်ပေးပါ။
                 </p>
               </div>
             )}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { 
   HeartPulse, 
   Activity, 
@@ -153,7 +154,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onResetFinished }) => 
       ) {
         setError('အီးမေးလ်/အသုံးပြုသူအမည် သို့မဟုတ် လျှို့ဝှက်နံပါတ် မှားယွင်းနေပါသည်။ စကားဝှက် မှန်ကန်စွာ ရိုက်ထည့်ပါ (အကောင့်မရှိသေးပါက "အကောင့်သစ်ဖွင့်ရန်" တွင် ဖွင့်နိုင်ပါသည်)');
       } else if (err.code === 'auth/email-already-in-use') {
-        setError('ဤအီးမေးလ်ဖြင့် အကောင့်ဖွင့်ပြီးသား ဖြစ်နေပါသည်။ ကျေးဇူးပြု၍ "အကောင့်ဝင်ရန် (Log In)" Tab သို့ သွားပြီး Login ဝင်ပါ');
+        setError('ဤအီးမေးလ်ဖြင့် အကောင့်ဖွင့်ပြီးသား ဖြစ်နေပါသည်။ ကျေးဇူးပြု၍ "အကောင့်ဝင်ရန်" Tab သို့ သွားပြီး Login ဝင်ပါ');
       } else if (err.code === 'auth/weak-password') {
         setError('လျှို့ဝှက်နံပါတ်သည် အနည်းဆုံး ၆ လုံး ရှိရပါမည်');
       } else if (err.code === 'auth/invalid-email') {
@@ -373,7 +374,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onResetFinished }) => 
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                အကောင့်ဝင်ရန် (Log In)
+                အကောင့်ဝင်ရန်
               </button>
               <button
                 type="button"
@@ -387,7 +388,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onResetFinished }) => 
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                အကောင့်သစ်ဖွင့်ရန် (Sign Up)
+                အကောင့်သစ်ဖွင့်ရန်
               </button>
             </div>
 
@@ -405,7 +406,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onResetFinished }) => 
                 <>
                   <div>
                     <label className="block text-xs font-bold text-white mb-1.5">
-                      အမည် (Full Name) *
+                      အမည် *
                     </label>
                     <div className="relative">
                       <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
@@ -421,7 +422,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onResetFinished }) => 
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-white mb-1.5">
-                      အသုံးပြုသူအမည် (Username) — မဖြစ်မနေ မဟုတ်ပါ
+                      အသုံးပြုသူအမည် — မဖြစ်မနေ မဟုတ်ပါ <InfoTip text="အင်္ဂလိပ် စာလုံး၊ ဂဏန်း၊ _ နှင့် . သာ — အနည်းဆုံး ၃ လုံး။ အကောင့်ဝင်ရာတွင် အီးမေးလ်အစား သုံးနိုင်ပါသည်။ နောက်မှ ပရိုဖိုင်တွင် သတ်မှတ်နိုင်ပါသည်။" />
                     </label>
                     <div className="relative">
                       <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
@@ -434,7 +435,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onResetFinished }) => 
                         className="w-full pl-10 pr-3.5 py-3 rounded-xl bg-slate-950 border border-slate-600 text-white text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-hidden placeholder:text-slate-600"
                       />
                     </div>
-                    <p className="text-[11px] text-slate-400 mt-1">အင်္ဂလိပ် စာလုံး၊ ဂဏန်း၊ _ နှင့် . သာ — အနည်းဆုံး ၃ လုံး။ အကောင့်ဝင်ရာတွင် အီးမေးလ်အစား သုံးနိုင်ပါသည်။ နောက်မှ ပရိုဖိုင်တွင် သတ်မှတ်နိုင်ပါသည်။</p>
+                    
                   </div>
                 </>
               )}
@@ -442,7 +443,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onResetFinished }) => 
               {/* Email / Username Field */}
               <div>
                 <label className="block text-xs font-bold text-white mb-1.5">
-                  {mode === 'login' ? 'အီးမေးလ် သို့မဟုတ် အသုံးပြုသူအမည် *' : 'အီးမေးလ် (Email) *'}
+                  {mode === 'login' ? 'အီးမေးလ် သို့မဟုတ် အသုံးပြုသူအမည် *' : 'အီးမေးလ် *'}
                 </label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
@@ -462,7 +463,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onResetFinished }) => 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="block text-xs font-bold text-white">
-                    လျှို့ဝှက်နံပါတ် (Password) *
+                    လျှို့ဝှက်နံပါတ် * {mode === 'register' && <InfoTip text="အနည်းဆုံး ၆ လုံး ထည့်သွင်းပါ" />}
                   </label>
                   {mode === 'login' && (
                     <button
@@ -501,9 +502,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onResetFinished }) => 
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
-                {mode === 'register' && (
-                  <p className="text-[11px] text-slate-400 mt-1">အနည်းဆုံး ၆ လုံး ထည့်သွင်းပါ</p>
-                )}
+                
               </div>
 
               {/* Submit Button */}
@@ -517,12 +516,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onResetFinished }) => 
                 ) : mode === 'login' ? (
                   <>
                     <LogIn className="w-4 h-4" />
-                    <span>အကောင့်ဝင်မည် (Log In)</span>
+                    <span>အကောင့်ဝင်မည်</span>
                   </>
                 ) : (
                   <>
                     <UserPlus className="w-4 h-4" />
-                    <span>အကောင့်အသစ်ဖွင့်မည် (Sign Up)</span>
+                    <span>အကောင့်အသစ်ဖွင့်မည်</span>
                   </>
                 )}
               </button>

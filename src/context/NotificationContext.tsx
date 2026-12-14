@@ -82,7 +82,7 @@ const DEFAULT_REMINDERS: CustomReminder[] = [
   },
   {
     id: 'rem-glucose-morning',
-    title: 'မနက်စာမစားမီ သွေးတွင်းသကြားဓာတ် (Fasting Glucose) စစ်ရန်',
+    title: 'မနက်စာမစားမီ သွေးတွင်းသကြားဓာတ် စစ်ရန်',
     category: 'glucose',
     time: '07:30',
     daysOfWeek: [0, 1, 2, 3, 4, 5, 6],
@@ -92,7 +92,7 @@ const DEFAULT_REMINDERS: CustomReminder[] = [
   },
   {
     id: 'rem-water-afternoon',
-    title: 'ရေပုံမှန်သောက်ရန် (Hydration Reminder)',
+    title: 'ရေပုံမှန်သောက်ရန်',
     category: 'water',
     time: '14:00',
     daysOfWeek: [0, 1, 2, 3, 4, 5, 6],
@@ -379,7 +379,7 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
         // v2.4.16 (F-L7): a denial is silent by default — tell the user
         // where to re-enable it instead of leaving a dead button.
         if (res === 'denied') {
-          showToast('သတိပေးချက် ခွင့်ပြုချက် ပိတ်ထားပါသည် — ဘရောက်ဆာ ဆက်တင် (Site settings) မှ Notifications ကို ဖွင့်ပေးပါ။', 'error');
+          showToast('သတိပေးချက် ခွင့်ပြုချက် ပိတ်ထားပါသည် — ဘရောက်ဆာ ဆက်တင် မှ Notifications ကို ဖွင့်ပေးပါ။', 'error');
         }
         return granted;
       } catch (e) {
@@ -699,7 +699,7 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
                 ? `⚠️ သွေးတွင်းသကြားဓာတ် လျော့နည်းနေပါသည် (${gluVal} mg/dL)`
                 : `⚠️ သွေးတွင်းသကြားဓာတ် မြင့်မားနေပါသည် (${gluVal} mg/dL)`,
               message: latestGlu.status === 'low'
-                ? 'သကြားဓာတ် အလွန်ကျဆင်းခြင်း (Hypoglycemia) ဖြစ်နိုင်သဖြင့် အချိုရည် သို့မဟုတ် သကြားလုံး စားသုံးပါ'
+                ? 'သကြားဓာတ် အလွန်ကျဆင်းခြင်း ဖြစ်နိုင်သဖြင့် အချိုရည် သို့မဟုတ် သကြားလုံး စားသုံးပါ'
                 : 'သွေးတွင်းသကြားဓာတ် မြင့်မားနေပါသဖြင့် အချိုဓာတ်လျှော့စားပြီး ဆရာဝန်ညွှန်ကြားချက်အတိုင်း ဆေးသောက်ပါ',
               timestamp: latestGlu.createdAt || new Date().toISOString(),
               read: false,

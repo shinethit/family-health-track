@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { 
   ShieldAlert, 
   PhoneCall, 
@@ -350,10 +351,7 @@ export const EmergencyIDModule: React.FC = () => {
             <ShieldAlert className="w-8 h-8 text-rose-200" />
           </div>
           <div>
-            <h2 className="text-base font-bold tracking-tight">အရေးပေါ် ကျန်းမာရေးကတ်</h2>
-            <p className="text-xs text-rose-100 mt-1">
-              အရေးပေါ် အခြေအနေများတွင် ရှေးဦးသူနာပြုများနှင့် ဆရာဝန်များ ချက်ချင်း ကြည့်ရှုနိုင်ရန် တိုက်ရိုက် ဆက်သွယ်ရန်နှင့် သွေးအမျိုးအစား မှတ်တမ်း
-            </p>
+            <h2 className="text-base font-bold tracking-tight">အရေးပေါ် ကျန်းမာရေးကတ် <InfoTip text="အရေးပေါ် အခြေအနေများတွင် ရှေးဦးသူနာပြုများနှင့် ဆရာဝန်များ ချက်ချင်း ကြည့်ရှုနိုင်ရန် တိုက်ရိုက် ဆက်သွယ်ရန်နှင့် သွေးအမျိုးအစား မှတ်တမ်း" /></h2>
           </div>
         </div>
 

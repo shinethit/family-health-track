@@ -58,12 +58,38 @@ export interface VersionItem {
 
 export const VERSION_HISTORY_DATA: VersionItem[] = [
   {
+    version: 'v2.4.26',
+    type: 'minor',
+    releaseDate: '၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ',
+    isLatest: true,
+    title: '🖥️ [NEW] မျက်နှာပြင်ကြီးမှာ ကော်လံတွေ ခွဲပြီး ပြမယ်',
+    badge: 'Latest Release (v2.4.26)',
+    badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+    highlights: [
+      {
+        title: '🖥️ Tablet / ကွန်ပျူတာ မျက်နှာပြင်ကြီး — ကော်လံ ခွဲပြခြင်း',
+        icon: Sparkles,
+        items: [
+          'Tablet မှာ ဘယ်ဘက် မိသားစုဝင်နှင့် မော်ဂျူးစာရင်း၊ အလယ်မှာ မှတ်တမ်းများ — ကော်လံ ၂ ခု ခွဲပြမယ်',
+          'ကွန်ပျူတာ မျက်နှာပြင်ကြီးမှာ ညာဘက်မှာ သတိပေးချက်များ၊ နောက်ဆုံး တိုင်းတာချက်များ၊ ဆရာဝန် အကြံပြုချက်နှင့် လာမည့်အရာများ ထပ်ပြမယ် — ကော်လံ ၃ ခု ဖြစ်သွားမယ်',
+          'ဂရပ်တွေနဲ့ စာတွေ မျက်နှာပြင် အကျယ်အတိုင်း ဆန့်မနေတော့ဘူး — ဖတ်ရ ကြည့်ရ ပိုလွယ်သွားမယ်',
+          'ဘယ်သူ၏ မှတ်တမ်းတွေ ကြည့်နေလဲဆိုတာ အလယ်ကော်လံ အပေါ်မှာ အမြဲ ကပ်ပြထားမယ် — လူမှားကြည့်မိမှာ မဟုတ်ဘူး',
+          'ဆရာဝန် မြင်ကွင်းမှာ ဘယ်ဘက် အသုံးပြုသူစာရင်း၊ အလယ်မှာ ရွေးထားသူ၏ မှတ်တမ်းများ၊ ညာဘက်မှာ ဖြေရန်မေးခွန်းများ တစ်မျက်နှာတည်း ပြမယ်',
+          'ဖုန်းမှာ ကော်လံ ခွဲပြခြင်း မရှိဘူး — အရင်ပုံစံအတိုင်းပဲ',
+          'စာလုံးအမည်တွေ မြန်မာလို တစ်ကြောင်းတည်း ပြမယ် — အင်္ဂလိပ် ထပ်တွဲထားတာတွေ ဖြုတ်လိုက်ပြီ',
+          'ရှင်းလင်းချက် အသေးလေးတွေ ⓘ ခလုတ်နှိပ်မှ ပေါ်မယ် — မျက်နှာပြင် ပိုရှင်းသွားမယ်',
+          'Big screens now split into columns: family + modules on the left, records in the centre, alerts / latest values / doctor advice on the right. Labels are now Burmese only, with small explanations under the info button.',
+        ],
+      },
+    ],
+  },
+  {
     version: 'v2.4.25',
     type: 'minor',
     releaseDate: '၂၀၂၆ ခုနှစ်၊ နိုဝင်ဘာလ',
-    isLatest: true,
+    isLatest: false,
     title: '🔄 [NEW] ဗားရှင်းအသစ် ရရင် တစ်ချက်နှိပ်ရုံနဲ့ ရောက်ပြီ',
-    badge: 'Latest Release (v2.4.25)',
+    badge: 'Previous Release (v2.4.25)',
     badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-300',
     highlights: [
       {

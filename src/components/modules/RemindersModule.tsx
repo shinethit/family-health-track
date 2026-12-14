@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { 
   Bell, 
   BellRing, 
@@ -190,10 +191,7 @@ export const RemindersModule: React.FC<RemindersModuleProps> = ({ onOpenDoctorQA
             </div>
             <h2 className="text-base font-extrabold text-slate-900">
               သတိပေးချက်များ & Reminders
-            </h2>
-            <p className="text-xs text-slate-600 mt-1 max-w-xl">
-              နေ့စဉ် ဆေးသောက်ချိန်၊ သွေးပေါင်ချိန်/သကြားဓာတ် တိုင်းတာချိန်၊ ဆရာဝန်ပြသရန် ရက်ချိန်းနှင့် ရေသောက်ရန် သတိပေးချက်များကို စနစ်တကျ ပြုလုပ်နိုင်ပါသည်
-            </p>
+             <InfoTip text="နေ့စဉ် ဆေးသောက်ချိန်၊ သွေးပေါင်ချိန်/သကြားဓာတ် တိုင်းတာချိန်၊ ဆရာဝန်ပြသရန် ရက်ချိန်းနှင့် ရေသောက်ရန် သတိပေးချက်များကို စနစ်တကျ ပြုလုပ်နိုင်ပါသည်" /></h2>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -221,7 +219,7 @@ export const RemindersModule: React.FC<RemindersModuleProps> = ({ onOpenDoctorQA
           <div className="mt-3 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs flex items-center gap-3">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse shrink-0" />
             <div>
-              <p className="font-bold">အက်မင် (Admin) မုဒ် သတ်မှတ်ချက်:</p>
+              <p className="font-bold">အက်မင် မုဒ် သတ်မှတ်ချက်:</p>
               <p className="text-[11px] text-emerald-800">
                 အသုံးပြုသူများအတွက် ထည့်သွင်းထားသော ဆေးသောက်ရန် Reminder သတိပေးချက်များသည် သက်ဆိုင်ရာ အသုံးပြုသူအကောင့်များဆီသို့သာ တိုက်ရိုက် Noti တက်မည်ဖြစ်ပြီး Admin စက်တွင် အချက်ပေးသံ/သတိပေးစာ တက်ရန်မလိုသဖြင့် သီးသန့် ခွဲထုတ်ထိန်းချုပ်ထားပေးပါသည်
               </p>

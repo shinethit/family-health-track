@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { useAuth } from '../../context/AuthContext';
 import { usePersistentState } from '../../lib/usePersistentState';
 import {
@@ -77,14 +78,11 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-emerald-200 text-emerald-800 text-xs font-bold mb-2 shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-              <span>လက်တွေ့အသုံးချ ဆေးပညာလမ်းညွှန် (Clinical Home Self-Monitoring Guide)</span>
+              <span>လက်တွေ့အသုံးချ ဆေးပညာလမ်းညွှန်</span>
             </div>
             <h2 className="text-base font-extrabold text-slate-900 tracking-tight">
               အိမ်တွင်း ကျန်းမာရေး စစ်ဆေးမှု လမ်းညွှန်
-            </h2>
-            <p className="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
-              သွေးပေါင်ချိန် တိုင်းတာခြင်းနှင့် သွေးတွင်းသကြားဓာတ် (ဆီးချို) စစ်ဆေးရာတွင် အမှားအယွင်းမရှိ တိကျမှန်ကန်သော အဖြေရရှိစေရန် ဆရာဝန်များ အကြံပြုထားသော အဆင့်ဆင့် စနစ်တကျ လမ်းညွှန်ချက်များ
-            </p>
+             <InfoTip text="သွေးပေါင်ချိန် တိုင်းတာခြင်းနှင့် သွေးတွင်းသကြားဓာတ် (ဆီးချို) စစ်ဆေးရာတွင် အမှားအယွင်းမရှိ တိကျမှန်ကန်သော အဖြေရရှိစေရန် ဆရာဝန်များ အကြံပြုထားသော အဆင့်ဆင့် စနစ်တကျ လမ်းညွှန်ချက်များ" /></h2>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -119,7 +117,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
             onChange={(e) => setActiveTab(e.target.value as any)}
             className="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-800 border border-emerald-300 shadow-2xs focus:ring-2 focus:ring-emerald-500 cursor-pointer"
           >
-            <option value="all">အားလုံး (All Guides)</option>
+            <option value="all">အားလုံး</option>
             <option value="bp">🩺 မှန်ကန်စွာ သွေးပေါင်ချိန်တိုင်းနည်း</option>
             <option value="sugar">🩸 မှန်ကန်စွာ ဆီးချိုစစ်နည်း</option>
             <option value="temp">🌡️ ကိုယ်အပူချိန်တိုင်းနည်း</option>
@@ -138,7 +136,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
                 : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200'
             }`}
           >
-            အားလုံး (All Guides)
+            အားလုံး
           </button>
           <button
             onClick={() => setActiveTab('bp')}
@@ -211,7 +209,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
                   သွေးတိုးရောဂါ ထိန်းချုပ်မှု
                 </span>
                 <h3 className="text-base font-bold text-slate-900 mt-0.5">
-                  မှန်ကန်စွာ သွေးပေါင်ချိန်တိုင်းနည်း (How to Accurately Measure Blood Pressure)
+                  မှန်ကန်စွာ သွေးပေါင်ချိန်တိုင်းနည်း
                 </h3>
               </div>
             </div>
@@ -229,7 +227,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
             <div className="flex items-center justify-between">
               <h4 className="text-xs font-bold text-rose-950 flex items-center gap-2">
                 <CheckSquare className="w-4 h-4 text-rose-600" />
-                <span>သွေးပေါင်မတိုင်းမီ အဆင်သင့်ဖြစ်မှု စစ်ဆေးချက် (Pre-Test Checklist):</span>
+                <span>သွေးပေါင်မတိုင်းမီ အဆင်သင့်ဖြစ်မှု စစ်ဆေးချက်:</span>
               </h4>
               <span className="text-[11px] font-bold text-rose-800 bg-white px-2 py-0.5 rounded-md border border-rose-200">
                 {bpReadyScore} / 5 အချက် အဆင်သင့်ဖြစ်
@@ -329,7 +327,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
                     ၁
                   </span>
                   <h5 className="font-bold text-xs text-slate-900">
-                    ခန္ဓာကိုယ် အနေအထား ပြင်ဆင်ထိုင်ပါ (Proper Sitting Posture)
+                    ခန္ဓာကိုယ် အနေအထား ပြင်ဆင်ထိုင်ပါ
                   </h5>
                 </div>
                 <ul className="text-xs text-slate-600 space-y-1.5 pl-8 list-disc">
@@ -346,7 +344,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
                     ၂
                   </span>
                   <h5 className="font-bold text-xs text-slate-900">
-                    လက်မောင်းပတ် (Cuff) မှန်ကန်စွာ ပတ်ပါ (Cuff Placement)
+                    လက်မောင်းပတ် မှန်ကန်စွာ ပတ်ပါ
                   </h5>
                 </div>
                 <ul className="text-xs text-slate-600 space-y-1.5 pl-8 list-disc">
@@ -363,7 +361,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
                     ၃
                   </span>
                   <h5 className="font-bold text-xs text-slate-900">
-                    တိုင်းတာနေစဉ် ငြိမ်သက်စွာ နေပါ (During Measurement)
+                    တိုင်းတာနေစဉ် ငြိမ်သက်စွာ နေပါ
                   </h5>
                 </div>
                 <ul className="text-xs text-slate-600 space-y-1.5 pl-8 list-disc">
@@ -380,7 +378,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
                     ၄
                   </span>
                   <h5 className="font-bold text-xs text-slate-900">
-                    ၂ ကြိမ်တိုင်းပြီး ပျမ်းမျှတန်ဖိုးယူပါ (Double Measurement Rule)
+                    ၂ ကြိမ်တိုင်းပြီး ပျမ်းမျှတန်ဖိုးယူပါ
                   </h5>
                 </div>
                 <ul className="text-xs text-slate-600 space-y-1.5 pl-8 list-disc">
@@ -403,7 +401,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
                 <li>နေ့စဉ် <strong>တူညီသော အချိန်</strong> (မနက် အိပ်ရာထ မနက်စာမစားမီ နှင့် ညအိပ်ရာမဝင်မီ) တွင် ပုံမှန်တိုင်းပါ။</li>
                 <li>လက်ဖဝါးကို အပေါ်သို့ လှန်ထားပါ။</li>
                 <li>လက်မောင်းပတ် အဝတ်ကို သားရေမျှင်ကျပ်သော အင်္ကျီပေါ်မှ မပတ်ဘဲ အင်္ကျီလက်ပါးပေါ်မှ သို့မဟုတ် လက်မောင်းဗလာပေါ်တွင် တိုက်ရိုက်ပတ်ပါ။</li>
-                <li>တိုင်းတာရရှိသော သွေးပေါင်နှင့် နှလုံးခုန်နှုန်း (Pulse) ကို အက်ပ်ထဲတွင် ချက်ချင်း မှတ်တမ်းတင်ပါ။</li>
+                <li>တိုင်းတာရရှိသော သွေးပေါင်နှင့် နှလုံးခုန်နှုန်း ကို အက်ပ်ထဲတွင် ချက်ချင်း မှတ်တမ်းတင်ပါ။</li>
               </ul>
             </div>
 
@@ -436,7 +434,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
                   ဆီးချိုရောဂါ စောင့်ရှောက်မှု
                 </span>
                 <h3 className="text-base font-bold text-slate-900 mt-0.5">
-                  မှန်ကန်စွာ ဆီးချို စစ်နည်း (How to Accurately Test Blood Glucose at Home)
+                  မှန်ကန်စွာ ဆီးချို စစ်နည်း
                 </h3>
               </div>
             </div>
@@ -454,7 +452,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
             <div className="flex items-center justify-between">
               <h4 className="text-xs font-bold text-emerald-950 flex items-center gap-2">
                 <CheckSquare className="w-4 h-4 text-emerald-600" />
-                <span>ဆီးချိုမစစ်မီ အဆင်သင့်ဖြစ်မှု စစ်ဆေးချက် (Pre-Test Checklist):</span>
+                <span>ဆီးချိုမစစ်မီ အဆင်သင့်ဖြစ်မှု စစ်ဆေးချက်:</span>
               </h4>
               <span className="text-[11px] font-bold text-emerald-800 bg-white px-2 py-0.5 rounded-md border border-emerald-200">
                 {sugarReadyScore} / 5 အချက် အဆင်သင့်ဖြစ်
@@ -504,7 +502,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
                   onChange={() => {}}
                   className="rounded text-emerald-600 focus:ring-emerald-500" 
                 />
-                <span>စတြစ် (Strip) သက်တမ်းမလွန်သေးကြောင်း စစ်ဆေးပြီးပြီ</span>
+                <span>စတြစ် သက်တမ်းမလွန်သေးကြောင်း စစ်ဆေးပြီးပြီ</span>
               </label>
 
               <label 
@@ -588,7 +586,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
                   </h5>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  လက်ချောင်းထိပ် အလယ်တည့်တည့်သည် အာရုံကြောများသဖြင့် နာကျင်လွယ်ပါသည်။ <strong>လက်ချောင်း၏ ဘေးဘောင်နံဘေး (Side of fingertip)</strong> ကို ထိုးပါက နာကျင်မှု သက်သာပြီး သွေးထွက်ကောင်းပါသည်။
+                  လက်ချောင်းထိပ် အလယ်တည့်တည့်သည် အာရုံကြောများသဖြင့် နာကျင်လွယ်ပါသည်။ <strong>လက်ချောင်း၏ ဘေးဘောင်နံဘေး</strong> ကို ထိုးပါက နာကျင်မှု သက်သာပြီး သွေးထွက်ကောင်းပါသည်။
                 </p>
               </div>
 
@@ -599,11 +597,11 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
                     ၄
                   </span>
                   <h5 className="font-bold text-xs text-slate-900">
-                    ပထမစက်ကို သုတ်ပစ်ပါ (Golden Rule)
+                    ပထမစက်ကို သုတ်ပစ်ပါ
                   </h5>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  ပထမဆုံး ထွက်လာသော သွေးစက်တွင် အရေပြားဆဲလ်အရည်များ (Tissue fluid) ရောနှောနေနိုင်သဖြင့် ဂွမ်းသန့်ဖြင့် သုတ်ပစ်ပြီး <strong>ဒုတိယထွက်လာသော သွေးစက်ကိုသာ</strong> Strip ပေါ် တင်ပါ။
+                  ပထမဆုံး ထွက်လာသော သွေးစက်တွင် အရေပြားဆဲလ်အရည်များ ရောနှောနေနိုင်သဖြင့် ဂွမ်းသန့်ဖြင့် သုတ်ပစ်ပြီး <strong>ဒုတိယထွက်လာသော သွေးစက်ကိုသာ</strong> Strip ပေါ် တင်ပါ။
                 </p>
               </div>
 
@@ -643,12 +641,12 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
           <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
             <h5 className="text-xs font-bold text-slate-900 flex items-center gap-2">
               <Clock className="w-4 h-4 text-emerald-600" />
-              <span>စစ်ဆေးရမည့် အချိန်နှင့် ပစ်မှတ်စံနှုန်းများ (Clinical Target Ranges):</span>
+              <span>စစ်ဆေးရမည့် အချိန်နှင့် ပစ်မှတ်စံနှုန်းများ:</span>
             </h5>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
               <div className="p-3 rounded-xl bg-white border border-slate-200">
-                <span className="font-bold text-slate-900 block mb-1">၁။ အစာမစားမီ (Fasting FBS)</span>
+                <span className="font-bold text-slate-900 block mb-1">၁။ အစာမစားမီ</span>
                 <p className="text-[11px] text-slate-500 mb-2">မနက်ခင်း အိပ်ရာထ (အနည်းဆုံး ၈ နာရီ အစာငတ်ပြီး)</p>
                 <div className="space-y-1 font-mono">
                   <div className="flex justify-between">
@@ -663,7 +661,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
               </div>
 
               <div className="p-3 rounded-xl bg-white border border-slate-200">
-                <span className="font-bold text-slate-900 block mb-1">၂။ အစာစားပြီး ၂ နာရီ (Postprandial)</span>
+                <span className="font-bold text-slate-900 block mb-1">၂။ အစာစားပြီး ၂ နာရီ</span>
                 <p className="text-[11px] text-slate-500 mb-2">အစာပထမလုတ် စားသည့်အချိန်မှ စတင်ရေတွက်ပါ</p>
                 <div className="space-y-1 font-mono">
                   <div className="flex justify-between">
@@ -678,7 +676,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
               </div>
 
               <div className="p-3 rounded-xl bg-white border border-slate-200">
-                <span className="font-bold text-slate-900 block mb-1">၃။ အိပ်ရာမဝင်မီ (Bedtime)</span>
+                <span className="font-bold text-slate-900 block mb-1">၃။ အိပ်ရာမဝင်မီ</span>
                 <p className="text-[11px] text-slate-500 mb-2">ညဘက် သွေးချိုကျခြင်း မဖြစ်စေရန် စစ်ဆေးခြင်း</p>
                 <div className="space-y-1 font-mono">
                   <div className="flex justify-between">
@@ -720,7 +718,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-slate-900">
-                    မှန်ကန်စွာ ကိုယ်အပူချိန်တိုင်းနည်း (Digital Thermometer)
+                    မှန်ကန်စွာ ကိုယ်အပူချိန်တိုင်းနည်း
                   </h4>
                   <span className="text-[11px] text-slate-500">လျှာအောက် နှင့် ချိုင်းကြား တိုင်းတာမှု</span>
                 </div>
@@ -728,17 +726,17 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
 
               <div className="space-y-2.5 text-xs text-slate-700">
                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                  <strong className="text-slate-900 block mb-1">၁။ လျှာအောက် တိုင်းနည်း (Oral):</strong>
+                  <strong className="text-slate-900 block mb-1">၁။ လျှာအောက် တိုင်းနည်း:</strong>
                   <span>သာမိုမီတာထိပ်ဖူးကို လျှာအောက်တွင်ထားပြီး နှုတ်ခမ်းကို လုံအောင်ပိတ်ထားပါ။ တိုင်းမီ မိနစ် ၂၀ အတွင်း ရေခဲရေ သို့မဟုတ် ရေနွေး မသောက်ရပါ။ (ပုံမှန်: 97.6°F - 99.0°F)။</span>
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                  <strong className="text-slate-900 block mb-1">၂။ ချိုင်းကြား တိုင်းနည်း (Axillary):</strong>
+                  <strong className="text-slate-900 block mb-1">၂။ ချိုင်းကြား တိုင်းနည်း:</strong>
                   <span>ချိုင်းကြား ချွေးစိုနေပါက ခြောက်သွေ့အောင် အရင်သုတ်ပါ။ သာမိုမီတာထိပ်ဖူးကို ချိုင်းကြားလယ်တွင် ကပ်ထားပြီး လက်မောင်းကို ခန္ဓာကိုယ်နှင့် ကပ်ထားပါ။ ချိုင်းကြားအပူချိန်သည် လျှာအောက်ထက် 1°F ခန့် နိမ့်နိုင်ပါသည်။</span>
                 </div>
 
                 <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
-                  <strong>ဖျားနာမှု သတ်မှတ်ချက်:</strong> 99.5°F (37.5°C) အထက်သည် ကိုယ်ပူခြင်း ဖြစ်ပြီး 100.4°F (38.0°C) အထက်သည် ဖျားနာခြင်း (Fever) ဖြစ်ပါသည်။
+                  <strong>ဖျားနာမှု သတ်မှတ်ချက်:</strong> 99.5°F (37.5°C) အထက်သည် ကိုယ်ပူခြင်း ဖြစ်ပြီး 100.4°F (38.0°C) အထက်သည် ဖျားနာခြင်း ဖြစ်ပါသည်။
                 </div>
               </div>
             </div>
@@ -825,7 +823,7 @@ export const HomeTestingGuideModule: React.FC<HomeTestingGuideModuleProps> = ({ 
       <div className="p-4 rounded-3xl bg-rose-50 border border-rose-200 text-rose-950 text-xs space-y-2">
         <div className="flex items-center gap-2 font-bold text-rose-900">
           <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0" />
-          <span>ဆေးရုံ / ဆေးခန်းသို့ အရေးပေါ် သွားရောက်ပြသရမည့် အခြေအနေများ (Red Flag Warnings):</span>
+          <span>ဆေးရုံ / ဆေးခန်းသို့ အရေးပေါ် သွားရောက်ပြသရမည့် အခြေအနေများ:</span>
         </div>
         <p className="leading-relaxed pl-7">
           အိမ်တွင် တိုင်းတာစစ်ဆေးစဉ် <strong>သွေးပေါင်ချိန် 180/120 mmHg အထက်</strong> ရောက်ရှိနေပြီး ခေါင်းအလွန်ကိုက်ခြင်း၊ မျက်စိပြာခြင်း၊ ရင်ဘတ်အောင့်ခြင်း၊ <strong>သွေးချို 400 mg/dL အထက်</strong> ရောက်ရှိခြင်း သို့မဟုတ် သွေးချိုကျသော်လည်း ပြန်မတက်ဘဲ သတိလစ်မူးဝေခြင်း၊ <strong>အောက်ဆီဂျင် 92% အောက်</strong> ကျဆင်းပြီး အသက်ရှူကျပ်ခြင်းများ ဖြစ်ပေါ်ပါက အိမ်တွင်စောင့်မနေဘဲ အရေးပေါ် ဆေးကုသမှု ချက်ချင်း ခံယူရပါမည်။

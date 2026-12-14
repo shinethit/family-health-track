@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { useAuth } from '../../context/AuthContext';
 import { usePersistentState } from '../../lib/usePersistentState';
 import {
@@ -45,12 +46,12 @@ const LAB_TEST_DATABASE: LabTestItem[] = [
     nameMm: 'သွေးဆဲလ်အစုံ စစ်ဆေးခြင်း (CBC - Complete Blood Count)',
     nameEn: 'Complete Blood Count (CBC)',
     category: 'blood',
-    shortDesc: 'သွေးနီဥ (RBC)၊ သွေးဖြူဥ (WBC)၊ ဟေမိုဂလိုဘင် (Hb) နှင့် သွေးဥမွှား (Platelets) ပမာဏများကို တိုင်းတာသော အခြေခံအကျဆုံး သွေးစစ်ဆေးမှု ဖြစ်ပါသည်။',
+    shortDesc: 'သွေးနီဥ (RBC)၊ သွေးဖြူဥ (WBC)၊ ဟေမိုဂလိုဘင် နှင့် သွေးဥမွှား ပမာဏများကို တိုင်းတာသော အခြေခံအကျဆုံး သွေးစစ်ဆေးမှု ဖြစ်ပါသည်။',
     normalRange: 'Hb: အမျိုးသား (13-17 g/dL)၊ အမျိုးသမီး (12-15 g/dL) | WBC: 4,000 - 11,000 /uL | Platelet: 150,000 - 450,000 /uL',
     indications: ['သွေးအားနည်းရောဂါ ရှိမရှိ စစ်ဆေးခြင်း', 'ခန္ဓာကိုယ်အတွင်း ပိုးဝင်ခြင်း သို့မဟုတ် ရောင်ရမ်းခြင်း သိရှိရန်', 'သွေးထွက်လွယ်ခြင်း သို့မဟုတ် သွေးလွန်တုပ်ကွေး ရောဂါ စစ်ဆေးရန်'],
     preparation: 'ပုံမှန်အားဖြင့် အစာငတ်ထားရန် မလိုပါ။ လိုအပ်ပါက သာမန်အတိုင်း သွေးဖောက်နိုင်ပါသည်။',
     highMeaning: 'WBC မြင့်မားခြင်း = ဘက်တီးရီးယား သို့မဟုတ် ဗိုင်းရပ်စ် ပိုးဝင်ခြင်း။ Platelet မြင့်ခြင်း = ရောင်ရမ်းမှု အခြေအနေ။',
-    lowMeaning: 'Hb/RBC နည်းခြင်း = သွေးအားနည်းရောဂါ (Anemia)။ Platelet နည်းခြင်း = သွေးလွန်တုပ်ကွေး သို့မဟုတ် သွေးခဲစနစ် ချို့ယွင်းခြင်း။',
+    lowMeaning: 'Hb/RBC နည်းခြင်း = သွေးအားနည်းရောဂါ။ Platelet နည်းခြင်း = သွေးလွန်တုပ်ကွေး သို့မဟုတ် သွေးခဲစနစ် ချို့ယွင်းခြင်း။',
     iconBg: 'bg-rose-50 text-rose-600 border-rose-200'
   },
   {
@@ -63,7 +64,7 @@ const LAB_TEST_DATABASE: LabTestItem[] = [
     indications: ['ဆီးချိုရောဂါ စောစီးစွာ ရှာဖွေဖော်ထုတ်ခြင်း', 'ဆီးချိုဝေဒနာရှင်များ ဆေးသောက်ပြီး သွေးချိုထိန်းနိုင်မှု မှတ်တမ်းတင်ခြင်း', 'မကြာခဏ ရေဆာခြင်း၊ ဆီးခဏခဏသွားခြင်း လက္ခဏာများ ရှိပါက'],
     preparation: 'FBS အတွက် အနည်းဆုံး ၈ နာရီမှ ၁၂ နာရီအထိ ရေမှလွဲ၍ အစာငတ်ထားရန် လိုအပ်ပါသည်။ HbA1c အတွက် အစာငတ်ရန် မလိုပါ။',
     highMeaning: 'ဆီးချိုရောဂါ ရှိနေခြင်း သို့မဟုတ် သွေးချို ထိန်းသိမ်းမှု မကောင်းခြင်းကို ညွှန်ပြပါသည်။',
-    lowMeaning: 'သွေးချိုလွန်စွာကျခြင်း (Hypoglycemia) ဖြစ်နိုင်ပြီး ခေါင်းမူးခြင်း၊ ချွေးစေးပြန်ခြင်း ဖြစ်စေနိုင်ပါသည်။',
+    lowMeaning: 'သွေးချိုလွန်စွာကျခြင်း ဖြစ်နိုင်ပြီး ခေါင်းမူးခြင်း၊ ချွေးစေးပြန်ခြင်း ဖြစ်စေနိုင်ပါသည်။',
     iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-200'
   },
   {
@@ -71,7 +72,7 @@ const LAB_TEST_DATABASE: LabTestItem[] = [
     nameMm: 'သွေးတွင်း အဆီဓာတ် စစ်ဆေးခြင်း (Lipid Profile)',
     nameEn: 'Lipid Profile / Cholesterol Panel',
     category: 'blood',
-    shortDesc: 'မကောင်းသော အဆီ (LDL)၊ ကောင်းသော အဆီ (HDL)၊ တြိုင်ဂလစ်စရိုက် (Triglyceride) နှင့် စုစုပေါင်း အဆီပမာဏများကို စစ်ဆေးခြင်း ဖြစ်ပါသည်။',
+    shortDesc: 'မကောင်းသော အဆီ (LDL)၊ ကောင်းသော အဆီ (HDL)၊ တြိုင်ဂလစ်စရိုက် နှင့် စုစုပေါင်း အဆီပမာဏများကို စစ်ဆေးခြင်း ဖြစ်ပါသည်။',
     normalRange: 'Total Cholesterol: < 200 mg/dL | LDL (မကောင်းသောအဆီ): < 100 mg/dL | HDL (ကောင်းသောအဆီ): > 40-50 mg/dL | Triglycerides: < 150 mg/dL',
     indications: ['နှလုံးနှင့် သွေးကြောကျဉ်းရောဂါ ဖြစ်နိုင်ခြေ စစ်ဆေးရန်', 'သွေးတိုးရောဂါ၊ ဆီးချိုရောဂါ သို့မဟုတ် ကိုယ်အလေးချိန် လွန်ကဲသူများ', 'အဆီကျဆေး သောက်သုံးနေသူများ ဆေးထိရောက်မှု စစ်ဆေးရန်'],
     preparation: 'စစ်ဆေးမည့် မနက်ပိုင်းမတိုင်မီ ၉ နာရီမှ ၁၂ နာရီအထိ အစာနှင့် အရက် လုံးဝ ရှောင်ကြဉ်ထားရပါမည်။',
@@ -125,10 +126,10 @@ const LAB_TEST_DATABASE: LabTestItem[] = [
     nameMm: 'ဆီးအနည်နှင့် ဓာတုဓာတ် ပုံမှန်စစ်ဆေးခြင်း (Urine RE & Microscopy)',
     nameEn: 'Urine Routine & Microscopy (Urine RE)',
     category: 'urine',
-    shortDesc: 'ဆီးတွင်း ပရိုတင်း (Protein)၊ သကြား (Glucose)၊ သွေးနီဥ၊ သွေးဖြူဥ (Pus cells) နှင့် ဗက်တီးရီးယားများ ပါဝင်မှုကို စစ်ဆေးခြင်း ဖြစ်ပါသည်။',
+    shortDesc: 'ဆီးတွင်း ပရိုတင်း၊ သကြား၊ သွေးနီဥ၊ သွေးဖြူဥ နှင့် ဗက်တီးရီးယားများ ပါဝင်မှုကို စစ်ဆေးခြင်း ဖြစ်ပါသည်။',
     normalRange: 'Protein: Negative (မပါရ) | Glucose: Negative (မပါရ) | Pus Cells: 0 - 5 /HPF | RBC: 0 - 2 /HPF',
     indications: ['ဆီးပူ၊ ဆီးအောင့်၊ ဆီးခဏခဏသွားခြင်း သို့မဟုတ် ဆီးထဲသွေးပါခြင်း', 'ကျောက်ကပ်ရောဂါ၊ ဆီးလမ်းကြောင်း ပိုးဝင်ခြင်း စစ်ဆေးရန်', 'ကိုယ်ဝန်ဆောင်များ ပုံမှန် စစ်ဆေးရန်'],
-    preparation: 'မနက်အိပ်ရာထ ပထမဆုံး သွားသော ဆီး၏ အလယ်ရေ (Mid-stream urine) ကို သန့်ရှင်းသော ဘူးတွင် ခံယူရပါမည်။',
+    preparation: 'မနက်အိပ်ရာထ ပထမဆုံး သွားသော ဆီး၏ အလယ်ရေ ကို သန့်ရှင်းသော ဘူးတွင် ခံယူရပါမည်။',
     highMeaning: 'Pus cells မြင့်ခြင်း = ဆီးလမ်းကြောင်း ပိုးဝင်ခြင်း (UTI)။ Protein ပါခြင်း = ကျောက်ကပ် ရောင်ရမ်းခြင်း သို့မဟုတ် ထိခိုက်ခြင်း။',
     lowMeaning: 'Negative / ပုံမှန် ရလဒ်သည် ဆီးလမ်းကြောင်း သန့်ရှင်းကြောင်း ပြသပါသည်။',
     iconBg: 'bg-indigo-50 text-indigo-600 border-indigo-200'
@@ -153,7 +154,7 @@ const LAB_TEST_DATABASE: LabTestItem[] = [
     nameMm: 'ဝမ်းပုံမှန်နှင့် သွေးစိမ့်ပါမှု စစ်ဆေးခြင်း (Stool RE & Occult Blood)',
     nameEn: 'Stool Routine & Occult Blood (FOBT)',
     category: 'stool',
-    shortDesc: 'ဝမ်းတွင်း သံကောင်၊ တုပ်ကောင်၊ အမီးဘား ဝမ်းကိုက်ပိုး နှင့် မျက်စိဖြင့် မမြင်နိုင်သော သွေးစိမ့်ပါမှု (Occult Blood) စစ်ဆေးခြင်း ဖြစ်ပါသည်။',
+    shortDesc: 'ဝမ်းတွင်း သံကောင်၊ တုပ်ကောင်၊ အမီးဘား ဝမ်းကိုက်ပိုး နှင့် မျက်စိဖြင့် မမြင်နိုင်သော သွေးစိမ့်ပါမှု စစ်ဆေးခြင်း ဖြစ်ပါသည်။',
     normalRange: 'Occult Blood: Negative | Parasites / Amoeba: Not Found',
     indications: ['ဝမ်းခဏခဏပျက်ခြင်း၊ ဝမ်းကိုက်ခြင်း သို့မဟုတ် အကြောင်းမဲ့ သွေးအားနည်းခြင်း', 'အစာအိမ်နှင့် အူလမ်းကြောင်း သွေးယိုစိမ့်မှု ရှာဖွေရန်', 'အူမကြီး ကင်ဆာ စောစီးစွာ စစ်ဆေးရန် (FOBT Screening)'],
     preparation: 'Occult blood စစ်ခါနီး ၃ ရက်အတွင်း အနီရောင်အသား၊ သံဓာတ်အားဆေးနှင့် အက်စပရင် ဆေးများ သောက်သုံးခြင်းမှ ရှောင်ကြဉ်ပါ၊',
@@ -185,7 +186,7 @@ const LAB_TEST_DATABASE: LabTestItem[] = [
     normalRange: 'No gallstones, Liver echogenicity normal, Kidneys normal size without stones or hydronephrosis.',
     indications: ['ဗိုက်အောင့်ခြင်း၊ သည်းခြေကျောက် သို့မဟုတ် ကျောက်ကပ်ကျောက် စစ်ဆေးရန်', 'အသည်းအဆီဖုံးခြင်း ကြည့်ရှုရန်', 'အမျိုးသမီး သားအိမ်/မျိုးဥအိမ် အကျိတ်နှင့် ကိုယ်ဝန်ဆောင် စောင့်ရှောက်မှု'],
     preparation: 'Upper Abdomen အတွက် မနက်ပိုင်း အစာငတ် (၆-၈ နာရီ) ထားရပါမည်။ Pelvis (ဆီးစပ်) အတွက် ဆီးအောင့်ထားရပါမည်။',
-    highMeaning: 'ကျောက်ကပ်ကျောက်၊ သည်းခြေကျောက် သို့မဟုတ် သားအိမ်အကျိတ် (Fibroid / Cyst) တွေ့ရှိနိုင်သည်။',
+    highMeaning: 'ကျောက်ကပ်ကျောက်၊ သည်းခြေကျောက် သို့မဟုတ် သားအိမ်အကျိတ် တွေ့ရှိနိုင်သည်။',
     lowMeaning: 'ဝမ်းဗိုက်အတွင်း အင်္ဂါများ သန့်ရှင်း ပုံမှန်ဖြစ်ကြောင်း ပြသပါသည်။',
     iconBg: 'bg-emerald-50 text-emerald-700 border-emerald-200'
   },
@@ -198,7 +199,7 @@ const LAB_TEST_DATABASE: LabTestItem[] = [
     normalRange: 'Normal Sinus Rhythm, Rate: 60 - 100 bpm, No ischemic ST-T changes.',
     indications: ['ရင်ဘတ်အောင့်ခြင်း၊ ရင်တုန်ခြင်း၊ မူးဝေ့ခြင်း', 'သွေးတိုးရောဂါရှင်များ နှလုံးထိခိုက်မှု စစ်ဆေးရန်', 'နှလုံးသွေးကြောကျဉ်း ရောဂါ မသင်္ကာပါက'],
     preparation: 'အထူး ပြင်ဆင်ရန် မလိုပါ။ ရင်ဘတ်ပေါ်တွင် လျှပ်ခေါင်းများ တပ်ဆင်ချိန် ငြိမ်သက်စွာ လဲလျောင်းပေးရပါမည်။',
-    highMeaning: 'ST elevation / T wave inversion = နှလုံးသွေးကြောပိတ်/ကျဉ်းခြင်း (Heart Attack)။ Arrhythmia = နှလုံးခုန်မမှန်ခြင်း။',
+    highMeaning: 'ST elevation / T wave inversion = နှလုံးသွေးကြောပိတ်/ကျဉ်းခြင်း။ Arrhythmia = နှလုံးခုန်မမှန်ခြင်း။',
     lowMeaning: 'Normal Sinus Rhythm သည် နှလုံးလျှပ်စစ်လှိုင်း ပုံမှန်ဖြစ်ကြောင်း ပြသပါသည်။',
     iconBg: 'bg-rose-50 text-rose-700 border-rose-200'
   }
@@ -248,28 +249,28 @@ export const LabInvestigationGuideModule: React.FC = () => {
       if (val < 70) {
         setInterpreterResult({
           status: 'danger',
-          title: 'သွေးချိုလွန်စွာ ကျနေပါသည် (Hypoglycemia)',
+          title: 'သွေးချိုလွန်စွာ ကျနေပါသည်',
           description: `သင်ရိုက်ထည့်သော Fasting Glucose တန်ဖိုးမှာ ${val} mg/dL ဖြစ်ပြီး ၇၀ mg/dL အောက် ရောက်ရှိနေပါသည်။`,
           recommendation: 'ခေါင်းမူးခြင်း၊ ချွေးစေးပြန်ခြင်း ရှိပါက သကြားရေ သို့မဟုတ် အချိုရည် ချက်ချင်း သောက်ပါ သို့မဟုတ် ဆရာဝန်ထံ ပြသပါ။'
         });
       } else if (val >= 70 && val <= 99) {
         setInterpreterResult({
           status: 'normal',
-          title: 'သွေးချိုပမာဏ ပုံမှန်အဆင့် ဖြစ်ပါသည် (Normal)',
+          title: 'သွေးချိုပမာဏ ပုံမှန်အဆင့် ဖြစ်ပါသည်',
           description: `သင်ရိုက်ထည့်သော Fasting Glucose တန်ဖိုးမှာ ${val} mg/dL ဖြစ်ပြီး ပုံမှန်စံနှုန်း (70-99 mg/dL) အတွင်း ရှိပါသည်။`,
           recommendation: 'ကျန်းမာရေးနှင့် ညီညွတ်သော အစားအသောက်ပုံစံကို ဆက်လက် ထိန်းသိမ်းပါ။'
         });
       } else if (val >= 100 && val <= 125) {
         setInterpreterResult({
           status: 'warning',
-          title: 'ဆီးချိုမဖြစ်မီ အစောပိုင်းအဆင့် (Prediabetes)',
+          title: 'ဆီးချိုမဖြစ်မီ အစောပိုင်းအဆင့်',
           description: `သင်ရိုက်ထည့်သော တန်ဖိုးမှာ ${val} mg/dL ဖြစ်ပြီး ဆီးချို မဖြစ်မီ သတိပေးအဆင့် (100-125 mg/dL) အတွင်း ကျရောက်နေပါသည်။`,
           recommendation: 'အချိုနှင့် အဆီ လျှော့စားပါ၊ ကိုယ်အလေးချိန် ထိန်းပါ၊ နေ့စဉ် မိနစ် ၃၀ လမ်းလျှောက်ပါ။ ဆရာဝန်နှင့် တိုင်ပင်ပါ။'
         });
       } else {
         setInterpreterResult({
           status: 'danger',
-          title: 'ဆီးချို/သွေးချို မြင့်မားနေပါသည် (Diabetes Level)',
+          title: 'ဆီးချို/သွေးချို မြင့်မားနေပါသည်',
           description: `သင်ရိုက်ထည့်သော တန်ဖိုးမှာ ${val} mg/dL ဖြစ်ပြီး ဆီးချိုသတ်မှတ်စံနှုန်း (၁၂၆ mg/dL နှင့် အထက်) သို့ ရောက်ရှိနေပါသည်။`,
           recommendation: 'အမြန်ဆုံး အထွေထွေရောဂါကု ဆရာဝန် သို့မဟုတ် ဆီးချိုအထူးကုနှင့် ပြသ၍ စနစ်တကျ ဆေးကုသမှု ခယူပါ။'
         });
@@ -353,16 +354,9 @@ export const LabInvestigationGuideModule: React.FC = () => {
         <div className="absolute right-0 top-0 translate-x-1/3 -translate-y-1/3 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-200 text-xs font-bold border border-teal-400/30">
-              <FlaskConical className="w-3.5 h-3.5" />
-              <span>Medical Investigations Guide</span>
-            </div>
             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
               ဓာတ်ခွဲနှင့် စမ်းသပ်စစ်ဆေးမှုများ လမ်းညွှန်
-            </h2>
-            <p className="text-xs sm:text-sm text-teal-100/90 leading-relaxed">
-              သွေးစစ်ဆေးမှု၊ ဆီးစစ်ဆေးမှု၊ ဝမ်းစစ်ဆေးမှု နှင့် ရင်ဘတ်ဓာတ်မှန်/အာထရာဆောင်း စသည့် ဆေးစစ်ချက်များ၏ ပုံမှန်စံနှုန်းများ၊ ဆေးစစ်မီ ပြင်ဆင်ရန်များနှင့် ရလဒ်ကြည့်ရှုနည်းများကို စုံလင်စွာ လေ့လာနိုင်ပါသည်။
-            </p>
+             <InfoTip text="သွေးစစ်ဆေးမှု၊ ဆီးစစ်ဆေးမှု၊ ဝမ်းစစ်ဆေးမှု နှင့် ရင်ဘတ်ဓာတ်မှန်/အာထရာဆောင်း စသည့် ဆေးစစ်ချက်များ၏ ပုံမှန်စံနှုန်းများ၊ ဆေးစစ်မီ ပြင်ဆင်ရန်များနှင့် ရလဒ်ကြည့်ရှုနည်းများကို စုံလင်စွာ လေ့လာနိုင်ပါသည်။" /></h2>
           </div>
           <div className="shrink-0 flex items-center gap-3 bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/10">
             <TestTube className="w-8 h-8 text-teal-300" />
@@ -382,11 +376,8 @@ export const LabInvestigationGuideModule: React.FC = () => {
           </div>
           <div>
             <h3 className="font-extrabold text-slate-900 text-sm sm:text-base">
-              🧪 ဆေးစစ်ချက် ရလဒ် ကြည့်ရှုကူညီပေးစနစ် (Quick Interpreter)
-            </h3>
-            <p className="text-xs text-slate-500">
-              မိမိဆေးစစ်ချက် စာရွက်ပါ ဂဏန်းတန်ဖိုးကို ရိုက်ထည့်၍ အကြမ်းဖျင်း အဓိပ္ပာယ် စစ်ဆေးပါ
-            </p>
+              🧪 ဆေးစစ်ချက် ရလဒ် ကြည့်ရှုကူညီပေးစနစ်
+             <InfoTip text="မိမိဆေးစစ်ချက် စာရွက်ပါ ဂဏန်းတန်ဖိုးကို ရိုက်ထည့်၍ အကြမ်းဖျင်း အဓိပ္ပာယ် စစ်ဆေးပါ" /></h3>
           </div>
         </div>
 
@@ -404,7 +395,7 @@ export const LabInvestigationGuideModule: React.FC = () => {
               <option value="fbs">မနက်စာမစားမီ သွေးချို (Fasting Glucose - mg/dL)</option>
               <option value="hba1c">၃ လစာ သွေးချိုပျမ်းမျှ (HbA1c - %)</option>
               <option value="creatinine">ကျောက်ကပ် စွန့်ထုတ်ဓာတ် (Creatinine - mg/dL)</option>
-              <option value="hb">သွေးနီဥ ပရိုတင်း (Hemoglobin - g/dL)</option>
+              <option value="hb">သွေးနီဥ ပရိုတင်း</option>
             </select>
           </div>
 
@@ -463,8 +454,8 @@ export const LabInvestigationGuideModule: React.FC = () => {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="bg-white/80 p-3 rounded-2xl border border-amber-200/60">
-            <span className="font-bold text-amber-900 block mb-1">၁။ အစာငတ်ထားရန် (Fasting)</span>
-            <span>သွေးချို (FBS) နှင့် သွေးတွင်းအဆီ (Lipid) စစ်မည်ဆိုပါက မနက် သွေးမဖောက်မီ ၈ နာရီမှ ၁၂ နာရီအထိ ရေမှလွဲ၍ အစာမစားပါနှင့်။</span>
+            <span className="font-bold text-amber-900 block mb-1">၁။ အစာငတ်ထားရန်</span>
+            <span>သွေးချို (FBS) နှင့် သွေးတွင်းအဆီ စစ်မည်ဆိုပါက မနက် သွေးမဖောက်မီ ၈ နာရီမှ ၁၂ နာရီအထိ ရေမှလွဲ၍ အစာမစားပါနှင့်။</span>
           </div>
           <div className="bg-white/80 p-3 rounded-2xl border border-amber-200/60">
             <span className="font-bold text-amber-900 block mb-1">၂။ ဆေးဝါးများ သောက်သုံးခြင်း</span>
@@ -472,7 +463,7 @@ export const LabInvestigationGuideModule: React.FC = () => {
           </div>
           <div className="bg-white/80 p-3 rounded-2xl border border-amber-200/60">
             <span className="font-bold text-amber-900 block mb-1">၃။ ဆီးနှင့် ဝမ်းနမူနာ ခံယူခြင်း</span>
-            <span>ဆီးစစ်ရန် မနက်အိပ်ရာထ ပထမဆုံး ဆီး၏ အလယ်ရေ (Mid-stream) ကို သန့်ရှင်းသော ဗူးတွင် ခံယူပါ။ ဝမ်းစစ်လျှင် သံဓာတ်ဆေး ခဏရပ်ပါ။</span>
+            <span>ဆီးစစ်ရန် မနက်အိပ်ရာထ ပထမဆုံး ဆီး၏ အလယ်ရေ ကို သန့်ရှင်းသော ဗူးတွင် ခံယူပါ။ ဝမ်းစစ်လျှင် သံဓာတ်ဆေး ခဏရပ်ပါ။</span>
           </div>
         </div>
       </div>
@@ -566,7 +557,7 @@ export const LabInvestigationGuideModule: React.FC = () => {
                   <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-1">
                     <div className="font-extrabold flex items-center gap-1.5 text-emerald-900">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                      <span>ပုံမှန်စံနှုန်း တန်ဖိုးများ (Normal Reference Range)</span>
+                      <span>ပုံမှန်စံနှုန်း တန်ဖိုးများ</span>
                     </div>
                     <p className="font-semibold text-xs leading-relaxed">{test.normalRange}</p>
                   </div>

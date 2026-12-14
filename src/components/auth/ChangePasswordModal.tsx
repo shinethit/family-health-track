@@ -109,7 +109,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({ isOpen
         <form onSubmit={handleSubmit} className="space-y-3 text-xs">
           <div>
             <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              လက်ရှိ စကားဝှက် (Current Password)
+              လက်ရှိ စကားဝှက်
             </label>
             <div className="relative">
               <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
@@ -134,7 +134,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({ isOpen
 
           <div>
             <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              စကားဝှက်အသစ် (New Password)
+              စကားဝှက်အသစ်
             </label>
             <div className="relative">
               <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
@@ -159,7 +159,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({ isOpen
 
           <div>
             <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              စကားဝှက်အသစ် ပြန်ရိုက်ပါ (Confirm Password)
+              စကားဝှက်အသစ် ပြန်ရိုက်ပါ
             </label>
             <div className="relative">
               <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />

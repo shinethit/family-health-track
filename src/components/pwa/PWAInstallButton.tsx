@@ -29,7 +29,7 @@ export const PWAInstallButton: React.FC<{ className?: string }> = ({ className =
         }}
         disabled={isInstalling}
         className={`flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-700 via-purple-800 to-indigo-900 hover:from-purple-600 hover:to-indigo-800 text-amber-200 border border-amber-400/40 shadow-md hover:shadow-amber-500/20 text-xs font-semibold transition-all cursor-pointer ${className}`}
-        title="ဖုန်း သို့မဟုတ် ကွန်ပျူတာတွင် App အဖြစ် ထည့်သွင်းမည် (Install App)"
+        title="ဖုန်း သို့မဟုတ် ကွန်ပျူတာတွင် App အဖြစ် ထည့်သွင်းမည်"
       >
         <div className="w-4 h-4 rounded-full bg-amber-400/20 flex items-center justify-center text-amber-300">
           <Download className="w-2.5 h-2.5" />
@@ -92,7 +92,7 @@ export const PWAInstallButton: React.FC<{ className?: string }> = ({ className =
                 onClick={() => setShowIOSGuide(false)}
                 className="mt-5 w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-700 to-indigo-700 hover:from-purple-600 hover:to-indigo-600 text-amber-200 font-semibold text-xs transition-colors cursor-pointer border border-amber-400/30"
               >
-                နားလည်ပါပြီ (Close)
+                နားလည်ပါပြီ
               </button>
             </div>
           </div>

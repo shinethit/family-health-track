@@ -17,6 +17,8 @@ interface ViewingAsIndicatorProps {
 // no family UI at all on record tabs. Selection semantics are unchanged:
 // it only reads / writes selectedFamilyMemberId ('self' / 'all' / member
 // doc id) from HealthDataContext, exactly like FamilyMembersBar did.
+// v2.4.26: hidden at >=768px — there the pinned CentrePersonBanner
+// labels the centre column and the left rail carries the switcher.
 export const ViewingAsIndicator: React.FC<ViewingAsIndicatorProps> = ({ onOpenFamily }) => {
   const {
     familyMembers,
@@ -56,7 +58,7 @@ export const ViewingAsIndicator: React.FC<ViewingAsIndicatorProps> = ({ onOpenFa
           min-w-0 + break-words so a long member name never overflows or
           gets cut off; the button stays shrink-0 on its own line if
           needed). Not a card: no border, no background, no big header. */}
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-4 px-1">
+      <div className="flex md:hidden flex-wrap items-center gap-x-2 gap-y-1 mb-4 px-1">
         <p className="min-w-0 flex-1 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
           <Users className="w-3.5 h-3.5 shrink-0 text-emerald-600" />
           <span className="break-words">

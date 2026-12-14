@@ -254,7 +254,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
           <div className="bg-emerald-50 dark:bg-emerald-950/40 border-b border-emerald-200 dark:border-emerald-800 px-5 py-2.5 flex items-center gap-2.5 text-xs text-emerald-900 dark:text-emerald-300">
             <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse shrink-0" />
             <span>
-              <strong>အက်မင် (Admin) မုဒ်:</strong> ဆေးသောက်ရန် Reminder များကို သက်ဆိုင်ရာ အသုံးပြုသူများ၏ အကောင့်များသို့သာ တိုက်ရိုက် သတိပေးထားပြီး Admin စက်တွင် မလိုအပ်ဘဲ အချက်ပေးသံ/သတိပေးစာ မတက်စေရန် သီးသန့် ကာကွယ်ထားပါသည်
+              <strong>အက်မင် မုဒ်:</strong> ဆေးသောက်ရန် Reminder များကို သက်ဆိုင်ရာ အသုံးပြုသူများ၏ အကောင့်များသို့သာ တိုက်ရိုက် သတိပေးထားပြီး Admin စက်တွင် မလိုအပ်ဘဲ အချက်ပေးသံ/သတိပေးစာ မတက်စေရန် သီးသန့် ကာကွယ်ထားပါသည်
             </span>
           </div>
         )}
@@ -589,7 +589,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
-                    သတိပေးမည့် ခေါင်းစဉ် (Title) *
+                    သတိပေးမည့် ခေါင်းစဉ် *
                   </label>
                   <input
                     type="text"
@@ -602,7 +602,7 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
-                    သတိပေးမည့် အချိန် (Time) *
+                    သတိပေးမည့် အချိန် *
                   </label>
                   <input
                     type="time"
@@ -617,25 +617,25 @@ export const NotificationCenterModal: React.FC<NotificationCenterModalProps> = (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
-                    အမျိုးအစား (Category)
+                    အမျိုးအစား
                   </label>
                   <select
                     value={newCategory}
                     onChange={e => setNewCategory(e.target.value as any)}
                     className="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-hidden"
                   >
-                    <option value="medication">💊 ဆေးသောက်ရန် (Medication)</option>
-                    <option value="bp">🩸 သွေးပေါင်ချိန် တိုင်းရန် (Blood Pressure)</option>
-                    <option value="glucose">🍬 သကြားဓာတ် တိုင်းရန် (Blood Sugar)</option>
-                    <option value="water">💧 ရေပုံမှန်သောက်ရန် (Hydration)</option>
-                    <option value="exercise">🏃 လေ့ကျင့်ခန်း လုပ်ရန် (Exercise)</option>
-                    <option value="doctor">👨‍⚕️ ဆရာဝန်နှင့် ပြသရန် (Doctor Appt)</option>
-                    <option value="other">🔔 အခြား သတိပေးချက် (Other)</option>
+                    <option value="medication">💊 ဆေးသောက်ရန်</option>
+                    <option value="bp">🩸 သွေးပေါင်ချိန် တိုင်းရန်</option>
+                    <option value="glucose">🍬 သကြားဓာတ် တိုင်းရန်</option>
+                    <option value="water">💧 ရေပုံမှန်သောက်ရန်</option>
+                    <option value="exercise">🏃 လေ့ကျင့်ခန်း လုပ်ရန်</option>
+                    <option value="doctor">👨‍⚕️ ဆရာဝန်နှင့် ပြသရန်</option>
+                    <option value="other">🔔 အခြား သတိပေးချက်</option>
                   </select>
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
-                    မှတ်ချက် / အသေးစိတ် (Notes)
+                    မှတ်ချက် / အသေးစိတ်
                   </label>
                   <input
                     type="text"

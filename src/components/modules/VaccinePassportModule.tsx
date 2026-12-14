@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { InfoTip } from '../common/InfoTip';
 import { 
   Syringe, 
   CheckCircle2, 
@@ -55,7 +56,7 @@ export interface RecommendedVaccine {
 export const RECOMMENDED_VACCINES: RecommendedVaccine[] = [
   {
     id: 'rec-hepb',
-    vaccineName: 'ဘီပိုး ကာကွယ်ဆေး (Hepatitis B)',
+    vaccineName: 'ဘီပိုး ကာကွယ်ဆေး',
     targetDisease: 'အသည်းရောင် ဘီပိုးနှင့် အသည်းကင်ဆာ',
     doseNumber: 1,
     totalDoses: 3,
@@ -64,7 +65,7 @@ export const RECOMMENDED_VACCINES: RecommendedVaccine[] = [
   },
   {
     id: 'rec-flu',
-    vaccineName: 'တုပ်ကွေး ကာကွယ်ဆေး (Influenza / Flu)',
+    vaccineName: 'တုပ်ကွေး ကာကွယ်ဆေး',
     targetDisease: 'ရာသီတုပ်ကွေး နှင့် အဆုတ်ရောင်',
     doseNumber: 1,
     totalDoses: 1,
@@ -73,7 +74,7 @@ export const RECOMMENDED_VACCINES: RecommendedVaccine[] = [
   },
   {
     id: 'rec-tdap',
-    vaccineName: 'မေးခိုင် နှင့် ဆုံဆို့ (Tdap / Tetanus)',
+    vaccineName: 'မေးခိုင် နှင့် ဆုံဆို့',
     targetDisease: 'မေးခိုင်၊ ဆုံဆို့ နှင့် ကြက်ညှာချောင်းဆိုး',
     doseNumber: 1,
     totalDoses: 1,
@@ -91,7 +92,7 @@ export const RECOMMENDED_VACCINES: RecommendedVaccine[] = [
   },
   {
     id: 'rec-hpv',
-    vaccineName: 'သားအိမ်ခေါင်း ကင်ဆာ (HPV Vaccine)',
+    vaccineName: 'သားအိမ်ခေါင်း ကင်ဆာ',
     targetDisease: 'HPV ဗိုင်းရပ်စ်နှင့် သားအိမ်ခေါင်းကင်ဆာ',
     doseNumber: 1,
     totalDoses: 2,
@@ -109,7 +110,7 @@ export const RECOMMENDED_VACCINES: RecommendedVaccine[] = [
   },
   {
     id: 'rec-je',
-    vaccineName: 'ဦးနှောက်ရောင် (Japanese Encephalitis)',
+    vaccineName: 'ဦးနှောက်ရောင်',
     targetDisease: 'ဂျပန်ဦးနှောက်ရောင် ရောဂါ',
     doseNumber: 1,
     totalDoses: 1,
@@ -572,10 +573,7 @@ export const VaccinePassportModule: React.FC = () => {
               </div>
               <h3 className="text-sm font-bold text-slate-800">
                 {currentPersonName} အတွက် ကာကွယ်ဆေး မှတ်တမ်း မရှိသေးပါ
-              </h3>
-              <p className="text-xs text-slate-500 max-w-md mx-auto">
-                အောက်ပါ အကြံပြုထားသော စံပြကာကွယ်ဆေးများမှ ရွေးချယ်၍ဖြစ်စေ၊ ကာကွယ်ဆေး အသစ်ထည့်သွင်း၍ဖြစ်စေ တိုက်ရိုက် မှတ်တမ်းတင်နိုင်ပါသည်။
-              </p>
+               <InfoTip text="အောက်ပါ အကြံပြုထားသော စံပြကာကွယ်ဆေးများမှ ရွေးချယ်၍ဖြစ်စေ၊ ကာကွယ်ဆေး အသစ်ထည့်သွင်း၍ဖြစ်စေ တိုက်ရိုက် မှတ်တမ်းတင်နိုင်ပါသည်။" /></h3>
               <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                 <button
                   onClick={handleOpenBlankModal}

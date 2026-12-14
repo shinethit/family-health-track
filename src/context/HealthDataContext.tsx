@@ -1689,7 +1689,7 @@ export const HealthDataProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       // the field stays empty (v2.4.11 — the old fallback was a made-up
       // address that could never receive anything).
       doctorEmail: profile?.email || currentUser?.email || '',
-      doctorName: profile?.displayName || 'ဆရာဝန် (Admin)',
+      doctorName: profile?.displayName || 'ဆရာဝန်',
       advice: adviceText,
       dietRecommendation: diet,
       date: new Date().toISOString().split('T')[0],
@@ -1852,7 +1852,7 @@ export const HealthDataProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
   const answerDoctorQuestion = async (questionId: string, answer: DoctorAnswer) => {
     if (!isAdmin) {
-      throw new Error('ဆရာဝန်/Admin သာလျှင် ဖြေကြားခွင့်ရှိပါသည်');
+      throw new Error('ဆရာဝန်သာလျှင် ဖြေကြားခွင့်ရှိပါသည်');
     }
 
     const prevQuestions = allQuestions;
@@ -1921,7 +1921,7 @@ export const HealthDataProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
   const closeDoctorQuestion = async (questionId: string) => {
     if (!isAdmin) {
-      throw new Error('ဆရာဝန်/Admin သာလျှင် မေးခွန်း ပိတ်သိမ်းခွင့်ရှိပါသည်');
+      throw new Error('ဆရာဝန်သာလျှင် မေးခွန်း ပိတ်သိမ်းခွင့်ရှိပါသည်');
     }
     const prev = allQuestions;
     setAllQuestions(prev => prev.map(q => q.id === questionId ? { ...q, status: 'closed' } : q));
@@ -1941,7 +1941,7 @@ export const HealthDataProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
   const deleteDoctorQuestion = async (id: string) => {
     if (!isAdmin) {
-      throw new Error('ဆရာဝန်/Admin သာလျှင် မေးခွန်း ဖျက်ခွင့်ရှိပါသည်');
+      throw new Error('ဆရာဝန်သာလျှင် မေးခွန်း ဖျက်ခွင့်ရှိပါသည်');
     }
     const prev = allQuestions;
     setAllQuestions(prev.filter(q => q.id !== id));
